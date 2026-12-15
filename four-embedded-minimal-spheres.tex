@@ -1,0 +1,1225 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{theoremA}{Theorem A}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{setting}[theorem]{Setting}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\one}{\mathbf{1}}
+
+\title{Existence of four embedded minimal spheres in $S^3$ with an arbitrary metric}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\pagestyle{plain}
+
+\section{Main result and conventions}\label{sec:main}
+
+\begin{theoremA}
+Let $g$ be a smooth Riemannian metric on $S^3$. Then $(S^3,g)$ contains at least four distinct embedded minimal 2-spheres.
+\end{theoremA}
+
+Two minimal 2-spheres are counted as distinct when their images in $S^3$ are distinct subsets. For a smooth Riemannian metric $g$ on $S^3$, we write $\Area_g(\cdot)$ and $\Vol_g(\cdot)$ for two-dimensional Riemannian area and three-dimensional volume, omitting the subscript when the metric is clear from context. We take the Laplace--Beltrami operator with the sign $\Delta=\operatorname{div}\nabla$. A two-sided smooth embedded minimal 2-sphere $S\subset(S^3,g)$ with unit normal $\nu$ and second fundamental form $\mathrm{II}$ is \emph{stable} if its normal second variation of area
+\begin{equation}\label{eq:second-var}
+Q(\phi)=\int_S\bigl(|\nabla\phi|^2-(|\mathrm{II}|^2+\Ric(\nu,\nu))\phi^2\bigr)\,dA_g
+\end{equation}
+is nonnegative for every $\phi\in C^\infty(S)$, and \emph{unstable} otherwise.
+
+Varifold convergence on $S^3$ means weak convergence of Radon measures on the Grassmannian bundle of unoriented tangent two-planes, with area weights computed in the indicated metric; we write $|S|_g$ (or $|S|$) for the unit-multiplicity two-varifold of a smooth surface $S$ and $\|V\|$ for the mass measure of a varifold $V$. For any two fixed smooth metrics on $S^3$, the smooth rescaling of tangent-plane area weights identifies the two varifold topologies. By a \emph{sphere sum} in $(S^3,g)$ we mean a varifold of the form $\sum_{i=1}^l m_i|S_i|_g$, where $S_1,\dots,S_l$ are pairwise disjoint, smooth, connected, closed, embedded $g$-minimal 2-spheres and $m_1,\dots,m_l\in\Z_{\ge 1}$; its mass $\sum_{i=1}^l m_i\Area_g(S_i)$ is the weighted sum of their areas. For $L>0$ we write $\mathcal W_{L,\le 0}(g)$ for the set of $g$-minimal sphere sums of mass $L$, and we write $\mathcal W^*_{L,\le 0}(g)\subset\mathcal W_{L,\le 0}(g)$ for the subset of sphere sums in which every $g$-unstable component $S_i$ has weight $m_i=1$; we specify explicitly whenever this weight restriction on unstable components is imposed.
+
+Unnamed positive constants $C,C',C''$ may change from line to line and depend only on data already fixed at that point, with additional parameters indicated in parentheses.
+
+\section{Relative chains, compactness of sphere sums, and relative min-max}\label{sec:chains}
+
+\subsection{The double cover and chains of spheres}\label{sec:chains-cover}
+
+Every smooth, connected, closed, embedded surface in $S^3$ separates $S^3$ and is two-sided: otherwise some closed loop would meet the surface once modulo two, contradicting transverse intersection with a smooth disk map spanning the loop in $S^3$. When the surface is a 2-sphere $S$, stereographic projection from a point in either complementary component and the three-dimensional smooth Sch\"onflies theorem \cite[Theorem, p.~553]{Hatcher} show that the closure of the opposite component is a smooth closed three-ball; hence both components of $S^3\setminus S$ have closures diffeomorphic to the closed three-ball.
+
+\begin{definition}\label{def:cover-spaces}
+Let $\mathscr X$ be the space of smooth embedded 2-sphere images in $S^3$ equipped with the smooth image topology, and let $\mathscr B$ be the space of pairs $(S,\Omega)$ where $S\in\mathscr X$ and $\Omega$ is one of the two connected components of $S^3\setminus S$, with $\Omega$ continued continuously in local normal graph charts (cf.\ \cite[(2.1)]{WZ24}). In particular, $(S,\Omega)\mapsto\Vol_g(\Omega)$ is continuous on $\mathscr B$ for any smooth metric $g$. Let $p:\mathscr B\to\mathscr X$ denote the double cover $p(S,\Omega)=S$, and let $T:\mathscr B\to\mathscr B$ denote its deck involution exchanging the two components of $S^3\setminus S$, so that $p\circ T=p$.
+\end{definition}
+
+For any topological space $X_0$ and $j\ge 0$, we write $C_j(X_0;\F_2)$ for the group of finite, unnormalized, ordered singular simplicial $j$-chains in $X_0$ over $\F_2$: a generator is a continuous map $\zeta:\Delta^j\to X_0$ from the standard ordered $j$-simplex $\Delta^j$, cancellation occurs only between identical maps on $\Delta^j$, and a degenerate or constant map is a nonzero generator. Pushforwards of $p$ and $T$ are written $p_\#$ and $T_\#$ (abbreviated to $T$ on chains in $\mathscr B$). For a smooth metric $g$ on $S^3$ and a chain $c$ in $\mathscr B$ or $\mathscr X$, its \emph{height} $h_g(c)$ is the maximum $g$-area of the spheres in the images of the singular simplices remaining in $c$ after modulo-two cancellation of identical generators, with $h_g(0)=0$.
+
+The next lemma bounds the volume fraction of a coordinate cube occupied by either side of a sphere in terms of the area of the sphere inside that cube.
+
+\begin{lemma}\label{lem:cube-test}
+Let $g$ be a smooth metric on $S^3$, and let $D\subset S^3$ be an open coordinate cube compactly contained in a chart and identified with $(0,1)^3$. For $(S,\Omega)\in\mathscr B$, let $v(S,\Omega)\in[0,1]$ be the Euclidean volume fraction of $D$ occupied by $\Omega\cap D$. Then $v$ is continuous on $\mathscr B$, satisfies $v(T(S,\Omega))=1-v(S,\Omega)$, and there exists a constant $C_D>0$ depending only on the chart and $g$ such that
+\begin{equation}\label{eq:cube-test}
+2v(S,\Omega)\bigl(1-v(S,\Omega)\bigr)\le C_D\,\Area_g(S\cap D)\qquad\text{for all }(S,\Omega)\in\mathscr B.
+\end{equation}
+In particular, if $(S_n,\Omega_n)\in\mathscr B$ and $|S_n|_g$ converges as varifolds to a limit missing $\overline D$, then along a subsequence $v(S_n,\Omega_n)$ converges to $0$ or $1$.
+\end{lemma}
+
+\begin{proof}
+Continuity of $v$ and $v\circ T=1-v$ follow from Definition~\ref{def:cover-spaces}. Two independent uniformly distributed points in $(0,1)^3$ lie in opposite components of $S^3\setminus S$ with probability $2v(S,\Omega)(1-v(S,\Omega))$. Join the first point to the second by three axis-parallel segments obtained by changing one coordinate at a time. Whenever the endpoints lie on opposite sides of $S$, at least one of the three segments meets $S\cap D$. For each segment, the two fixed coordinates are uniformly distributed in $(0,1)^2$, so the probability that the segment meets $S\cap D$ is at most the Euclidean area of the orthogonal projection of $S\cap D$ onto that coordinate face. Summing over the three coordinate projections and comparing Euclidean area on $\overline D$ with $g$-area yields \eqref{eq:cube-test}. If $|S_n|_g$ converges to a varifold whose support misses $\overline D$, testing against a smooth cutoff equal to one on $\overline D$ gives $\Area_g(S_n\cap D)\to 0$, so $v(S_n,\Omega_n)(1-v(S_n,\Omega_n))\to 0$.
+\end{proof}
+
+We next record the transfer and projection identities between chains in $\mathscr B$ and $\mathscr X$, and associate a relative cubical min-max class to any reduced projected chain.
+
+\begin{lemma}\label{lem:transfer}
+For each $j\ge 0$, every ordered singular simplex $\zeta:\Delta^j\to\mathscr X$ has exactly two lifts $\tilde\zeta,T\circ\tilde\zeta:\Delta^j\to\mathscr B$. Defining the transfer $\operatorname{tr}:C_j(\mathscr X;\F_2)\to C_j(\mathscr B;\F_2)$ by $\operatorname{tr}\zeta=\tilde\zeta+T\tilde\zeta$, one has
+\begin{equation}\label{eq:transfer-id}
+\operatorname{tr}\circ p_\#=1+T,\qquad p_\#\circ\operatorname{tr}=0,\qquad \partial\circ\operatorname{tr}=\operatorname{tr}\circ\partial,
+\end{equation}
+$p_\#$ is surjective, $\operatorname{tr}$ is injective, $\ker p_\#=\operatorname{im}(1+T)$, $(1+T)^2=0$, and for every smooth metric $g$ and every $c\in C_j(\mathscr B;\F_2)$,
+\begin{equation}\label{eq:transfer-height}
+h_g(\operatorname{tr}\bar c)=h_g(\bar c)\quad(\bar c\in C_j(\mathscr X;\F_2)),\qquad h_g\bigl((1+T)c\bigr)=h_g(p_\# c)\le h_g(c).
+\end{equation}
+For $j\ge 1$ and $G\in C_j(\mathscr B;\F_2)$, setting
+\begin{equation}\label{eq:mu-def}
+\mu_g(G)=\inf_{c'\in C_{j+1}(\mathscr B;\F_2)} h_g\bigl((1+T)(G+\partial c')\bigr),
+\end{equation}
+one has
+\begin{equation}\label{eq:mu-proj}
+\mu_g(G)=\inf_{\bar c'\in C_{j+1}(\mathscr X;\F_2)} h_g(p_\# G+\partial\bar c'),\qquad h_g\bigl((1+T)\partial G\bigr)=h_g(\partial p_\# G).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Contractibility of $\Delta^j$ gives the two distinct lifts $\tilde\zeta$ and $T\tilde\zeta$ of each $\zeta$, and restricting both lifts to any face gives the two lifts of that face, so $\partial\circ\operatorname{tr}=\operatorname{tr}\circ\partial$. Distinct generators of $C_j(\mathscr X;\F_2)$ have disjoint pairs of lifts, so $\operatorname{tr}$ is injective and preserves height. On a pair of lifts with coefficients in $\F_2$, $p_\#$ sums the coefficients, giving \eqref{eq:transfer-id}, surjectivity of $p_\#$, $\ker p_\#=\operatorname{im}(1+T)$, $(1+T)^2=0$, and \eqref{eq:transfer-height}. Since each $(j+1)$-simplex of any $\bar c'\in C_{j+1}(\mathscr X;\F_2)$ can be lifted independently to $\mathscr B$ before applying $\partial$, $p_\#\partial c'=\partial(p_\# c')$ ranges over all boundaries $\partial\bar c'$ in $C_j(\mathscr X;\F_2)$, and \eqref{eq:transfer-height} applied to \eqref{eq:mu-def} yields \eqref{eq:mu-proj}. In particular, the projected boundary $\partial p_\# G$ is fixed in \eqref{eq:mu-proj}, whereas prescribing $\partial p_\# G$ alone would also permit shifts by non-bounding cycles.
+\end{proof}
+
+\begin{definition}\label{def:cubical-realization}
+Let $g$ be a smooth metric on $S^3$, let $j\ge 1$, let $G\in C_j(\mathscr B;\F_2)$, and let $\bar c=p_\# G+\partial\bar c'\in C_j(\mathscr X;\F_2)$ be a reduced chain. Form the finite semi-simplicial set whose simplices are the distinct surviving $j$-simplex maps of $\bar c$ together with all their distinct iterated face maps in dimensions $0,\dots,j-1$, glued along faces by the ordered simplicial coordinates. Let $X$ be its geometric realization, $f:X\to\mathscr X$ the continuous evaluation map, $Z\subset X$ the closed subspace generated by the $(j-1)$-faces surviving in $\partial\bar c=\partial p_\# G$, and $\chi_X\in C_j(X;\F_2)$ the sum of the top-dimensional characteristic maps, so that $f_\#\chi_X=\bar c$ and $\partial\chi_X$ is supported in $Z$.
+
+Take the second barycentric subdivision of $(X,Z)$: in the first barycentric subdivision the vertices of each flag have distinct dimensions, so every simplex embeds in $X$ even when faces of $\bar c$ are identified; in the second subdivision each simplex is a flag of embedded simplices whose mutual incidences are unique, making $(X,Z)$ a finite simplicial pair. In barycentric coordinates $(x_1,\dots,x_{n_1})$ on this simplicial complex, the homeomorphism $x\mapsto x/\max_i x_i$ (with inverse $y\mapsto y/\sum_i y_i$) identifies $(X,Z)$ with a finite cubical subcomplex pair of $[0,1]^{n_1}$, while $\chi_X$ remains a singular $j$-chain in $X$. Let $\Pi(\bar c)$ be the $(X,Z)$-homotopy class of $f$, that is, the set of continuous maps $f':X\to\mathscr X$ homotopic to $f$ relative to $Z$ (cf.\ \cite[Definition~2.1]{WZ24}), and define the \emph{fixed-complex width}
+\begin{equation}\label{eq:LC-def}
+L_g(\bar c)=\inf_{f'\in\Pi(\bar c)}\max_{x\in X}\Area_g\bigl(f'(x)\bigr)
+\end{equation}
+(cf.\ \cite[Definition~2.2]{WZ24}). Here and below a maximum of areas over the empty set is $0$; in particular $L_g(0)=0$.
+\end{definition}
+
+The next lemma sandwiches the fixed-complex width $L_g(\bar c)$ between $\mu_g(G)$ and $h_g(\bar c)$ whenever $\mu_g(G)$ strictly exceeds the projected boundary height.
+
+\begin{lemma}\label{lem:LC-sandwich}
+Let $g$ be a smooth metric on $S^3$, let $j\ge 1$, let $G\in C_j(\mathscr B;\F_2)$, and let $\bar c=p_\# G+\partial\bar c'\in C_j(\mathscr X;\F_2)$. If $\mu_g(G)>\beta_0:=h_g(\partial\bar c)$, then
+\begin{equation}\label{eq:LC-sandwich}
+\mu_g(G)\le L_g(\bar c)\le h_g(\bar c).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Taking $f'=f$ in \eqref{eq:LC-def} gives $L_g(\bar c)\le\max_{x\in X}\Area_g(f(x))=h_g(\bar c)$. Conversely, any $f'\in\Pi(\bar c)$ is joined to $f$ by a continuous homotopy $\mathcal H:[0,1]\times X\to\mathscr X$ that is stationary on $Z$. By the prism formula on unnormalized chains,
+\begin{equation}\label{eq:prism-LC}
+f'_\#\chi_X+\bar c=\partial\Pi_{\mathcal H}\chi_X+\Pi_{\mathcal H}\partial\chi_X,
+\end{equation}
+where $\Pi_{\mathcal H}$ is the prism operator. Because $\partial\chi_X$ is supported in $Z$ and $\mathcal H(s,x)=f(x)$ for $x\in Z$, every simplex in $\Pi_{\mathcal H}\partial\chi_X$ has image contained in $f(Z)$, so $h_g(\Pi_{\mathcal H}\partial\chi_X)\le\beta_0$. By \eqref{eq:mu-proj} and \eqref{eq:prism-LC}, $f'_\#\chi_X+\Pi_{\mathcal H}\partial\chi_X=\bar c+\partial\Pi_{\mathcal H}\chi_X$ is a competitor for $\mu_g(G)$, whence
+\[
+\mu_g(G)\le\max\bigl\{h_g(f'_\#\chi_X),\beta_0\bigr\}.
+\]
+Since $\mu_g(G)>\beta_0$, this forces $\max_{x\in X}\Area_g(f'(x))\ge h_g(f'_\#\chi_X)\ge\mu_g(G)$. Taking the infimum over $f'$ gives $\mu_g(G)\le L_g(\bar c)$.
+\end{proof}
+
+\subsection{Local area bounds, the touching principle, and compactness of sphere sums}\label{sec:compactness}
+
+We establish uniform coordinate-ball area bounds, the strong maximum principle for touching minimal graphs, compactness of genus-zero sphere sums under $C^2$ convergence of metrics, and preservation of weight one on unstable components under $C^\infty$ convergence of metrics.
+
+\begin{lemma}\label{lem:ball-area-ratios}
+Fix a finite smooth coordinate atlas on $S^3$, open sets with compact closure in the charts that still cover $S^3$, uniform metric-equivalence and first-derivative bounds $C_*>0$ in that atlas, and an area bound $L_0>0$. There exist constants $r_0>0$, $C_0(L_0)>0$, and $C_1>0$ depending only on the atlas, $C_*$, and (for $C_0$) $L_0$, such that for every smooth metric $q'$ on $S^3$ satisfying those atlas bounds and every smooth closed embedded $q'$-minimal surface $S\subset S^3$ with $\Area_{q'}(S)\le L_0$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item In linear coordinates of a chart whose inner open set contains $x_0\in S^3$, centered at $x_0$ and $q'(x_0)$-orthonormal at $x_0$, the area $\alpha_S(r)=\Area_{q'}(S\cap B_r(x_0))$ in the Euclidean coordinate ball $B_r(x_0)$ makes $r\mapsto e^{C_1 r}\alpha_S(r)/r^2$ nondecreasing on $(0,r_0]$ and satisfies $\alpha_S(r)\le C_0(L_0)r^2$ for all $0<r\le r_0$.
+\item If $x_0\in S$, then $\alpha_S(r)\ge C_1^{-1}r^2$ for all $0<r\le r_0$.
+\end{enumerate}
+By uniform comparison of small coordinate balls across the finite atlas, analogous upper and lower $r^2$-bounds hold in the fixed atlas coordinates.
+\end{lemma}
+
+\begin{proof}
+In centered coordinates $q'(x_0)$-orthonormal at $x_0$, the Euclidean radius $r$ satisfies $|\nabla^{q'}r|_{q'}\le 1+Cr$ and $(\nabla^{q'})^2(r^2/2)=q'+O(r)$ for $r\le r_0$, with constants depending only on the atlas and $C_*$. Testing first variation of the $q'$-minimal surface $S$ against radial vector fields approximating $\one_{B_r(x_0)}r\nabla^{q'}r$ and applying the coarea formula at regular values of $r|_S$ gives
+\[
+(2-Cr)\alpha_S(r)\le r\int_{S\cap\partial B_r(x_0)}|\nabla^{q'}_S r|_{q'}\le (1+Cr)r\alpha_S'(r),
+\]
+where the singular part of the distributional derivative of $\alpha_S$ is nonnegative. Choosing $r_0$ small and $C_1$ large yields $\frac{d}{dr}\bigl(e^{C_1 r}\alpha_S(r)/r^2\bigr)\ge 0$ on $(0,r_0]$. Comparing at $r$ and $r_0$ gives $\alpha_S(r)\le e^{C_1 r_0}L_0 r_0^{-2}r^2$, proving~(1). When $x_0\in S$, smoothness of $S$ gives $\lim_{r\downarrow 0}\alpha_S(r)/r^2=\pi$, so monotonicity yields $\alpha_S(r)\ge\pi e^{-C_1 r_0}r^2$, proving~(2).
+\end{proof}
+
+We also record the strong maximum principle for ordered minimal graphs used to identify touching sheets and minimal leaves.
+
+\begin{lemma}\label{lem:touching}
+Let $q'$ be a smooth Riemannian metric on an open set $U\subset\R^3$, and let $\zeta_1\ge\zeta_2$ be smooth functions on an open disk $B_\rho\subset\R^2$ whose graphs are $q'$-minimal, such that $U$ contains the vertical segment between $(x,\zeta_2(x))$ and $(x,\zeta_1(x))$ for every $x\in B_\rho$. If $\zeta_1(x_*)=\zeta_2(x_*)$ at some $x_*\in B_\rho$, then $\zeta_1=\zeta_2$ on $B_\rho$.
+\end{lemma}
+
+\begin{proof}
+Subtracting the minimal graph equations by integrating the linearized operator along $(1-s)\zeta_2+s\zeta_1$ shows that $\zeta=\zeta_1-\zeta_2\ge 0$ solves a second-order uniformly elliptic linear equation $a^{ab}\partial_{ab}\zeta+b^a\partial_a\zeta+c_*\zeta=0$ with bounded smooth coefficients on smaller subdisks. Replacing $c_*$ by $\tilde c_*=\min(c_*,0)\le 0$ makes $\zeta$ satisfy $a^{ab}\partial_{ab}\zeta+b^a\partial_a\zeta+\tilde c_*\zeta\le 0$. If $O_+=\{\zeta>0\}$ were nonempty and properly contained in a connected subdisk, we could choose an open ball $B_{r_1}(y_0)\subset O_+$ whose boundary meets $\partial O_+$ at some point $y_1$. On the annulus $r_1/2\le |y-y_0|\le r_1$, the radial function $\phi(y)=e^{-\lambda|y-y_0|^2}-e^{-\lambda r_1^2}$ satisfies $a^{ab}\partial_{ab}\phi+b^a\partial_a\phi+\tilde c_*\phi>0$ for sufficiently large $\lambda>0$. Comparing $\zeta$ with a small positive multiple of $\phi$ on the two boundary circles of the annulus forces a strictly positive inward derivative of $\zeta$ at $y_1$, contradicting $\nabla\zeta(y_1)=0$.
+\end{proof}
+
+White's compactness theorem \cite[Theorem~2.1]{WhiteComp} assumes $C^\infty$ convergence of the ambient metrics; the next proposition proves compactness of genus-zero sphere sums under $C^2$ metric convergence, as needed when shrinking a minimal-leaf slab in Section~\ref{sec:proof-main}.
+
+\begin{proposition}\label{prop:C2-compactness}
+Let $q_i$ and $q_\infty$ be smooth metrics on $S^3$ such that $q_i\to q_\infty$ in $C^2$. Let $V_i\in\mathcal W_{L_i,\le 0}(q_i)$ satisfy $\sup_i L_i<\infty$ and $\lim_{i\to\infty}L_i=L>0$. After passing to a subsequence, $V_i$ converges as varifolds to some $V\in\mathcal W_{L,\le 0}(q_\infty)$, and $\operatorname{supp}\|V_i\|$ converges to $\operatorname{supp}\|V\|$ in Hausdorff distance.
+\end{proposition}
+
+\begin{proof}
+Let $\kappa_0>0$ be a common upper bound on the sectional curvatures of $q_i$ and $q_\infty$. For any minimal 2-sphere $S$ in $(S^3,q_i)$, the Gauss equation and the Gauss--Bonnet theorem give
+\begin{equation}\label{eq:GB-bounds}
+4\pi=\int_S\Bigl(\sec_{q_i}(TS)-\frac{1}{2}|\mathrm{II}|^2\Bigr)\,dA_{q_i}\le\kappa_0\,\Area_{q_i}(S),\qquad \int_S|\mathrm{II}|^2\,dA_{q_i}\le 2\kappa_0\,\Area_{q_i}(S).
+\end{equation}
+Since $\sup_i L_i<\infty$, \eqref{eq:GB-bounds} uniformly bounds the number of component spheres in $V_i$, their integer weights, and the total squared second fundamental form of the unweighted disjoint union $S^{(i)}=\operatorname{supp}\|V_i\|$. Passing to a subsequence, the weighted varifolds $V_i$ converge weakly to a $q_\infty$-varifold $V$ of mass $L$, and the unweighted curvature measures $|\mathrm{II}_{S^{(i)}}|^2\,dA_{q_i}$ converge weakly to a finite Radon measure on $S^3$. By Lemma~\ref{lem:ball-area-ratios}, $\|V\|(B_r(x_0))\le C r^2$ for small balls, so $\|V\|$ has no point atoms, and the lower bound $\Area_{q_i}(S^{(i)}\cap B_r(x))\ge C_1^{-1}r^2$ for $x\in S^{(i)}$ implies that $\operatorname{supp}\|V_i\|$ converges to $\operatorname{supp}\|V\|$ in Hausdorff distance.
+
+We next show that $|\mathrm{II}_{S^{(i)}}|$ is locally uniformly bounded outside a finite subset of $S^3$. Suppose $|\mathrm{II}_{S^{(i)}}|$ is unbounded on every neighborhood of $x_0\in S^3$, and fix a small Euclidean coordinate ball $B_\rho(x_0)$. Choose $x_i\in S^{(i)}\cap B_\rho(x_0)$ maximizing $|\mathrm{II}_{S^{(i)}}(x)|(\rho-|x-x_0|)$. Along a subsequence this maximum tends to infinity, so $\lambda_i:=|\mathrm{II}_{S^{(i)}}(x_i)|\to\infty$ and $\lambda_i(\rho-|x_i-x_0|)\to\infty$. Translate $x_i$ to the origin, dilate coordinates by $\lambda_i$, rescale $q_i$ by $\lambda_i^2$, and write $\tilde S^{(i)}=\lambda_i(S^{(i)}-x_i)$ in these coordinates. A subsequence of the rescaled metrics converges locally in $C^2$ to the constant Euclidean-equivalent metric $q_\infty(x_*)$ at a limit point $x_*$, with uniformly bounded Christoffel symbols. On the unit ball $B_1(0)$, $\tilde S^{(i)}$ has $|\mathrm{II}|\le 2$ everywhere and $|\mathrm{II}(0)|=1$.
+
+Metric equivalence and bounded Christoffel symbols bound the Euclidean second fundamental form on $B_1(0)$. Lifting radial segments from $0$ in the Euclidean tangent plane $T_0\tilde S^{(i)}$ by the inverse differential of orthogonal projection (which has norm at most $2$ while the slope is at most $1$, while the Euclidean normal varies at rate $O(1)$ along arclength) shows that the sheet through $0$ is a smooth graph $\zeta_i$ with gradient at most $1$ and bounded Hessian over a disk $B_{2r_1}\subset T_0\tilde S^{(i)}$ of uniform radius $2r_1>0$. In the minimal graph equation, the principal matrix is the inverse induced metric and the right-hand side contracts the ambient Christoffel symbols with graph tangents divided by the vertical component of the unit conormal. Uniform slope, Hessian, and $C^2$-metric bounds make the principal matrix uniformly elliptic and Lipschitz and the right-hand side uniformly Lipschitz on $B_{2r_1}$. Rescaling $B_{2r_1}$ to $B_2$ and applying the interior Schauder estimate \cite[Theorem~6.2]{GT} with H\"older exponent $1/2$ yields a uniform $C^{2,1/2}$ bound on $B_{r_1}$. Since $|\mathrm{II}(0)|=1$, it follows that $|\mathrm{II}|\ge 1/2$ on a subdisk of uniform positive radius, giving a uniform positive lower bound $\varepsilon_0>0$ for $\int_{\tilde S^{(i)}\cap B_1(0)}|\mathrm{II}|^2$. By scale invariance of $\int|\mathrm{II}|^2$ in dimension two, every sufficiently small closed ball around $x_0$ receives at least $\varepsilon_0$ in the weak limit of the curvature measures. Since the total curvature measure is bounded, at most finitely many such concentration points $E_0\subset S^3$ can exist.
+
+On $S^3\setminus E_0$, pass to a further subsequence along which the closed subsets $\{(x,T_x S^{(i)}):x\in S^{(i)}\}$ of the Grassmannian bundle converge in Hausdorff distance. At any $x\in(\operatorname{supp}\|V\|)\setminus E_0$, two distinct limiting tangent planes would produce, by the uniform local graph construction above, two transverse limiting graph disks through $x$, forcing self-intersections of $S^{(i)}$ for large $i$; hence the limiting tangent plane at $x$ is unique. Around $x$ choose a small coordinate cylinder over its limiting tangent plane with base radius much smaller than its height so that all sheets of $S^{(i)}$ in the cylinder have small slope. By the radial lifting argument from points over the base center with height in the middle half of the cylinder, every sheet meeting a smaller concentric cylinder extends to a full graph over the base disk; these graphs are pairwise disjoint (since $S^{(i)}$ is embedded) and bounded in number by the area bound. Passing to a subsequence fixes the number of distinct sheets and their integer multiplicities, and Arzel\`a--Ascoli with the $C^{2,1/2}$ bound gives $C^2$ convergence to $q_\infty$-minimal graphs. Because $q_\infty$ is $C^\infty$, first difference quotients of a limiting graph solve linear uniformly elliptic equations with the same principal matrix and $C^{0,1/2}$ right-hand sides; iterating \cite[Theorem~6.2]{GT} shows that the limiting graphs are $C^\infty$. Ordered limiting graphs that touch coincide by Lemma~\ref{lem:touching}. Covering $S^3\setminus E_0$ by countably many cylinders and extracting diagonally shows that $(\operatorname{supp}\|V\|)\setminus E_0$ is a smooth, properly embedded $q_\infty$-minimal surface on which $V$ has locally constant positive integer weights.
+
+For each $x_*\in E_0\cap\operatorname{supp}\|V\|$, exhaustion of a punctured coordinate ball $B_\rho(x_*)\setminus\{x_*\}$ gives finite $q_\infty$-area and finite total curvature for $(\operatorname{supp}\|V\|)\setminus E_0$ there, and absence of point atoms of $\|V\|$ implies that $x_*$ lies in the closure of $(\operatorname{supp}\|V\|)\setminus E_0$. White's point-removability theorem \cite[Theorem~5.1]{WhiteComp} in the fixed smooth metric $q_\infty$ shows that $\operatorname{supp}\|V\|$ extends smoothly across $E_0$ as a smooth closed embedded $q_\infty$-minimal surface.
+
+Every connected component $S_*$ of $\operatorname{supp}\|V\|$ is two-sided in $S^3$. Removing small disks around $S_*\cap E_0$ leaves a compact connected surface $S_*'$ over which the sheets of $S^{(i)}$ form ordered normal graphs in a tubular neighborhood for large $i$; lifting $S_*'$ to the top sheet embeds $S_*'$ into a component 2-sphere of $S^{(i)}$, so $S_*'$ and hence $S_*$ has genus zero. Connectedness of $S_*\setminus E_0$ gives a single positive integer weight on $S_*$, and absence of mass atoms shows that $V\in\mathcal W_{L,\le 0}(q_\infty)$.
+\end{proof}
+
+When the metrics converge in $C^\infty$, White's theorem \cite[Theorem~2.1]{WhiteComp} further preserves multiplicity one on unstable components.
+
+\begin{proposition}\label{prop:Cinf-closure}
+Let $g_i$ and $g$ be smooth metrics on $S^3$ with $g_i\to g$ in $C^\infty$, and let $V_i\in\mathcal W^*_{L_i,\le 0}(g_i)$ satisfy $\lim_{i\to\infty}L_i=L\in(0,\infty)$. After passing to a subsequence, $V_i$ converges as varifolds to some $V\in\mathcal W^*_{L,\le 0}(g)$, and $\operatorname{supp}\|V_i\|$ converges to $\operatorname{supp}\|V\|$ in Hausdorff distance; in particular, if each $\operatorname{supp}\|V_i\|$ is connected, then $\operatorname{supp}\|V\|$ is connected.
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:GB-bounds}, the number of components of $V_i$ and their weights are uniformly bounded. Applying \cite[Theorem~2.1]{WhiteComp} to the unweighted disjoint unions $S^{(i)}=\operatorname{supp}\|V_i\|$ (which have bounded area and genus zero) yields a subsequence converging smoothly outside a finite set $E_0$ to a smooth closed embedded $g$-minimal surface, each of whose components is two-sided and, by the normal-tube sheet-lifting argument in the proof of Proposition~\ref{prop:C2-compactness}, a 2-sphere. Passing to a weak limit $V$ of $V_i$ gives a $g$-stationary varifold with locally constant positive integer weights on each component away from $E_0$. At any $x_*\in E_0$, testing $g$-stationarity of $V$ in centered coordinates against $\mathcal X_r(x)=\chi(|x|/r)x$ (with $\chi\in C^\infty_c((-1,1))$ equal to $1$ near $0$) and letting $r\downarrow 0$ excludes any point atom of $\|V\|$ by dominated convergence, since the tangential divergence of $\mathcal X_r$ is uniformly bounded, vanishes pointwise off $x_*$, and equals $2$ at $x_*$.
+
+Let $S_*$ be a $g$-unstable component of $\operatorname{supp}\|V\|$. Because $S_*$ is two-sided and unstable, \cite[Theorem~2.1]{WhiteComp} implies that $S^{(i)}$ converges to $S_*$ smoothly everywhere with sheet multiplicity one. A function $\phi\in C^\infty(S_*)$ with $Q(\phi)<0$ transfers by normal projection to the single nearby component sphere of $V_i$ for large $i$, showing that this component is $g_i$-unstable and therefore carries weight one in $V_i\in\mathcal W^*_{L_i,\le 0}(g_i)$. Hence $S_*$ has weight one in $V$, so $V\in\mathcal W^*_{L,\le 0}(g)$. Hausdorff convergence of supports follows from Lemma~\ref{lem:ball-area-ratios}(2), which preserves connectedness in the limit.
+\end{proof}
+
+\subsection{Relative min-max}\label{sec:relative-realization}
+
+We use the relative Simon--Smith min-max theory of Wang--Zhou \cite[Sections~2, 3 and~7]{WZ24}, with the fixed-domain relative homotopy convention of \cite[Definitions~2.1--2.2]{WZ24} and target the space $\mathscr X$ of smooth sphere images, without graph degenerations; the classes $\Pi(\bar c)$ of Definition~\ref{def:cubical-realization} are of this kind, with $X$ a cubical subcomplex of $I(n_1,0)$. As in \cite[proof of Theorem~7.3]{WZ24}, for the area functional the tightening can be performed on varifolds alone, with the boundary image in the fixed set as in \cite[Theorem~2.7]{WZ24}; the isotopies preserve smooth images, and a strict gap $L>\max_Z\Area_g$ keeps the boundary out of the critical set. A stationary limit of a min-max sequence which is almost minimizing in small annuli is an element of $\mathcal W_{L,\le 0}(g)$, by the regularity and genus bound for the area functional used in \cite[proof of Theorem~2.3]{WZ26}. Fix a smooth metric on the Grassmannian bundle of two-planes and let $\mathbf F(V,W)=\sup_\phi\bigl|\int\phi\,dV-\int\phi\,dW\bigr|$, the supremum over functions $\phi$ on the bundle with $\sup|\phi|\le 1$ and Lipschitz constant at most $1$; on sets of bounded mass $\mathbf F$ induces the varifold weak topology, and $\mathbf F(V,W)\ge\bigl|\|V\|(S^3)-\|W\|(S^3)\bigr|$.
+
+The first statement is the extra tightening in the proof of \cite[Theorem~7.3]{WZ24}: a minimizing sequence can be chosen whose slices of nearly maximal area lie close to the sphere sums of mass $L$.
+
+\begin{proposition}\label{prop:localization}
+Let $g$ be a smooth metric on $S^3$, let $(X,Z)$ be a finite cubical subcomplex pair of $I(n_1,0)$, let $f_0:X\to\mathscr X$ be continuous, and let $L$ be the width of the $(X,Z)$-homotopy class $\Pi$ of $f_0$. Suppose $L>\beta_0:=\max_{z\in Z}\Area_g(f_0(z))$ \textup{(}or $L>0$ and $\beta_0=0$ when $Z=\varnothing$\textup{)}. Then $\mathcal W_{L,\le 0}(g)$ is nonempty and compact, and for every open varifold neighborhood $\mathcal U$ of $\mathcal W_{L,\le 0}(g)$ there exist $\eta\in(0,L-\beta_0)$ and a minimizing sequence $f_n\in\Pi$ such that, for all sufficiently large $n$,
+\begin{equation}\label{eq:localized-band}
+\Area_g(f_n(x))\ge L-\eta\quad\Longrightarrow\quad |f_n(x)|_g\in\mathcal U.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Compactness follows from Proposition~\ref{prop:C2-compactness} with $q_i=g$, and nonemptiness from \cite[Lemma~3.10]{WZ24} and the regularity recalled above. Fix $a>0$ such that the $\mathbf F$-neighborhood of radius $a$ of $\mathcal W_{L,\le 0}(g)$ lies in $\mathcal U$, and let $N$ be the overlap bound of the cover in the proof of \cite[Lemma~3.10]{WZ24}, which depends only on $n_1$. By Lemma~\ref{lem:ball-area-ratios} and \eqref{eq:GB-bounds}, choose $r>0$ such that every element of $\mathcal W_{L,\le 0}(g)$ has mass less than $a/(16N)$ in every ball of radius $2r$; then, testing Lipschitz cutoffs, choose $0<\varepsilon<\min\{a/4,L-\beta_0\}$ such that every varifold within $\mathbf F$-distance $\varepsilon$ of $\mathcal W_{L,\le 0}(g)$ has mass less than $a/(8N)$ in every ball of radius $r$.
+
+Take a pulled-tight minimizing sequence and apply the argument of \cite[Lemmas~7.4 and~7.5]{WZ24} to the closed set of parameters whose slices have $\mathbf F$-distance at least $\varepsilon$ from $\mathcal W_{L,\le 0}(g)$, using only admissible collections of annuli of outer radius at most $r$. This restriction is legitimate: otherwise the diagonal argument of \cite[proof of Lemma~3.10, Claim~2]{WZ24} gives a min-max subsequence which is almost minimizing in every such collection, hence in small annuli at every point (the test annuli after \cite[Corollary~3.11]{WZ24} can be taken inside radius $r$), and its limit lies in $\mathcal W_{L,\le 0}(g)$, a contradiction. The cover is needed only on parameters of area at least $L-\varepsilon_0$ and can be taken disjoint from $Z$, since $\beta_0<L-\varepsilon_0$ for the constant $\varepsilon_0$ of \cite[Lemma~7.5]{WZ24}; we allow total area increase $\delta_n\to 0$. At each parameter the active isotopies are supported in at most $N$ balls of radius $r$, and nothing changes outside their union. Hence a slice within $\mathbf F$-distance $\varepsilon$ of $\mathcal W_{L,\le 0}(g)$ moves by at most twice its mass in these balls plus $\delta_n$, so it stays within distance $a$ for large $n$. On the far parameters \cite[Lemma~7.5]{WZ24} (or the strict alternative of \cite[Lemma~7.4]{WZ24}) gives $\limsup_n$ of the maximal area less than $L$. Taking $\eta$ smaller than this gap and than $L-\beta_0$ gives \eqref{eq:localized-band}; since $\delta_n\to 0$, the new sequence is still minimizing.
+\end{proof}
+
+\begin{remark}\label{rem:localization-tighten}
+Proposition~\ref{prop:localization} localizes unoriented sphere images in $\mathscr X$: $\mathcal U$ is a neighborhood in the space of varifolds, and no convergence of chosen complementary regions is asserted.
+\end{remark}
+
+When the sphere sums of mass $L$ avoid a fixed cube, the side occupying most of the cube lifts the localized high part to $\mathscr B$, and the multiplicity one theorem of Wang--Zhou applies.
+
+\begin{proposition}\label{prop:mult-one}
+In the setting of Proposition~\ref{prop:localization}, suppose that there is an open coordinate cube $D\Subset S^3$ such that every element of $\mathcal W_{L,\le 0}(g)$ has support disjoint from $\overline D$. Then $\mathcal W^*_{L,\le 0}(g)\ne\varnothing$.
+\end{proposition}
+
+\begin{proof}
+We follow \cite[proof of Theorem~7.3, Steps~2 and~3]{WZ24}, with the lift given by the cube test instead of \cite[(7.2)]{WZ24}. By Lemma~\ref{lem:cube-test} and compactness, testing against a smooth cutoff equal to $1$ on $\overline D$ and supported away from the supports of $\mathcal W_{L,\le 0}(g)$ gives an open varifold neighborhood $\mathcal U$ of $\mathcal W_{L,\le 0}(g)$ such that every $S\in\mathscr X$ with $|S|_g\in\mathcal U$ has one side with $D$-volume fraction $v>2/3$ and the other with $v<1/3$. Let $\eta$ and $f_n$ be given by Proposition~\ref{prop:localization}. Subdivide $X$ until $\Area_g\circ f_n$ oscillates by less than $\eta/8$ on every cell, let $X_n^+$ be the union of the cells meeting $\{\Area_g\circ f_n\ge L-\eta/2\}$, let $X_n^-$ be the union of the remaining cells, and set $Z_n^+=X_n^+\cap X_n^-$. Then $X_n^+\cap Z=\varnothing$, $|f_n|_g\in\mathcal U$ on $X_n^+$, $\Area_g\circ f_n<L-\eta/2$ on $Z_n^+$, and choosing the side with $v>2/3$ lifts $f_n|_{X_n^+}$ to $\tilde f_n:X_n^+\to\mathscr B$. A homotopy of $\tilde f_n$ relative to $Z_n^+$ projects to a homotopy of $f_n|_{X_n^+}$ relative to $Z_n^+$, which extends by the constant homotopy on $X_n^-$ to a homotopy in $\Pi$; since the slices over $X_n^-$ have area less than $L$, the width $\tilde L_n$ of the $(X_n^+,Z_n^+)$-homotopy class of $\tilde f_n$ in $\mathscr B$ satisfies
+\[
+\max_{Z_n^+}\Area_g\circ\tilde f_n<L\le\tilde L_n\le\max_X\Area_g\circ f_n\longrightarrow L.
+\]
+\textup{(}If $Z_n^+=\varnothing$, adjoin to $X_n^+$ and to $Z_n^+$ one isolated vertex mapped to a fixed region bounded by a sphere of area less than $L/2$.\textup{)} By \cite[Theorem~7.2]{WZ24}, whose genus bound with $g_0=0$ makes every component a sphere, $\mathcal W^*_{\tilde L_n,\le 0}(g)\ne\varnothing$ for large $n$, and Proposition~\ref{prop:Cinf-closure} gives $\mathcal W^*_{L,\le 0}(g)\ne\varnothing$.
+\end{proof}
+
+\begin{proposition}\label{prop:chain-realization}
+Let $g$ be a smooth metric on $S^3$, let $j\ge 1$, and let $G\in C_j(\mathscr B;\F_2)$ with $\mu_g(G)>h_g((1+T)\partial G)$. If, for some open coordinate cube $D\Subset S^3$ and $\varepsilon_D>0$, every element of $\mathcal W_{L',\le 0}(g)$ with $\mu_g(G)\le L'\le\mu_g(G)+\varepsilon_D$ has support disjoint from $\overline D$, then $\mathcal W^*_{\mu_g(G),\le 0}(g)\ne\varnothing$.
+\end{proposition}
+
+\begin{proof}
+Choose reduced competitors $\bar c_n=p_\# G+\partial\bar c'_n$ with $h_g(\bar c_n)\to\mu_g(G)$. By Lemma~\ref{lem:LC-sandwich}, $L_g(\bar c_n)\to\mu_g(G)$ and $L_g(\bar c_n)\ge\mu_g(G)>h_g(\partial\bar c_n)$, so Proposition~\ref{prop:mult-one} gives $\mathcal W^*_{L_g(\bar c_n),\le 0}(g)\ne\varnothing$ for large $n$, and Proposition~\ref{prop:Cinf-closure} with $g_n=g$ concludes.
+\end{proof}
+
+We next allow the boundary of the chain to vary within a collection closed under absolute boundaries.
+
+\begin{lemma}\label{lem:varying-chain}
+Let $\mathcal A\subset C_j(\mathscr B;\F_2)$, $j\ge 1$, be a nonempty collection of chains closed under addition of $\partial c'$ for all $c'\in C_{j+1}(\mathscr B;\F_2)$. For any smooth metric $q'$ on $S^3$, define
+\begin{equation}\label{eq:M-calG}
+\mathbf L(q')=\inf_{c\in\mathcal A} h_{q'}(p_\# c).
+\end{equation}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item The function $q'\mapsto \mathbf L(q')$ is continuous with respect to $C^0$ convergence of metrics.
+\item Suppose for a smooth metric $g$ and a constant $\beta_0\ge 0$ that $\mathbf L(g)>0$ and $h_g(\partial p_\# c)\le\beta_0<\mathbf L(g)$ for all $c\in\mathcal A$. Then every $c\in\mathcal A$ with $\bar c=p_\# c$ satisfies
+\begin{equation}\label{eq:four-widths}
+\mathbf L(g)\le\mu_g(c)\le L_g(\bar c)\le h_g(\bar c).
+\end{equation}
+If moreover, for some open coordinate cube $D\Subset S^3$ and $\varepsilon_D>0$, every element of $\mathcal W_{L',\le 0}(g)$ with $\mathbf L(g)\le L'\le\mathbf L(g)+\varepsilon_D$ has support disjoint from $\overline D$, then $\mathcal W^*_{\mathbf L(g),\le 0}(g)$ is nonempty.
+\item Under the hypotheses of~\textup{(2)}, including the cube $D$, if an open interval $(\lambda_1,\lambda_2)$ containing $\mathbf L(g)$, with $\lambda_2\le \mathbf L(g)+\varepsilon_D$, contains no other value $L'$ with $\mathcal W^*_{L',\le 0}(g)\ne\varnothing$, then every $c\in\mathcal A$ with $h_g(p_\# c)<\lambda_2$ satisfies $L_g(p_\# c)=\mathbf L(g)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Uniform comparison of two-plane area elements between $C^0$-close metrics gives~(1). Under the hypotheses of~(2), for any $c\in\mathcal A$ and $\bar c'\in C_{j+1}(\mathscr X;\F_2)$, lifting $\bar c'$ simplex by simplex to $c'\in C_{j+1}(\mathscr B;\F_2)$ gives $c+\partial c'\in\mathcal A$ with $p_\#(c+\partial c')=p_\# c+\partial\bar c'$. Taking the infimum over $\bar c'$ yields $\mathbf L(g)\le\mu_g(c)$ by \eqref{eq:mu-proj} and \eqref{eq:M-calG}, and \eqref{eq:LC-sandwich} gives \eqref{eq:four-widths}. With the cube $D$, Proposition~\ref{prop:chain-realization} gives $\mathcal W^*_{\mu_g(c),\le 0}(g)\ne\varnothing$ whenever $h_g(p_\# c)<\mathbf L(g)+\varepsilon_D$; taking $c_n\in\mathcal A$ with $h_g(p_\# c_n)\to \mathbf L(g)$ forces $\mu_g(c_n)\to \mathbf L(g)$, and Proposition~\ref{prop:Cinf-closure} yields $\mathcal W^*_{\mathbf L(g),\le 0}(g)\ne\varnothing$. For~(3), if $h_g(\bar c)<\lambda_2$, then \eqref{eq:four-widths} places $L_g(\bar c)$ in $[\mathbf L(g),\lambda_2)$, and Proposition~\ref{prop:mult-one} gives $\mathcal W^*_{L_g(\bar c),\le 0}(g)\ne\varnothing$; isolation of $\mathbf L(g)$ forces $L_g(\bar c)=\mathbf L(g)$.
+\end{proof}
+
+\section{The finite list of spheres and product foliations}\label{sec:list}
+
+A side of an embedded minimal 2-sphere $S$ is \emph{contracting} \textup{(}respectively \emph{expanding}\textup{)} if $S$ has a foliated collar on that side whose leaves other than $S$ have mean curvature vector pointing toward \textup{(}respectively away from\textup{)} $S$.
+
+\subsection{Closed extensions and an interior sphere}\label{sec:closed-ext}
+
+We extend domains bounded by contracting spheres to closed metrics on $S^3$ in which minimal surfaces of bounded area cannot leave the domain; this is the construction of Song \cite[Section~2.2]{Song} (see also \cite[Section~8.2]{WZ24}) with the cylindrical ends capped off.
+
+\begin{proposition}\label{prop:closed-extension}
+Let $g_0$ be a smooth metric on $S^3$, and let $N\subset S^3$ be a compact connected domain bounded by finitely many pairwise disjoint $g_0$-minimal 2-spheres, each contracting on the $N$-side \textup{(}allowing $N=S^3$\textup{)}. Fix disjoint collars $[0,t_0]\times S^2$ of the components of $\partial N$ in $N$ with $t=0$ on $\partial N$, $t$ increasing into $N$, and contracting leaves $\{t=\mathrm{const}\}$. There exists a sequence of smooth metrics $g_{0,i}$ \textup{(}$i\ge i_0$, where $1/i_0<t_0$\textup{)} on $S^3$ agreeing with $g_0$ on $N\setminus\{0\le t<1/i\}$ \textup{(}with $g_{0,i}=g_0$ when $\partial N=\varnothing$\textup{)} such that, for every fixed $L<\infty$ and all sufficiently large $i$, every connected, closed, embedded $g_{0,i}$-minimal surface in $S^3$ of $g_{0,i}$-area at most $L$ is contained in $N\setminus\{0\le t\le 1/i\}$.
+\end{proposition}
+
+\begin{proof}
+On each boundary collar write $g_0=\ell^2dt^2+\gamma_t$ in transported coordinates; contraction means that $h_*=\partial_t\log dA_{\gamma_t}$ vanishes at $t=0$ and is positive for $0<t\le t_0$. Set $g_{0,i}=\ell(x,\zeta_i(\tilde t))^2d\tilde t^2+\gamma_{\zeta_i(\tilde t)}$ on $[-i,t_0]$, with $\zeta_i(\tilde t)=i^{-1}\zeta_0(i\tilde t)$, where $\zeta_0$ is smooth, equals the identity on $[1,\infty)$, has a positive limit at $-\infty$, and satisfies $0<\zeta_0'\le 1$. Thus $g_{0,i}=g_0$ for $\tilde t\ge 1/i$, and the cylinder has uniformly elliptic, uniformly $C^1$-bounded coefficients and positive leaf log-density derivative $\zeta_i'h_*$. Continue slightly into a cap, interpolating the lapse to $1$ and the fixed-determinant part of the angular metric to the round one, and independently interpolating its area density strictly increasingly from that of a sufficiently small Euclidean polar ball to the prescribed end density, matching on collars. By the maximum principle every closed minimal surface meets the core $\{\tilde t\ge t_0\}$. Fix $L$ and suppose that $g_{0,i}$-minimal surfaces $S_i$ of area at most $L$ reach $\{\tilde t\le 1/i\}$ on one end. The monotonicity formula \cite[Lemma~2]{Song}, applied in rescaled charts with small $C^1$ error, bounds their depth uniformly, and a subsequence converges as varifolds with supports converging in Hausdorff distance to a connected set meeting the closed core and $\{\tilde t\le 0\}$. Write $V'$ for the restriction of the limit to $\operatorname{int}N$, extended by zero; it is stationary in $\operatorname{int}N$, where the metrics eventually agree with $g_0$, and integral there by \cite[Proposition~3]{Song}. Writing $\ell_i(x,\tilde t)=\ell(x,\zeta_i(\tilde t))$ and $\theta_i=|P_{TS_i}(\ell_i^{-1}\partial_{\tilde t})|^2$, block diagonality gives $\operatorname{div}_{S_i}\partial_{\tilde t}\le\zeta_i'h_*+C\theta_i\le C(i^{-1}+\tilde t_++\theta_i)$. Following \cite[proof of Theorem~10, Step~3]{Song}, test with $e^{-k\tilde t}\chi(\tilde t/\delta)\partial_{\tilde t}$, cut off below the depth bound, where $\chi$ decreases from $1$ to $0$ on $[0,3]$ with $-\chi'\ge c>0$ on $[1,2]$. Taking $k>C$ absorbs the tilt term and gives $\int_{\{\delta<\tilde t<2\delta\}}\theta_i\,dA\le C(L)\delta(\delta+i^{-1})$. Passing first to the limit, cutting off the interior stationarity across this strip costs, by Cauchy--Schwarz, at most $C_X\|V'\|(\{\delta<t<2\delta\})^{1/2}\to 0$; hence $V'$ is stationary across $\partial N$. Connectedness of the limiting support supplies interior points approaching the touched boundary component, and on its half-collar the maximum principle of White \cite[Theorem~4(2)]{WhiteMax} splits off a nonzero multiple of that component, impossible since $\|V'\|(\partial N)=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:interior-existence}
+Under the hypotheses of Proposition~\ref{prop:closed-extension}, $\operatorname{int}N$ contains at least one smooth embedded $g_0$-minimal 2-sphere.
+\end{lemma}
+
+\begin{proof}
+If $N=S^3$ this is \cite[Theorem~6.3]{WZ26}. Otherwise fix $0<t_1<t_0/2$, and discard the indices with $1/i\ge t_1$. In $(S^3,g_{0,i})$ choose a joining tree in the core and an open coordinate cube $D$ away from it and from the collars. Advance all cap spheres simultaneously from small positive radii to the leaves at height $t_1$, keeping their chosen balls joined throughout by rounded tubes along the tree continued radially to the moving leaves. After fixing the initial radii, choose the tube radius $r_i$ so small that the tube cost, $O_i(r_i)$ uniformly in time, is negligible; the leaf areas are uniformly bounded up to $t_1$ by monotonicity. At $t_1$ enlarge the tubes to a fixed small radius in the unchanged region, then shrink the now fixed complementary ball in ball coordinates, choosing its exterior. Its maximal area is bounded independently of $i$, its two ends have $D$-volume fractions $0$ and $>3/4$ and areas below $(4C_D)^{-1}$, and every path with these ends crosses $v=1/2$. By Lemma~\ref{lem:cube-test} the width of its relative class is at least $(2C_D)^{-1}$, so \cite[Theorem~7.2]{WZ24} gives a $g_{0,i}$-minimal sphere sum of bounded mass, whose components lie in $\operatorname{int}N$ by Proposition~\ref{prop:closed-extension}.
+\end{proof}
+
+\subsection{Reduction to spheres expanding on both sides}\label{sec:reduction-products}
+
+\begin{lemma}\label{lem:collar-dichotomy}
+Let $g_0$ be a smooth metric on $S^3$ admitting only finitely many smooth embedded minimal 2-sphere images. Then every smooth embedded $g_0$-minimal 2-sphere $S\subset S^3$ has a smooth foliated collar in which each side is either contracting or expanding.
+\end{lemma}
+
+\begin{proof}
+If the lowest eigenvalue of the Jacobi operator on $S$ is nonzero, normal exponential graphs along a positive first eigenfunction have mean curvature of strict sign for small nonzero parameters by linearization (contracting for positive first eigenvalue and expanding for negative first eigenvalue). If the lowest eigenvalue is zero, $S$ is two-sided and degenerate stable in $(S^3,g_0)$, and \cite[Lemma~11]{Song} provides a smooth one-parameter family of normal graphs of positive initial speed through $S$, each having mean curvature of strict sign or identically zero; if minimal graphs accumulated on either side of $S$, $(S^3,g_0)$ would contain infinitely many minimal sphere images, contradicting finiteness (see also \cite[Proposition~2 and Theorem~6]{Deaibes}).
+\end{proof}
+
+\begin{lemma}\label{lem:contracting-cuts}
+Let $g_0$ be a smooth metric on $S^3$ admitting only finitely many smooth embedded minimal 2-sphere images, and let $N_0\subset S^3$ be a compact connected domain bounded by pairwise disjoint $g_0$-minimal 2-spheres each contracting on the $N_0$-side \textup{(}allowing $N_0=S^3$\textup{)}. Then there exists a compact connected subdomain $N_*\subset N_0$ bounded by pairwise disjoint $g_0$-minimal 2-spheres each contracting on the $N_*$-side \textup{(}allowing $N_*=S^3$\textup{)} such that $\operatorname{int}N_*$ contains at least one $g_0$-minimal 2-sphere, and every $g_0$-minimal 2-sphere in $\operatorname{int}N_*$ is expanding on both sides.
+\end{lemma}
+
+\begin{proof}
+Starting from $N=N_0$, whenever $\operatorname{int}N$ contains a $g_0$-minimal sphere $S$ having a contracting side (by Lemma~\ref{lem:collar-dichotomy}), replace $N$ by the closure $N'$ of the component of $N\setminus S$ on that contracting side. Note that $N\setminus S$ has exactly two connected components because any path in $N$ meeting $S$ stops on first reaching a collar of $S$ and each side of the collar is connected. The new boundary component $S$ contracts on the $N'$-side, and every retained boundary component of $N$ retains a contracting collar in $N'$ after shortening by compact separation from $S$. At each cut the finite number of $g_0$-minimal spheres in $\operatorname{int}N$ strictly decreases, yet by Lemma~\ref{lem:interior-existence} it remains at least one. After finitely many cuts no interior minimal sphere has a contracting side, yielding $N_*$.
+\end{proof}
+
+Around a least-area interior sphere the closed extensions carry an open product foliation whose leaf areas decrease to zero at both ends.
+
+\begin{proposition}\label{prop:central-product}
+Let $g_0$ and $N_*$ be as in Lemma~\ref{lem:contracting-cuts}, let $\Sigma\subset\operatorname{int}N_*$ be a $g_0$-minimal 2-sphere of least $g_0$-area $A=\Area_{g_0}(\Sigma)>0$ among all $g_0$-minimal 2-spheres in $\operatorname{int}N_*$, and let $g_{0,i}$ be the closed extensions of Proposition~\ref{prop:closed-extension} applied to $N_*$ so as to leave $g_0$ unchanged on a fixed expanding orthogonal collar of $\Sigma$ \textup{(}with $g_{0,i}=g_0$ when $N_*=S^3$\textup{)}. For all sufficiently large $i$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $(S^3,g_{0,i})$ contains no smooth embedded minimal 2-sphere of $g_{0,i}$-area strictly less than $A$, and fixing one collar leaf on each side of $\Sigma$ bounds two closed three-balls away from $\Sigma$ that are strictly mean convex and contain no interior embedded $g_{0,i}$-minimal 2-sphere of any area.
+\item There exist smooth product embeddings $\Psi_i:S^2\times(-1,1)\to S^3$ onto $S^3\setminus(\Sigma_{i,-1}\cup\Sigma_{i,1})$, where $\Sigma_{i,-1}$ and $\Sigma_{i,1}$ are disjoint finite unions of smooth arcs, such that the leaves $\Sigma_{i,t}=\Psi_i(S^2\times\{t\})$ satisfy $\Sigma_{i,0}=\Sigma$, $\Area_{g_{0,i}}(\Sigma_{i,0})=A$, $\Area_{g_{0,i}}(\Sigma_{i,t})<A$ for all $t\ne 0$, and
+\begin{equation}\label{eq:end-vanish}
+\lim_{t\to\pm 1}\Area_{g_{0,i}}(\Sigma_{i,t})=0,\qquad \lim_{t\to\pm 1}\Vol_{g_{0,i}}(\mathcal D_{i,t})=0,
+\end{equation}
+where $\mathcal D_{i,t}$ denotes the closed three-ball bounded by $\Sigma_{i,t}$ containing $\Sigma_{i,-1}$ for $t<0$ and $\Sigma_{i,1}$ for $t>0$.
+\item On a central subinterval $(-\tau_*,\tau_*)\subset(-1,1)$, $\Psi_i$ and $g_{0,i}$ are independent of $i$ and coincide with the fixed orthogonal collar of $\Sigma$, and for every closed interval $I'\subset(-\tau_*,\tau_*)$ with $0\in\operatorname{int}I'$ there exists $a_*>0$ independent of $i$ such that $\Area_{g_{0,i}}(\Sigma_{i,t})\le A-a_*$ for all $t\in(-1,1)\setminus I'$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:closed-extension} with $L=A$, every $g_{0,i}$-minimal 2-sphere of area at most $A$ lies in the unchanged part of $\operatorname{int}N_*$, where $g_{0,i}=g_0$, and so has area at least $A$. Let $\Sigma_\pm$ be leaves of the expanding collar on the two sides of $\Sigma$, of area less than $A$, and let $\mathcal D^0_\pm$ be the strictly mean convex balls they bound away from $\Sigma$. If $\operatorname{int}\mathcal D^0_+$ contained a $g_{0,i}$-minimal sphere $S'$, minimizing area in the region between $\Sigma_+$ and $S'$, in the isotopy class of an interior sphere parallel to $\Sigma_+$, would produce a minimal sphere of area less than $A$ \cite[Section~6, Theorems~1 and~1', (1.4)--(1.5)]{MSY}: nearby leaves bound the infimum by $\Area(\Sigma_+)<A$, and a closed two-form of integral one on that class keeps it positive. This proves~(1). By~(1) and \cite[Theorem~8.1]{HK}, $\mathcal D^0_\pm$ is foliated by mean convex spheres of decreasing area converging in Hausdorff distance to a finite union of smooth arcs; for each smooth neighborhood $O$ of the limiting arcs relatively compact in $\operatorname{int}\mathcal D^0_\pm$, the nested balls eventually lie in $O$, and their boundary areas are then at most $\Area(\partial O)$. Indeed, up to any such leaf, the ordered graph interpolation below can be taken arbitrarily $C^2$-close leafwise to the mean convex family, keeping that leaf fixed; its outward unit normals have divergence at least $-\epsilon$ on each shell and agree at the joins, so the divergence theorem between the leaf and $\partial O$ gives the bound as $\epsilon\downarrow 0$. A finite union of smooth arcs has neighborhoods of arbitrarily small boundary area and volume, so the leaf areas and enclosed volumes tend to zero. On a sufficiently fine locally finite partition of each parameter interval $[0,1)$, interpolate adjacent leaves linearly as ordered normal graphs, giving positive transverse speed. Smooth each join, including the join to the fixed collar, by nonnegative convolution of the graph heights in the parameter, cut off away from the join with derivative error below half the local lower speed bound. Leave a smaller central collar fixed and keep all area errors below $\delta_0=\frac12(A-\max_\pm\Area(\Sigma_\pm))$ and tending to zero at the ends. Normal transport gives $\Psi_i$ with~(2) and~(3).
+\end{proof}
+
+\subsection{Area coordinates and shells}\label{sec:area-coords}
+
+Write $\omega_\circ$ for the area form of the unit round $S^2$ normalized to total mass $1$. We reparametrize the angular factor so that every leaf has area form $a(t)\,\omega_\circ$.
+
+\begin{lemma}\label{lem:moser-leaves}
+Let $\Psi_0:S^2\times(-1,1)\to S^3$ be a smooth embedding into a Riemannian three-manifold $(S^3,q')$ with leaves $\Sigma_t=\Psi_0(S^2\times\{t\})$ of area $a(t)=\Area_{q'}(\Sigma_t)>0$. There exists a smooth family of orientation-preserving diffeomorphisms $\xi_t\in\mathrm{Diff}^\infty(S^2)$, $t\in(-1,1)$, such that $\Psi(x,t)=\Psi_0(\xi_t(x),t)$ satisfies $\Psi(\cdot,t)^*dA_{q'}=a(t)\,\omega_\circ$ for all $t\in(-1,1)$. For the sequence of extensions in Proposition~\ref{prop:central-product}, $\Psi_i$ may be chosen in these area coordinates so as to remain independent of $i$ on the common central subcollar $(-\tau_*,\tau_*)$.
+\end{lemma}
+
+\begin{proof}
+Let $\omega_t$ be the pulled-back leaf area form divided by $a(t)$, choose primitives $d\eta_t=\omega_t-\omega_\circ$ by a fixed linear operator (integration in two charts with a fixed partition of unity), and let $\xi_{t,\lambda}$ be the flow of $\iota_{X_{t,\lambda}}((1-\lambda)\omega_\circ+\lambda\omega_t)=-\eta_t$. Moser's argument gives $\xi_{t,1}^*\omega_t=\omega_\circ$, and $\xi_t=\xi_{t,1}$ depends smoothly on $t$ and only on the leaf at height $t$. The reparametrization keeps the leaves but need not preserve orthogonality; the orthogonal collar of Lemma~\ref{lem:other-products} is kept separately.
+\end{proof}
+
+\begin{definition}\label{def:shell-geometry}
+Let $\Psi:S^2\times(t_-,t_+)\to(S^3,q')$ be a smooth product embedding in area coordinates ($\Psi(\cdot,t)^*dA_{q'}=a(t)\,\omega_\circ$).
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item For each axis $u\in S^2$, let $\Delta_u=\{w\in u^\perp\subset\R^3:|w|\le 1\}$ be the unit parameter disk, written in polar form $w=r\xi$ with $r\in[0,1]$ and $\xi\in\partial\Delta_u$ (continuity of map families on $\Delta_u$ in the compact $C^\infty$ topology being measured via local rotations of $S^2$). For $\alpha\in(0,1)$, define the \emph{latitude circle of fraction $\alpha$} by
+\begin{equation}\label{eq:latitude-circle}
+\gamma_{u,\alpha}(\xi)=(2\alpha-1)u+2\sqrt{\alpha(1-\alpha)}\,\xi,\qquad \xi\in\partial\Delta_u
+\end{equation}
+(abbreviated $\gamma_u$ when $\alpha$ is fixed; note $\gamma_{u,1/2}(\xi)=\xi$), and define the \emph{area coordinate} $z_u(x)=(1+x\cdot u)/2\in[0,1]$ for $x\in S^2$, so that in polar angle $\beta$ from $u$ and azimuth $\phi$ one has $z_u=(1+\cos\beta)/2$ and $\omega_\circ=|dz_u|\,d\phi/(2\pi)$.
+\item A piecewise smooth path $(\tau(r),\zeta(r))$ in $(t_-,t_+)\times[0,1]$ with $0<\zeta(r)<1$ away from its endpoints is a \emph{meridian}, tracing the surface $(\xi,r)\mapsto\Psi(\gamma_{u,\zeta(r)}(\xi),\tau(r))$. A segment with constant $\tau$ traces a \emph{leaf annulus}; a segment with constant $\zeta\in(0,1)$ traces a \emph{tube}; and a tube joining boundary circles of leaf annuli in two parallel leaves is a \emph{neck}.
+\item Fix a continuous locally bounded \emph{mixed-area function} $\vartheta:(t_-,t_+)\to(0,\infty)$ satisfying
+\begin{equation}\label{eq:mixed-majorant}
+\vartheta(t)\ge 4\pi\,\max_{x\in S^2}|\partial_t\Psi(x,t)|_{q'}\,\max_{x\in S^2}\|d_x\Psi(x,t)\|_{g_\circ\to q'},
+\end{equation}
+where $g_\circ$ is the unit round metric on $S^2$; on the common central subcollar of Proposition~\ref{prop:central-product} and Lemma~\ref{lem:moser-leaves}, $\vartheta$ is chosen independent of $i$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}\label{lem:shell-area}
+In the setting of Definition~\ref{def:shell-geometry}:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item At a fixed height $t$ and for $0\le p_1\le p_2\le 1$, the leaf annulus $\Psi(\{x\in S^2:p_1\le z_u(x)\le p_2\},t)$ has $q'$-area $a(t)(p_2-p_1)$.
+\item Along a meridian $(\tau(r),\zeta(r))$, after integrating over $\xi\in\partial\Delta_u$, the $q'$-area per unit parameter $r$ is at most
+\begin{equation}\label{eq:meridian-density}
+a\bigl(\tau(r)\bigr)|\zeta'(r)|+\vartheta\bigl(\tau(r)\bigr)\sqrt{\zeta(r)\bigl(1-\zeta(r)\bigr)}\,|\tau'(r)|.
+\end{equation}
+In particular, for a graph $\zeta=y(t)$ over a compact interval $I'\subset(t_-,t_+)$, the $q'$-area of the traced shell is at most
+\begin{equation}\label{eq:graph-shell-area}
+\Bigl(\sup_{t\in I'}a(t)\Bigr)\Var_{I'}(y)+\int_{I'}\vartheta(t)\sqrt{y(t)\bigl(1-y(t)\bigr)}\,dt,
+\end{equation}
+where $\Var_{I'}(y)$ is the total variation of $y$ on $I'$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Integrating $a(t)\,|dz_u|\,d\phi/(2\pi)$ gives~(1). For~(2), split the derivative of the meridian into the angular part $d_x\Psi[(\partial_\zeta\gamma_{u,\zeta})\zeta']$, which contributes $a|\zeta'|$ by~(1), and the vertical part $(\partial_t\Psi)\tau'$, which contributes at most $\vartheta\sqrt{\zeta(1-\zeta)}|\tau'|$ because $\gamma_{u,\zeta}$ has length $4\pi\sqrt{\zeta(1-\zeta)}$.
+\end{proof}
+
+\subsection{The pairwise intersecting list}\label{sec:fixed-list}
+
+We now assume for contradiction that $(S^3,g_0)$ has at most three minimal sphere images, and fix the list, the constants $K,R$ and the closed metric $g$ in this order.
+
+\begin{lemma}\label{lem:disjoint-expanding}
+Let $g_0$ be a smooth metric on $S^3$ admitting only finitely many smooth embedded minimal 2-sphere images. If $S_1,S_2\subset S^3$ are disjoint smooth embedded $g_0$-minimal 2-spheres whose sides facing one another are both expanding, then the open region between $S_1$ and $S_2$ contains an embedded $g_0$-minimal 2-sphere that is contracting on both sides.
+\end{lemma}
+
+\begin{proof}
+Push $S_1,S_2$ slightly into their facing collars and minimize area in the isotopy class, in the region $N'$ between them, of an interior sphere parallel to a boundary component \cite[Theorems~1 and~1']{MSY}. The result is a nonempty sum of minimal spheres in $\operatorname{int}N'$ which no compactly supported isotopy can make smaller \cite[(1.8)]{MSY}; a component with an expanding side could be pushed to decrease area, so by Lemma~\ref{lem:collar-dichotomy} every component contracts on both sides.
+\end{proof}
+
+\begin{lemma}\label{lem:uniform-central}
+In the setting of Proposition~\ref{prop:central-product} and Lemma~\ref{lem:moser-leaves}, before fixing $i$, one can choose nested closed intervals $I_0,H,I\subset(-\tau_*,\tau_*)$ in the common central subcollar with $0\in\operatorname{int}I_0$, $I_0\subset\operatorname{int}H$, and $H\subset\operatorname{int}I$, together with a constant $a_0>0$ independent of $i$, such that for all sufficiently large $i$,
+\begin{equation}\label{eq:uniform-central}
+\frac{1}{2}\int_I\vartheta(t)\,dt<\frac{A}{8},\qquad \Area_{g_{0,i}}(\Sigma_{i,t})\le A-a_0\quad\text{for all }t\in(-1,1)\setminus I_0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $\vartheta$ is continuous and independent of $i$ on $(-\tau_*,\tau_*)$, choose $I\subset(-\tau_*,\tau_*)$ with $0\in\operatorname{int}I$ short enough that $\frac{1}{2}\int_I\vartheta(t)\,dt<A/8$, then fix closed intervals $I_0\subset\operatorname{int}H\subset H\subset\operatorname{int}I$ with $0\in\operatorname{int}I_0$, and apply Proposition~\ref{prop:central-product}(3) to $I'=I_0$ to obtain $a_0=a_*>0$.
+\end{proof}
+
+\begin{setting}\label{set:fixed-list}
+Let $g_0$ be a smooth Riemannian metric on $S^3$ admitting at most three distinct smooth embedded minimal 2-sphere images.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item If $(S^3,g_0)$ contains an embedded $g_0$-minimal 2-sphere $S_*$ contracting on both sides, each of the two closed complementary three-balls of $S_*$ contains an interior $g_0$-minimal 2-sphere by Lemma~\ref{lem:interior-existence} (hence each contains exactly one under the three-image hypothesis), and we set $N_0$ to be one of these two closed balls; otherwise $(S^3,g_0)$ has no doubly contracting minimal 2-sphere and we set $N_0=S^3$.
+\item Apply Lemma~\ref{lem:contracting-cuts} to $N_0$ to obtain the domain $N_*$ and the nonempty list $\mathcal S$ ($1\le\#\mathcal S\le 3$) of all $g_0$-minimal 2-spheres in $\operatorname{int}N_*$, each expanding on both sides. Any two distinct spheres in $\mathcal S$ intersect. In the first case of~(1), $\operatorname{int}N_0$ contains exactly one minimal sphere, hence so does $\operatorname{int}N_*\subset\operatorname{int}N_0$, and $\#\mathcal S=1$. In the second case $(S^3,g_0)$ contains no doubly contracting minimal 2-sphere, so two disjoint members of $\mathcal S$, whose facing sides expand, would contradict Lemma~\ref{lem:disjoint-expanding}. Fix $\Sigma\in\mathcal S$ of least $g_0$-area $A=\Area_{g_0}(\Sigma)>0$.
+\item Apply Proposition~\ref{prop:central-product}, Lemma~\ref{lem:moser-leaves}, and Lemma~\ref{lem:uniform-central} to $N_*$ and $\Sigma$ to fix the common central area coordinates, the mixed-area function $\vartheta$ on the central subcollar, the nested closed intervals $I_0\subset\operatorname{int}H\subset H\subset\operatorname{int}I$, and the deficit $a_0>0$ satisfying \eqref{eq:uniform-central}.
+\item Fix, in order, an integer $K$ and an area cutoff $R$ satisfying
+\begin{equation}\label{eq:KR-choice}
+K\ge 4,\qquad K a_0>\frac{17}{8}A,\qquad R>KA+10+\max_{S'\in\mathcal S}\Area_{g_0}(S').
+\end{equation}
+\item Only after $K$ and $R$ are fixed, choose one sufficiently large index $i_*$ in Propositions~\ref{prop:closed-extension} and~\ref{prop:central-product} (with $L=R$) and fix the closed smooth metric $g=g_{0,i_*}$ on $S^3$ (so $g=g_0$ if $N_*=S^3$) together with its smooth area-coordinate product embedding $\Psi=\Psi_{i_*}:S^2\times(-1,1)\to S^3$ around $\Sigma_0=\Sigma$, its leaf-area function $a(t)=\Area_g(\Sigma_t)$ satisfying \eqref{eq:end-vanish}, and its mixed-area function $\vartheta:(-1,1)\to(0,\infty)$. By construction, every smooth embedded $g$-minimal 2-sphere in $S^3$ of $g$-area at most $R$ belongs to $\mathcal S$.
+\end{enumerate}
+\end{setting}
+
+Every sphere on the list has its own product foliation, which is needed in Sections~\ref{sec:slab}--\ref{sec:proof-main} when the selected stable sphere differs from $\Sigma$.
+
+\begin{lemma}\label{lem:other-products}
+Under Setting~\ref{set:fixed-list}, every sphere $S'\in\mathcal S$ is the central leaf $S'_0=S'$ of a smooth open product foliation $\{S'_t\}_{t\in(-1,1)}$ of $S^3$ minus two finite unions of smooth arcs, satisfying $\Area_g(S'_t)<\Area_g(S'_0)$ for all $t\ne 0$, $\lim_{t\to\pm 1}\Area_g(S'_t)=0$, and admitting a central orthogonal collar
+\[
+g=\ell_{S'}(x,t)^2\,dt^2+\gamma_{S',t}
+\]
+obtained by normal transport at $t=0$ whose normalized horizontal density $b_{S'}(x,t)=dA_{\gamma_{S',t}}/dA_{\gamma_{S',0}}$ satisfies $b_{S'}(x,0)=1$ and $t\,\partial_t b_{S'}(x,t)<0$ for all nonzero $t$ in the collar.
+\end{lemma}
+
+\begin{proof}
+Normal transport across an expanding collar of $S'$ in $\operatorname{int}N_*$ gives the orthogonal collar. Two collar leaves bound strictly mean convex balls away from $S'$ containing no minimal sphere: a minimal sphere there would, by the minimization in the proof of Proposition~\ref{prop:central-product}(1), give a minimal sphere disjoint from $S'$ of area less than $\Area_g(S')<R$, which belongs to $\mathcal S$ by Setting~\ref{set:fixed-list}(5) and contradicts pairwise intersection. Then \cite[Theorem~8.1]{HK} and the smoothing in Proposition~\ref{prop:central-product} give the foliation.
+\end{proof}
+
+\section{Small equatorial disks at the ends of a product}\label{sec:end-disks}
+
+The leaves of the product foliations of Section~\ref{sec:list} degenerate at both ends to finite unions of arcs. To close the spheres of Section~\ref{sec:ordered-heights} we need, at a late cut, small disks bounded by the latitude circles $\{z_u=1/2\}$, depending continuously on the axis $u$ and agreeing for $\pm u$.
+
+\begin{definition}\label{def:product-end}
+A \emph{product end} in $(S^3,q')$ consists of nested smooth closed three-balls $\mathcal D_t$ ($t_0<t<1$), decreasing as $t$ increases, whose boundaries $\Sigma_t=\partial\mathcal D_t$ are parametrized on $(t_0,1)$ by a smooth product embedding $\Psi:S^2\times(t_0,1)\to S^3$ in area coordinates with leaf area form $a(t)\,\omega_\circ$ and $\lim_{t\uparrow 1}a(t)=0$ \textup{(}no chart across $\bigcap_{t<1}\mathcal D_t$ is assumed\textup{)}.
+
+For $k\in\{0,1,2\}$, let $U_k\subset S^2$ be the unit $k$-sphere in the first $k+1$ coordinate axes of $\R^3$, so $U_0=\{\pm\mathbf e_1\}$ and $U_{k-1}$ is the equator of $U_k$ for $k=1,2$. At a cut height $s_1\in(t_0,1)$, an \emph{equatorial disk} for $u\in S^2$ is a smooth embedding $\phi_u:\Delta_u\to\mathcal D_{s_1}$ with $\phi_u(\operatorname{int}\Delta_u)\subset\operatorname{int}\mathcal D_{s_1}$ and
+\begin{equation}\label{eq:equatorial-collar}
+\phi_u(r\xi)=\Psi(\xi,s_1+1-r)\qquad\text{for all }\xi\in\partial\Delta_u\text{ and }r\text{ near }1.
+\end{equation}
+A family $\{\phi_u\}_{u\in U_k}$ satisfies \emph{antipodal agreement} if $\phi_{-u}(w)=\phi_u(w)$ for all $u\in U_k$ and all $w\in\Delta_{-u}=\Delta_u$.
+\end{definition}
+
+\begin{proposition}\label{prop:small-end-disks}
+Given a product end as in Definition~\ref{def:product-end}, $k\in\{0,1,2\}$, and $\varepsilon>0$, every sufficiently late cut $s_1\in(t_0,1)$ admits a continuous family of equatorial disks $\{\phi_u\}_{u\in U_k}$ sharing a common collar width in \eqref{eq:equatorial-collar}, satisfying antipodal agreement, and having $\Area_{q'}(\phi_u)<\varepsilon$ for all $u\in U_k$.
+\end{proposition}
+
+\begin{proof}
+For $k=0$, push the hemisphere $\{z_{\mathbf e_1}\ge 1/2\}$ of a late leaf slightly into $\mathcal D_{s_1}$ and join it to the cut by a short tube with a regular meridian; by Lemma~\ref{lem:shell-area} its area is at most $\frac12\sup_{t\ge s_1}a(t)+o(1)$. Set $\phi_{-\mathbf e_1}=\phi_{\mathbf e_1}$.
+
+Assume the proposition for $k-1\in\{0,1\}$ and let $S^k_+\subset U_k$ be the closed hemisphere with boundary $U_{k-1}$ and pole $\mathbf e_{k+1}$. Write $e=\varepsilon/100$. Take $s_1$ so late that $a<e$ on $[s_1,1)$, then $s_2>s_1$ with $\int_{s_1}^{s_2}\vartheta<e$. Fix a ball chart $\Theta:\overline{B^3}\to\mathcal D_{s_2}$ with $\Theta(rx)=\Psi(x,s_2+1-r)$ near the boundary, by collar uniqueness and extension of the boundary map (after an orientation adjustment, \cite[Theorem~1.5]{LW} isotopes it to a rotation). Fix a constant $C\ge 1$ such that $w\mapsto\kappa w$ multiplies $\Theta^*q'$-areas by at most $C\kappa^2$, put $b=e/(100C)$, and then take $s_3>s_2$ such that the induction hypothesis gives disks at $s_3$ of area below $b$ and $a<b$ near $s_3$. Choose $\alpha\in(0,1/2)$ so small that all cones $\mathcal K_{u,\alpha}=\{r\gamma_{u,\alpha}(\xi)\}$ have $\Theta^*q'$-area below $e/2$ (their Euclidean area is $2\pi\sqrt{\alpha(1-\alpha)}$) and $\sqrt\alpha\int_{s_1}^{s_3}\vartheta<b$.
+
+\emph{Antipodal shells.} For $u\in U_{k-1}$ let $l_u=u_1$ if $k=1$ and $l_u=u_1+u_2t$ if $k=2$, and let $f_u=\alpha+(1-2\alpha)\mathcal G_\lambda\one_{\{l_u>0\}}$, where $\mathcal G_\lambda$ is the Gaussian average at scale $\lambda$ normalized on $[s_2,s_3]$. The signs vary continuously in $L^1$ and complement almost everywhere under $u\mapsto -u$; the averages vary continuously in $C^\infty$, are monotone in height, and, for small $\lambda$, have mixed integral $\int\vartheta\sqrt{f_u(1-f_u)}<e$ uniformly in $u$ (use the Gaussian tail away from the possible jump and boundedness of $\vartheta$ near it). Put $y_u=\frac12+\chi(f_u-\frac12)$ with a single plateau cutoff $\chi$ supported inside $(s_2,s_3)$, extended by $\frac12$ elsewhere and tapering in end strips of total $\vartheta$-integral below $b$. Attach to the disk at $s_3$ the shell over $[s_1,s_3]$ of latitude $y_u$. Then $\Var y_u\le 3$, and since $y_{-u}=1-y_u$ and $\gamma_{-u,1-y}=\gamma_{u,y}$, opposite axes give identical maps.
+
+\emph{Radial normal form.} Replace $y_u$ by $y_u+\eta H_p(\alpha-y_u)$, where $\eta$ rises from $0$ to $1$ inside $(s_1,s_2)$ and falls to $0$ only where $y_u=\frac12$ near $s_3$, $a<b$, and the remaining $\vartheta$-integral is below $b$, and where $H_p$ is a smooth decreasing step translated in $p$ from identically $0$ to identically $1$ across the interval, with transition of $\vartheta$-integral below $b$. The variation stays at most $6$, and outside the transitions the original or the constant mixed bound applies, so by Lemma~\ref{lem:shell-area} the shells together with the disk have area below $12e$ throughout. At the end of this homotopy the latitude on $[s_1,s_2]$ is independent of $u$, and the part inside $\mathcal D_{s_2}$ costs at most $4b<e/C$ (constant tube, final turn, mixed transition and disk). Fixed radial reparametrizations matching the product collars give $r\gamma_{u,\alpha}(\xi)$ at the normalized inner boundary.
+
+\emph{Extension.} Trivialize by rotations over the hemisphere and take the fixed latitude circle to the equator by a diffeomorphism of the sphere extended radially near the boundary. By \cite[Appendix~(5), p.~605]{Hatcher}, the family extends over $S^k_+$ with the boundary parametrization fixed. Relative to $\partial S^k_+$, make the interiors proper and transverse by multiplying the maps by $1-\delta(u)(1-|w|^2)$ with $\delta$ small, positive off $\partial S^k_+$ and zero on it, and straighten them to $r\xi$ in a common narrow collar by a cutoff with $(1-r)|\chi'|$ arbitrarily small: the maps differ by $O(1-r)$, so positive radial speed persists and the angular maps on each level are close to the identity. Compactness separates the remaining interiors from a sufficiently thin boundary layer; undo the coordinate changes. The compressed disks, equal to $\kappa\phi_u(w/\kappa)$ for $|w|\le\kappa$ and to $r\gamma_{u,\alpha}(\xi)$ for $\kappa\le|w|=r\le 1$, have area at most $C\kappa^2\Area(\phi_u)+\Area(\mathcal K_{u,\alpha})$, with the cones $\mathcal K_{u,\alpha}$ chosen above. By continuity the uncompressed areas are below $3e/(2C)$ in a parameter collar of $\partial S^k_+$. Decreasing $\kappa$ from $1$ to a fixed small positive constant within that collar, and using the finite maximal area of the compact extension elsewhere, the cone bound $e/2$ gives area below $2e$ inside $\mathcal D_{s_2}$.
+
+\emph{Gluing.} Reattach the common outer annulus, run the homotopy of the radial normal form backwards in a collar of $\partial S^k_+$, and transport by rotations close to the identity to restore the collar \eqref{eq:equatorial-collar} for every axis. This gives a continuous family over $S^k_+$ of area less than $\varepsilon$ which equals the antipodal shells on $U_{k-1}$; setting $\phi_u=\phi_{-u}$ on the lower hemisphere gives antipodal agreement on $U_k$.
+\end{proof}
+
+\section{An initial family of spheres}\label{sec:ordered-heights}
+
+Adapting the ordered-height construction of \cite[Definition~3.2]{WZ26} to the central product $\Psi:S^2\times(-1,1)\to S^3$ of Setting~\ref{set:fixed-list}, we first construct families of spheres with chosen side $F_{k,s}:\Delta_k\times S^2\to\mathscr B$ ($0\le k\le K$, $0\le s\le 1$) on ordered height simplices, depending only on the profile they encode. A polynomial $P$ of degree at most $K$ determines the profile $\one_{\{P>0\}}$, and Section~\ref{sec:coefficient-family} gives the family $\Phi_{n,s}$ on the coefficient sphere $S^K$, with $\Phi_{n,s}(-a,-u)=T\Phi_{n,s}(a,u)$, area at most $kA+o(1)$ on polynomials of degree at most $k$, and maximal area strictly below $(K-2)A$ at $s=1$.
+
+\subsection{Truncations, the alternating input, and minimization of the latitude functional}\label{sec:latitude-min}
+
+At each truncation level $n\ge 1$, we fix symmetric end cuts and small antipodally symmetric closing disk families.
+
+\begin{lemma}\label{lem:truncation-cuts}
+Under Setting~\ref{set:fixed-list}, for each integer $n\ge 1$ there exist $t_n,t'_n\in(0,1)$ with $I\subset I_n:=[-t_n,t_n]$, $t_n<t'_n<1$, $t_n\uparrow 1$, and fixed continuous families of equatorial disks over $u\in S^2$ at the two cuts $\pm t'_n$ \textup{(}with height reversed on the negative end\textup{)} having common collar, antipodal agreement, and $g$-area $<1/n$, such that
+\begin{equation}\label{eq:trunc-bounds}
+a(t)<\frac{1}{n}\quad\text{for }|t|\ge t_n,\qquad \int_{I_n^*\setminus I_n}\vartheta(t)\,dt<\frac{1}{n},\qquad I_n^*:=[-t'_n,t'_n].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use \eqref{eq:end-vanish} and Proposition~\ref{prop:small-end-disks} ($k=2$, tolerance $1/n$) on both product ends to choose $t_n$ and then $t'_n>t_n$ close enough to $t_n$ that $\int_{I_n^*\setminus I_n}\vartheta(t)\,dt<1/n$ by local boundedness of $\vartheta$.
+\end{proof}
+
+\begin{definition}\label{def:height-simplex-input}
+Under Setting~\ref{set:fixed-list}, fix $n\ge 1$ as in Lemma~\ref{lem:truncation-cuts} (suppressing $n$ from the simplex and family maps where unambiguous).
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item For $0\le k\le K$, define the \emph{ordered-height simplex}
+\[
+\Delta_k=\Delta_k(n)=\bigl\{\mathbf x=(x_1,\dots,x_k)\in\R^k:-t_n\le x_1\le\dots\le x_k\le t_n\bigr\},
+\]
+with $\Delta_0$ a single point (identified with the simplex of \cite[Section~3]{WZ26} via $x_i=-t_n+2t_n\hat\tau_i$). For $0\le j\le k$, \emph{right padding} identifies $\Delta_j$ with the face of $\Delta_k$ obtained by appending $k-j$ copies of $t_n$. Each axis $u\in S^2$ specifies the poles $-u,u$ and area coordinate $z_u$ of Definition~\ref{def:shell-geometry}(1) on every leaf.
+\item For $\mathbf x\in\Delta_k$, define the \emph{alternating input} $f_{\mathbf x}:I_n\to\{0,1\}$ by
+\[
+f_{\mathbf x}(t)=\one_{\{\#\{i\in\{1,\dots,k\}:x_i<t\}\text{ is even}\}},
+\]
+with $f_\varnothing\equiv 1$ on $I_n$ for the unique parameter in $\Delta_0$, identifying step functions that agree almost everywhere (note $x_i=-t_n$ complements $f_{\mathbf x}$ almost everywhere on $I_n$, whereas $x_i=t_n$ has no effect).
+\item For any step function $\zeta$ on $I_n$, set $[\zeta]_t=\zeta(t+)-\zeta(t-)$, $\mathcal J(\zeta)=\{t\in\operatorname{int}I_n:[\zeta]_t\ne 0\}$, and $\Var(\zeta)=\sum_{t\in\mathcal J(\zeta)}|[\zeta]_t|$ (with no endpoint terms at $\pm t_n$).
+\item Set $\bar f_H=|H|^{-1}\int_H f_{\mathbf x}(t)\,dt$, and for $s\in[0,1]$ define the \emph{target} $w_s:I_n\to[0,1]$ by
+\begin{equation}\label{eq:target-ws}
+w_s(t)=
+\begin{cases}
+f_{\mathbf x}(t), & t\in I_n\setminus H,\\
+(1-s)f_{\mathbf x}(t)+s\bar f_H, & t\in H.
+\end{cases}
+\end{equation}
+\end{enumerate}
+\end{definition}
+
+For example, when $k=2$ and $-t_n<x_1<x_2<t_n$, $f_{(x_1,x_2)}$ takes successive values $1,0,1$; on the edges $(-t_n<x<t_n)$, $(x,t_n)$ gives $1,0$ with jump at $x$, $(-t_n,x)$ gives $0,1$ with jump at $x$, and the diagonal $(x,x)$ gives the constant $1$ with $\mathcal J=\varnothing$ (while $(t_n,t_n)$ and $(-t_n,-t_n)$ give $1$ and $(-t_n,t_n)$ gives $0$). When $x_1,x_2\in H$, $\bar f_H=1-(x_2-x_1)/|H|$, varying continuously as heights cross $\partial H$ even though $\#\mathcal J(w_s)$ changes.
+
+The next lemma records $L^1$-continuity of the averaged target and shows that central averaging never increases total variation.
+
+\begin{lemma}\label{lem:target-L1-tv}
+Under Setting~\ref{set:fixed-list} and Definition~\ref{def:height-simplex-input}, for fixed $n\ge 1$ and $0\le j\le K$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $\|f_{\mathbf x}-f_{\mathbf x'}\|_{L^1(I_n)}\le\sum_{i=1}^j|x_i-x'_i|$ for all $\mathbf x,\mathbf x'\in\Delta_j$; $(\mathbf x,s)\mapsto w_s$ in \eqref{eq:target-ws} is jointly continuous into $L^1(I_n)$; and replacing $f_{\mathbf x}$ by $1-f_{\mathbf x}$ replaces $w_s$ by $1-w_s$.
+\item $\Var(w_s)\le\Var(f_{\mathbf x})\le j$ for all $\mathbf x\in\Delta_j$ and all $s\in[0,1]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Outside $\bigcup_{i=1}^j[\min(x_i,x'_i),\max(x_i,x'_i)]$ each index contributes the same parity, giving the $L^1$ bound, joint continuity of $w_s$ in \eqref{eq:target-ws}, and symmetry under $f_{\mathbf x}\mapsto 1-f_{\mathbf x}$. For~(2), let $p_-,p_+$ be the exterior traces of $f_{\mathbf x}$ at the left and right endpoints of $H$. The total variation of $f_{\mathbf x}$ across $H$ (including any jumps at $\partial H$) is at least $|p_--f_{\mathbf x}(t)|+|f_{\mathbf x}(t)-p_+|$ for almost every $t\in H$; averaging over $t\in H$ bounds it below by $|p_--\bar f_H|+|\bar f_H-p_+|$, which is the variation of $w_1$ across $H$, while $w_1=f_{\mathbf x}$ off $H$. Since $w_s=(1-s)f_{\mathbf x}+sw_1$, convexity of $\Var$ gives $\Var(w_s)\le\Var(f_{\mathbf x})\le j$ because each interior jump of $f_{\mathbf x}$ has size $1$ and uses at least one coordinate of $\mathbf x$.
+\end{proof}
+
+\begin{definition}\label{def:latitude-functional}
+Under Setting~\ref{set:fixed-list} and Definition~\ref{def:height-simplex-input}, fix $n\ge 1$, $\alpha\in(0,1/2)$, and $\Lambda>0$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Let $-t_n=\tau_0\le\tau_1\le\dots\le\tau_{n_*}=t_n$ be any subdivision of $I_n$ containing all coordinates of $\mathbf x$ (with multiplicity) and both endpoints of $H$, allowing repeated or extra points, so $w=w_s$ is constant almost everywhere on each $(\tau_i,\tau_{i+1})$ of positive length. Assign a vector $y=(y_0,\dots,y_{n_*-1})\in[\alpha,1-\alpha]^{n_*}$, including a coordinate on each zero-length interval.
+\item Define $\psi:[0,1-\alpha]\to[0,\infty)$ by $\psi(r)=\int_0^r(-\log\tilde r)^{-1}\,d\tilde r$ (with continuous integrand value $0$ at $\tilde r=0$), and minimize over $y\in[\alpha,1-\alpha]^{n_*}$ the \emph{latitude functional}
+\begin{equation}\label{eq:latitude-functional}
+\mathcal L_w(y)=\sum_{i=1}^{n_*-1}|y_i-y_{i-1}|+2\Lambda\sum_{i=0}^{n_*-1}\int_{\tau_i}^{\tau_{i+1}}\psi\bigl(|y_i-w(t)|\bigr)\,dt.
+\end{equation}
+\end{enumerate}
+\end{definition}
+
+We verify uniqueness of the minimizing latitude profile on positive intervals, refinement invariance, and uniqueness of the associated directed polygonal meridian.
+
+\begin{lemma}\label{lem:latitude-minimizer}
+Under Setting~\ref{set:fixed-list} and Definition~\ref{def:latitude-functional}:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item A minimizer $y\in[\alpha,1-\alpha]^{n_*}$ of $\mathcal L_w$ exists, and all minimizers agree on every interval $(\tau_i,\tau_{i+1})$ of positive length.
+\item Any block of zero-length intervals between adjacent positive-length intervals of minimizing latitudes $p_1,p_2$ contributes $|p_1-p_2|$ to the first sum in \eqref{eq:latitude-functional}, the coordinates of each minimizer across the block are monotone from $p_1$ to $p_2$, and any zero-length block at $-t_n$ or $t_n$ is constant at the adjacent positive-interval latitude.
+\item Suppressing zero-length intervals and setting $Y(t)=y_i$ on each positive-length interval $(\tau_i,\tau_{i+1})$ defines a step function $Y:I_n\to[\alpha,1-\alpha]$ that is independent of the choice of subdivision containing $\mathcal J(w)$, satisfies $\mathcal J(Y)\subseteq\mathcal J(w)$, and has $\Var(Y)$ equal to the first sum in \eqref{eq:latitude-functional}.
+\item Traversing $\zeta=Y(t)$ in increasing $t\in[-t_n,t_n]$ and inserting at each $t\in\mathcal J(Y)$ the oriented vertical segment from $Y(t-)$ to $Y(t+)$, parametrized by arclength $dr=|dt|+|d\zeta|$ from $r=0$, defines a unique \emph{directed polygonal meridian} $\Upsilon=(\tau,\zeta):[0,\ell_Y]\to I_n\times[\alpha,1-\alpha]$ of length $\ell_Y=|I_n|+\Var(Y)$; replacing $w$ by $1-w$ replaces $\Upsilon$ by $(\tau,1-\zeta)$.
+\item At $s=0$, if $f_{\mathbf x}=c_0\in\{0,1\}$ on an interior interval $(\tau_i,\tau_{i+1})$ of length $\ell_0>0$ with strict jumps of $Y$ at both endpoints toward $c_0$ and $\alpha<y_i<1-\alpha$, then $|y_i-c_0|=e^{-\Lambda\ell_0}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Compactness of $[\alpha,1-\alpha]^{n_*}$ and continuity of $\mathcal L_w$ give existence. Since $y_i\in[\alpha,1-\alpha]$ and $w(t)\in[0,1]$, $|y_i-w(t)|\le 1-\alpha<1$. On $(0,1-\alpha)$, $\psi'(r)=(-\log r)^{-1}>0$ with $\psi'(0)=0$ and $\psi''(r)=(r(\log r)^2)^{-1}>0$, so $\psi$ is strictly increasing and strictly convex on $[0,1-\alpha]$, making $y_i\mapsto\psi(|y_i-c|)$ strictly convex on $[\alpha,1-\alpha]$ for every $c\in[0,1]$. If two minimizers differed on a positive-length interval, their midpoint would strictly decrease the integral sum without increasing the variation sum, proving~(1). Zero-length intervals carry no integral penalty, so the triangle inequality immediately gives~(2).
+
+For~(3), if two adjacent positive-length intervals have the same constant target value, replacing their minimizing values $p_1,p_2$ by their length-weighted average $m_0$ satisfies $|a_1-m_0|+|m_0-a_2|\le|a_1-p_1|+|p_1-p_2|+|p_2-a_2|$ against neighbors $a_1,a_2$ (and similarly at an end) while strict convexity strictly lowers the integral penalty unless $p_1=p_2$; merging equal-target intervals and removing repeated points via~(2) shows that any two subdivisions containing $\mathcal J(w)$ agree with their common refinement, and $\mathcal J(Y)\subseteq\mathcal J(w)$. Assertion~(4) follows from~(1)--(3) and invariance of $[\alpha,1-\alpha]$, $\mathcal L_w$, and $dr$ under $(w,y)\mapsto(1-w,1-y)$. For~(5), when $c_0=1$ (and symmetrically for $c_0=0$), $y_i$ cannot lie below either neighbor (otherwise raising $y_i$ lowers the penalty without increasing variation); after minimizing out zero-length blocks by~(2), so that the two adjacent jumps are differences between values on positive-length intervals, under strict jumps and $\alpha<y_i<1-\alpha$ increasing $\xi_*=1-y_i$ decreases both adjacent jumps by the same amount, so $0=\partial_{\xi_*}\mathcal L_w=-2+2\Lambda\ell_0/(-\log\xi_*)$, giving $\xi_*=e^{-\Lambda\ell_0}$.
+\end{proof}
+
+\begin{remark}\label{rem:WZ26-comparison}
+In \cite[Section~3]{WZ26}, necks are attached along two fixed transverse curves. In the normalized heights $\hat\tau_i\in[0,1]$ and with their constant written $\Lambda'$, the neck parameters of \cite[(3.1)]{WZ26} satisfy $\hat\xi_0=\hat\xi_k=0$ and $\hat\xi_i=e^{-\Lambda'(\hat\tau_{i+1}-\hat\tau_i)}(1-\hat\xi_{i-1})$ ($1\le i<k$); with $x_i=-t_n+2t_n\hat\tau_i$ and $\Lambda'=2t_n\Lambda$ this reads $\hat\xi_i=e^{-\Lambda(x_{i+1}-x_i)}(1-\hat\xi_{i-1})$. Their neck parameters are not the cap area fractions used here. Here the axis $u\in S^2$ varies and \eqref{eq:latitude-functional} handles active box constraints and collapsed intervals uniformly while reproducing the exponential scale $e^{-\Lambda\ell_0}$ in Lemma~\ref{lem:latitude-minimizer}(5). Moreover, the alternating input $f_{\mathbf x}$ matches the mod-two current limit $\sum_{i=1}^k[\![\Omega(\hat\tau_i)]\!]+(k-1)[\![S^3]\!]$ of \cite[Lemma~3.4]{WZ26}, with $\Omega(\hat\tau_i)$ their sublevel region at the normalized height $\hat\tau_i$ (where $r$ heights below $t$ give coefficient $(k-r)+(k-1)\equiv 1-r\pmod 2$). Unlike the inward move of \cite[Section~5]{WZ26}, which retracts $\Delta_k$ toward its barycenter before smoothing, we retain $\partial\Delta_k$ and smooth directly across height collisions via arclength convolution.
+\end{remark}
+
+\subsection{Continuity at collisions, rounding, and chosen side}\label{sec:rounding-faces}
+
+Individual coordinates in a collapsed block need not have unique limits (for instance, in a triple collision between distinct outer traces $p_1\ne p_2$ at $s=0$, coalescing the left pair first can give intermediate values $p_1$ whereas coalescing the right pair first gives $p_2$), yet every minimizing list traces the same directed segment from $p_1$ to $p_2$. Extending $\Upsilon$ from $[0,\ell_Y]$ to all of $\R$ by straight outer tubes,
+\begin{equation}\label{eq:extended-meridian}
+\Upsilon(r)=
+\begin{cases}
+(-t_n+r,\,Y(-t_n+)), & r<0,\\
+(t_n+r-\ell_Y,\,Y(t_n-)), & r>\ell_Y,
+\end{cases}
+\end{equation}
+allows us to establish continuity of the arclength-parametrized meridian across arbitrary height collisions.
+
+\begin{lemma}\label{lem:meridian-continuity}
+Under Setting~\ref{set:fixed-list} and Definition~\ref{def:latitude-functional}, for fixed $n\ge 1$, $\alpha\in(0,1/2)$, and $\Lambda>0$, the length $\ell_Y$ depends continuously on $(\mathbf x,s)\in\Delta_k\times[0,1]$, and the extended meridian $\Upsilon$ in \eqref{eq:extended-meridian} depends continuously on $(\mathbf x,s)$ with respect to uniform convergence on compact subsets of $\R$.
+\end{lemma}
+
+\begin{proof}
+Let $(\mathbf x^{(i)},s_i)\to(\mathbf x,s)$ in $\Delta_k\times[0,1]$. Sort the $k+4$ points consisting of the entries of $\mathbf x^{(i)}$, $\pm t_n$, and $\partial H$ (keeping repetitions); their sorted coordinates converge to a subdivision of fixed size $n_*+1$ for $(\mathbf x,s)$, and a subsequence of the corresponding minimizing vectors in $[\alpha,1-\alpha]^{n_*}$ converges to some $y^*$. Because $\psi$ is Lipschitz on $[0,1-\alpha]$ and $w_{s_i}\to w_s$ in $L^1(I_n)$ by Lemma~\ref{lem:target-L1-tv}(1), $\mathcal L_{w_{s_i}}(y^{(i)})\to\mathcal L_{w_s}(y^*)$ and $\mathcal L_{w_{s_i}}(\tilde y)\to\mathcal L_{w_s}(\tilde y)$ for every comparison vector $\tilde y\in[\alpha,1-\alpha]^{n_*}$, so $y^*$ minimizes $\mathcal L_{w_s}$. Along this subsequence, the polygon vertices and their cumulative arclengths converge; by Lemma~\ref{lem:latitude-minimizer}(2), $y^*$ has no retraced segments across newly collapsed blocks, so its total arclength converges to $\ell_Y$ for $w_s$, and linear interpolation together with the uniform $1$-Lipschitz bound in $|dt|+|d\zeta|$ gives locally uniform convergence on $\R$ to the unique extended meridian of Lemma~\ref{lem:latitude-minimizer}(4). Uniqueness of the limit implies convergence for the full sequence.
+\end{proof}
+
+Fix a smooth even probability density $\eta_0$ supported on $[-1,1]$ and strictly positive on $(-1,1)$. For $0<4\delta<t'_n-t_n$, set $\eta_{0,\delta}(r)=\delta^{-1}\eta_0(r/\delta)$ and define the \emph{rounded meridian}
+\[
+\Upsilon_\delta(r)=\bigl(\tau_\delta(r),\zeta_\delta(r)\bigr)=(\eta_{0,\delta}*\Upsilon)(r),\qquad -2\delta\le r\le\ell_Y+2\delta.
+\]
+Choose a smooth nondecreasing function $\chi:[0,|I_n|+4\delta]\to[0,1]$ equal to $0$ near $0$ and $1$ near $|I_n|+4\delta$, and reparametrize $[-2\delta,\ell_Y+2\delta]$ over the fixed interval $\tilde r\in[0,|I_n|+4\delta]$ via
+\begin{equation}\label{eq:common-v-param}
+r(\tilde r)=-2\delta+\tilde r+(\ell_Y-|I_n|)\chi(\tilde r).
+\end{equation}
+On the two remaining outer bands $[-t'_n,-t_n-2\delta]$ and $[t_n+2\delta,t'_n]$ of $I_n^*$, multiply $\zeta-1/2$ by a fixed smooth cutoff (independent of $\mathbf x,u,s,k$) decreasing outward from $1$ to $0$ and constant near both ends of each band so the latitude becomes $1/2$ near $\pm t'_n$, and cap $\pm t'_n$ with the two fixed equatorial disk families of Lemma~\ref{lem:truncation-cuts} to form $S_{k,s}(\mathbf x,u)$. Let $\Omega_{k,s}(\mathbf x,u)$ be the component of $S^3\setminus S_{k,s}(\mathbf x,u)$ containing $\Psi(-u,0)$, and set
+\begin{equation}\label{eq:Fks-def}
+F_{k,s}(\mathbf x,u)=\bigl(S_{k,s}(\mathbf x,u),\Omega_{k,s}(\mathbf x,u)\bigr)\in\mathscr B.
+\end{equation}
+Arclength convolution smooths the meridian across collisions, and the resulting sphere depends only on the profile.
+
+\begin{lemma}\label{lem:rounded-sphere-props}
+Under Setting~\ref{set:fixed-list} and Definition~\ref{def:latitude-functional}, for fixed $n,\alpha,\Lambda$ and $0<4\delta<t'_n-t_n$, the maps $F_{k,s}$ in \eqref{eq:Fks-def} satisfy:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Each $\Upsilon_\delta$ is a smooth embedded curve with $\alpha\le\zeta_\delta\le 1-\alpha$ and $\tau'_\delta\ge 0$, reparametrized by \eqref{eq:common-v-param} with $r'(\tilde r)\ge 1$ and straight collars of unit height speed near $\pm(t_n+2\delta)$, varying continuously in $C^\infty$ with $(\mathbf x,s)$.
+\item $F_{k,s}:\Delta_k\times S^2\to\mathscr B$ is continuous in $(\mathbf x,u,s)$; the points $\Psi(-u,0)$ and $\Psi(u,0)$ lie in opposite components of $S^3\setminus S_{k,s}(\mathbf x,u)$; on any leaf $\Sigma_t$ ($t\in I_n$) meeting the rounded annulus transversely in a single circle $\{z_u=y\}$, one has $\Omega_{k,s}(\mathbf x,u)\cap\Sigma_t=\Psi(\{z_u<y\},t)$; and running the construction with $1-f_{\mathbf x}$ at axis $u$ yields $T F_{k,s}(\mathbf x,-u)$.
+\item For $\mathbf x\in\Delta_k$, $\mathbf x'\in\Delta_{k'}$, $u\in S^2$ and $s\in[0,1]$: if $f_{\mathbf x}=f_{\mathbf x'}$ almost everywhere, then $F_{k,s}(\mathbf x,u)=F_{k',s}(\mathbf x',u)$; if $f_{\mathbf x}=1-f_{\mathbf x'}$ almost everywhere, then $F_{k,s}(\mathbf x,u)=TF_{k',s}(\mathbf x',-u)$. In particular, $F_{k,s}$ is the restriction of $F_{K,s}$ under right padding.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Differentiating $\eta_{0,\delta}$ and applying Lemma~\ref{lem:meridian-continuity} give $C^\infty$ continuity, $\alpha\le\zeta_\delta\le 1-\alpha$, and $\tau'_\delta\ge 0$. If $\tau'_\delta(r)=0$, positivity of $\eta_0$ on $(-1,1)$ forces $\tau'=0$ almost everywhere on $(r-\delta,r+\delta)$; by Lemma~\ref{lem:latitude-minimizer}(2), $\Upsilon|_{(r-\delta,r+\delta)}$ is a single vertical segment in one leaf with $\zeta'\equiv +1$ or $\zeta'\equiv -1$, so $|\zeta'_\delta(r)|=1$. Thus $\Upsilon_\delta$ is regular, and equal heights at two parameters force constant height and monotone $\zeta_\delta$ of speed $1$ between them, giving injectivity. Because $\ell_Y-|I_n|=\Var(Y)\ge 0$ and even convolution preserves affine functions on windows inside the straight extensions \eqref{eq:extended-meridian}, \eqref{eq:common-v-param} gives~(1).
+
+Smooth matching of the end transitions with \eqref{eq:equatorial-collar} and disjointness of the open end balls $\operatorname{int}\mathcal D_{\pm t'_n}$ from the shell make $S_{k,s}(\mathbf x,u)$ a smooth embedded 2-sphere continuous in $(\mathbf x,u,s)$ into $\mathscr X$. Because $0<\zeta_\delta<1$ and the end transitions stay in $(0,1)$, the polar segments $\Psi(\pm u,t)$ ($|t|\le t'_n$) miss $S_{k,s}(\mathbf x,u)$, while a meridian arc from $-u$ to $u$ on $\Sigma_{t'_n}$ crosses the equatorial seam transversely once; hence $\Psi(-u,0)$ and $\Psi(u,0)$ lie on opposite sides, $\Omega_{k,s}(\mathbf x,u)$ varies continuously in $\mathscr B$ and cuts out $\{z_u<y\}$ on any single-circle leaf, and complementing the input reflects $\zeta\mapsto 1-\zeta$ (equivalent via $z_{-u}=1-z_u$ and antipodal disk agreement to replacing $u$ by $-u$ on the sphere image while reversing the marked pole $\Psi(-u,0)\leftrightarrow\Psi(u,0)$), proving~(2).
+
+For~(3), the target $w_s$ in \eqref{eq:target-ws} depends only on the profile, so Lemma~\ref{lem:latitude-minimizer}(2)--(4) give identical extended meridians, rounded spheres and marked poles when $f_{\mathbf x}=f_{\mathbf x'}$ almost everywhere; the complemented case follows from~(2).
+\end{proof}
+
+\subsection{Small-scale area bounds for initial slices}\label{sec:small-scale-area}
+
+Set $C_{*,n}=\max\bigl\{\sup_{I_n^*}a,\frac{1}{2}\sup_{I_n^*}\vartheta\bigr\}<\infty$, and for the unrounded profile $Y$ and measurable $\Omega'\subset I_n$ put
+\[
+\mathcal F(Y)=\sum_{t\in\mathcal J(Y)}a(t)\bigl|[Y]_t\bigr|,\qquad \mathcal M_{\Omega'}(Y)=\int_{\Omega'}\vartheta(t)\sqrt{Y(t)\bigl(1-Y(t)\bigr)}\,dt.
+\]
+Comparing the rounded meridian with the unrounded polygon bounds the area of every closed sphere in terms of $\mathcal F(Y)$, $\mathcal M_{I_n}(Y)$, and the rounding and end errors.
+
+\begin{lemma}\label{lem:closed-sphere-area}
+Under Setting~\ref{set:fixed-list} and Lemma~\ref{lem:rounded-sphere-props}, for every $0\le j\le K$, $\mathbf x\in\Delta_j$, $u\in S^2$, and $s\in[0,1]$, the unrounded profile $Y$ has $\#\mathcal J(Y)\le j+2$ \textup{(}and $\#\mathcal J(Y)\le j$ at $s=0$\textup{)}, and
+\begin{equation}\label{eq:neck-area}
+\Area_g\bigl(F_{j,s}(\mathbf x,u)\bigr)\le\mathcal F(Y)+\mathcal M_{I_n}(Y)+4(K+2)C_{*,n}\delta+\frac{4}{n}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:latitude-minimizer}(3), $\mathcal J(Y)\subseteq\mathcal J(w_s)\subseteq\mathcal J(f_{\mathbf x})\cup(\partial H\cap\operatorname{int}I_n)$, giving $\#\mathcal J(Y)\le j+2$ (and $\le j$ when $s=0$), so joining collinear pieces of $\Upsilon$ leaves at most $2\#\mathcal J(Y)$ corners. Before rounding, $\Upsilon|_{[0,\ell_Y]}$ has area bounded by $\mathcal F(Y)+\mathcal M_{I_n}(Y)$ by Lemma~\ref{lem:shell-area} and \eqref{eq:meridian-density}; by \eqref{eq:trunc-bounds} and Lemma~\ref{lem:truncation-cuts}, the two outer transitions to $1/2$ have combined variation at most $1$ where $a<1/n$, the bands $I_n^*\setminus I_n$ contribute mixed area $\le\frac{1}{2}\int_{I_n^*\setminus I_n}\vartheta<1/(2n)$, and the two closing disks contribute $<2/n$, totaling $<4/n$. Finally, $|\tau'|+|\zeta'|=1$ almost everywhere on $\Upsilon$ implies $|\tau'_\delta|+|\zeta'_\delta|\le 1$, so both unrounded and rounded arclength area densities in \eqref{eq:meridian-density} lie in $[0,C_{*,n}]$ and agree outside the $\delta$-neighborhoods of the at most $2\#\mathcal J(Y)\le 2(K+2)$ corners (total length $\le 4(K+2)\delta$), adding at most $4(K+2)C_{*,n}\delta$.
+\end{proof}
+
+Comparing $Y$ against the box-projected target bounds the mixed tube area wherever $w_s$ is binary and fixes the parameters $\alpha_n,\Lambda_n,\delta_n$ for each $n$.
+
+\begin{lemma}\label{lem:binary-part-scales}
+Under Setting~\ref{set:fixed-list} and Definition~\ref{def:latitude-functional}, for fixed $n\ge 1$, $\alpha\in(0,1/2)$, and $\Lambda>0$, set $\varepsilon_n=\alpha|I_n|+\frac{K|\log\alpha|}{2\Lambda}$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item For all $0\le j\le K$, $\mathbf x\in\Delta_j$, and $s\in[0,1]$, one has $\Var(Y)\le j$, and on every measurable $\Omega'\subset I_n$ where $w_s=f_{\mathbf x}$ almost everywhere,
+\begin{equation}\label{eq:neck-mixed}
+\int_{\Omega'}\bigl|Y(t)-f_{\mathbf x}(t)\bigr|\,dt\le\alpha|\Omega'|+\frac{j|\log\alpha|}{2\Lambda}\le\varepsilon_n,\qquad \mathcal M_{\Omega'}(Y)\le\|\vartheta\|_{L^2(I_n)}\sqrt{\varepsilon_n}.
+\end{equation}
+\item For each $n\ge 1$, one can choose $\alpha_n\in(0,1/2)$, then $\Lambda_n>0$, and then $\delta_n>0$ once for all $0\le j\le K$, $u\in S^2$, and $s\in[0,1]$ so that
+\begin{equation}\label{eq:scale-choices}
+\bigl(1+\|\vartheta\|_{L^2(I_n)}\bigr)\sqrt{\varepsilon_n}<\frac{1}{n},\quad 4(K+2)C_{*,n}\delta_n<\frac{1}{n},\quad 4\delta_n<\min\Bigl\{t'_n-t_n,\frac{1}{n},\operatorname{dist}(I_0,\partial H)\Bigr\}.
+\end{equation}
+With these choices, the sum of $\mathcal M_{\Omega'}(Y)$ and the last two error terms in \eqref{eq:neck-area} is at most $6/n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The projected profile $\tilde w_s(t)=\max\{\alpha,\min\{1-\alpha,w_s(t)\}\}$ is, after suppressing zero-length intervals as in Lemma~\ref{lem:latitude-minimizer}(2), an admissible competitor in \eqref{eq:latitude-functional} with $\Var(\tilde w_s)\le\Var(w_s)\le j$ (by $1$-Lipschitzness of interval projection and Lemma~\ref{lem:target-L1-tv}(2)) and $|\tilde w_s-w_s|\le|Y-w_s|$ pointwise, so $\Var(Y)+2\Lambda\int_{I_n}\bigl(\psi(|Y-w_s|)-\psi(|\tilde w_s-w_s|)\bigr)\,dt\le j$. On $\Omega'$ where $w_s=f_{\mathbf x}\in\{0,1\}$, $|\tilde w_s-w_s|=\alpha$ and $r=|Y-f_{\mathbf x}|\ge\alpha$; convexity of $\psi$ gives $\psi(r)-\psi(\alpha)\ge\psi'(\alpha)(r-\alpha)=|\log\alpha|^{-1}(r-\alpha)$, yielding the $L^1$ bound in \eqref{eq:neck-mixed}. Because $Y(1-Y)\le|Y-f_{\mathbf x}|$ when $f_{\mathbf x}\in\{0,1\}$, Cauchy--Schwarz gives $\mathcal M_{\Omega'}(Y)\le\|\vartheta\|_{L^2(I_n)}\sqrt{\varepsilon_n}$. Choosing $\alpha_n$ small, then $\Lambda_n$ large, and then $\delta_n$ small achieves \eqref{eq:scale-choices}.
+\end{proof}
+
+\begin{setting}\label{set:ordered-scales}
+Under Setting~\ref{set:fixed-list}, for each integer $n\ge 1$ fix cuts $t_n<t'_n$ and closing equatorial disk families from Lemma~\ref{lem:truncation-cuts}, and fix $\alpha_n\in(0,1/2)$, $\Lambda_n>0$, and $\delta_n>0$ satisfying \eqref{eq:scale-choices} from Lemma~\ref{lem:binary-part-scales}(2), thereby fixing the continuous families $F_{k,s}:\Delta_k(n)\times S^2\to\mathscr B$ ($0\le k\le K$, $s\in[0,1]$) in \eqref{eq:Fks-def}.
+\end{setting}
+
+At $s=0$, the scale choices bound slice areas by $jA+6/n$.
+
+\begin{lemma}\label{lem:initial-slice-props}
+Under Setting~\ref{set:ordered-scales}, for all $0\le j\le K$, $\mathbf x\in\Delta_j(n)$, and $u\in S^2$,
+\begin{equation}\label{eq:neck-initial}
+\Area_g\bigl(F_{j,0}(\mathbf x,u)\bigr)\le\sum_{t\in\mathcal J(f_{\mathbf x})}a(t)+\frac{6}{n}\le jA+\frac{6}{n}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take $s=0$ and $\Omega'=I_n$ in Lemmas~\ref{lem:closed-sphere-area} and~\ref{lem:binary-part-scales}, and use $|[Y]_t|<1$ and $\#\mathcal J(f_{\mathbf x})\le j$.
+\end{proof}
+
+\subsection{Terminal area bound saving more than two sheets}\label{sec:terminal-saving}
+
+At $s=1$ the constant target $\bar f_H$ eliminates all leaf annuli inside $I_0$, saving $K a_0>17A/8$.
+
+\begin{lemma}\label{lem:homotopy-terminal-bounds}
+Under Setting~\ref{set:ordered-scales}, set $\varepsilon_*=\frac{1}{2}(K a_0-17A/8)>0$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item For all $0\le j\le K$, $\max_{(\mathbf x,u,s)\in\Delta_j(n)\times S^2\times[0,1]}\Area_g(F_{j,s}(\mathbf x,u))\le jA+\frac{A}{8}+\frac{6}{n}$. In particular, for $j=K-3$,
+\begin{equation}\label{eq:lower-dim-homotopy}
+\max_{(\mathbf x,u,s)\in\Delta_{K-3}(n)\times S^2\times[0,1]}\Area_g\bigl(F_{K-3,s}(\mathbf x,u)\bigr)\le(K-2)A-\frac{7}{8}A+\frac{6}{n}.
+\end{equation}
+\item At $s=1$, $Y$ is constant on $\operatorname{int}H$, the rounded surface over $I_0$ is a single straight tube, $\mathcal F(Y)\le K(A-a_0)$, and whenever $6/n\le\varepsilon_*$,
+\begin{equation}\label{eq:terminal-gap}
+\max_{(\mathbf x,u)\in\Delta_K(n)\times S^2}\Area_g\bigl(F_{K,1}(\mathbf x,u)\bigr)\le(K-2)A-\varepsilon_*<(K-2)A.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For any $s\in[0,1]$, \eqref{eq:target-ws} gives $w_s=f_{\mathbf x}$ on $I_n\setminus H$, so Lemma~\ref{lem:binary-part-scales} bounds $\mathcal M_{I_n\setminus H}(Y)$ plus the rounding and end errors in \eqref{eq:neck-area} by $6/n$, while on $H$ we have $\mathcal M_H(Y)\le\frac{1}{2}\int_H\vartheta\le\frac{1}{2}\int_I\vartheta<A/8$ by \eqref{eq:uniform-central}. Together with $\mathcal F(Y)\le A\,\Var(Y)\le jA$, this gives~(1) and \eqref{eq:lower-dim-homotopy}.
+
+At $s=1$, $w_1\equiv\bar f_H$ on $H$, so Lemma~\ref{lem:latitude-minimizer}(3) gives $\mathcal J(Y)\cap\operatorname{int}H=\varnothing$; since $4\delta_n<\operatorname{dist}(I_0,\partial H)$ by \eqref{eq:scale-choices}, the unrounded height is $1$-Lipschitz in arclength, so every convolution window with averaged height in $I_0$ has all its heights within $2\delta_n$ of that average, hence inside $\operatorname{int}H$; the latitude is therefore constant over $I_0$ after rounding, and the rounded surface over $I_0$ is a single straight tube, while every jump of $Y$ (including any at $\partial H$) lies outside $I_0$, where $a(t)\le A-a_0$ by \eqref{eq:uniform-central}. Hence $\mathcal F(Y)\le(A-a_0)\Var(Y)\le K(A-a_0)$, and \eqref{eq:neck-area} gives
+\[
+\Area_g\bigl(F_{K,1}(\mathbf x,u)\bigr)\le K(A-a_0)+\frac{A}{8}+\frac{6}{n}=(K-2)A-\Bigl(K a_0-\frac{17}{8}A\Bigr)+\frac{6}{n}\le(K-2)A-\varepsilon_*
+\]
+whenever $6/n\le\varepsilon_*$, proving \eqref{eq:terminal-gap}.
+\end{proof}
+
+\subsection{The family on the coefficient sphere}\label{sec:coefficient-family}
+
+For $0\le k\le K$ let $S^k\subset S^K\subset\R^{K+1}$ be the unit spheres of coefficient vectors $c=(c_0,\dots,c_K)$ with $c_{k+1}=\dots=c_K=0$, and put $P_c(t)=\sum_{i=0}^K c_it^i$ and $\mathcal R(c)=-c$. Let $\mathscr P_K$ be the set of $\{0,1\}$-valued step functions on $I_n$ with at most $K$ interior jumps, modulo equality almost everywhere, with the $L^1(I_n)$ metric. Since $P_c\not\equiv 0$ has at most $K$ real zeros, the profile
+\[
+\sigma(c)=\one_{\{P_c>0\}}\in\mathscr P_K
+\]
+is defined, $\sigma(\mathcal Rc)=1-\sigma(c)$, and for $c\in S^k$ the jumps of $\sigma(c)$ are the sign-changing zeros of $P_c$ in $\operatorname{int}I_n$, at most $k$ in number. If $c^{(i)}\to c$, then $P_{c^{(i)}}\to P_c$ uniformly on $I_n$, so $\sigma(c^{(i)})\to\sigma(c)$ off the finite zero set of $P_c$, hence in $L^1(I_n)$; thus $\sigma$ is continuous.
+
+\begin{lemma}\label{lem:coefficient-family}
+Under Setting~\ref{set:ordered-scales}, for each $n\ge 1$ there is a continuous map $S^K\times S^2\times[0,1]\to\mathscr B$, $(c,u,s)\mapsto\Phi_{n,s}(c,u)$, such that:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $\Phi_{n,s}(\mathcal Rc,-u)=T\Phi_{n,s}(c,u)$ for all $(c,u,s)$;
+\item for $0\le k\le K$, $c\in S^k$, $u\in S^2$ and $s\in[0,1]$,
+\[
+\Area_g\bigl(\Phi_{n,0}(c,u)\bigr)\le\sum_t a(t)+\frac{6}{n}\le kA+\frac{6}{n},\qquad \Area_g\bigl(\Phi_{n,s}(c,u)\bigr)\le kA+\frac{A}{8}+\frac{6}{n},
+\]
+where the sum runs over the sign-changing zeros $t\in\operatorname{int}I_n$ of $P_c$;
+\item whenever $6/n\le\varepsilon_*$, $\Area_g(\Phi_{n,1}(c,u))\le K(A-a_0)+\frac{A}{8}+\frac{6}{n}\le(K-2)A-\varepsilon_*$ for all $(c,u)\in S^K\times S^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\Delta_K'$ be a second copy of $\Delta_K$ and define $q:\Delta_K\sqcup\Delta_K'\to\mathscr P_K$ by $q(\mathbf x)=f_{\mathbf x}$ on $\Delta_K$ and $q(\mathbf x')=1-f_{\mathbf x'}$ on $\Delta_K'$. By Lemma~\ref{lem:target-L1-tv}(1), $q$ is continuous. It is surjective: a profile with interior jumps $y_1<\dots<y_r$, $r\le K$, equals $f_{\mathbf x}$ or $1-f_{\mathbf x}$ for $\mathbf x=(y_1,\dots,y_r,t_n,\dots,t_n)$, according to its value near $-t_n$. Hence $q\times\mathrm{Id}$ on $(\Delta_K\sqcup\Delta_K')\times S^2\times[0,1]$ is a continuous surjection from a compact space onto a Hausdorff space, so a quotient map. The map equal to $F_{K,s}(\mathbf x,u)$ on $\Delta_K\times S^2\times[0,1]$ and to $TF_{K,s}(\mathbf x',-u)$ on $\Delta_K'\times S^2\times[0,1]$ is continuous by Lemma~\ref{lem:rounded-sphere-props}(2) and constant on the fibres of $q\times\mathrm{Id}$ by Lemma~\ref{lem:rounded-sphere-props}(3). It descends to a continuous map $\widehat F:\mathscr P_K\times S^2\times[0,1]\to\mathscr B$ with $\widehat F(1-f,-u,s)=T\widehat F(f,u,s)$. Set $\Phi_{n,s}(c,u)=\widehat F(\sigma(c),u,s)$; continuity of $\sigma$ gives continuity, and $\sigma(\mathcal Rc)=1-\sigma(c)$ gives~(1). For $c\in S^k$, $\sigma(c)$ equals $f_{\mathbf x}$ or $1-f_{\mathbf x}$ for the list $\mathbf x\in\Delta_k$ of sign-changing zeros of $P_c$ in $\operatorname{int}I_n$, padded by $t_n$; since $T$ preserves area, Lemmas~\ref{lem:initial-slice-props} and~\ref{lem:homotopy-terminal-bounds} give~(2) and~(3).
+\end{proof}
+
+\section{Chains of spheres and min-max widths}\label{sec:widths}
+
+\begin{setting}\label{set:test-cube}
+Under Setting~\ref{set:ordered-scales}, fix an open coordinate cube $D\Subset S^3$ whose closure $\overline D$ is disjoint from every sphere in $\mathcal S$ (which exists because $\bigcup_{S'\in\mathcal S}S'$ has empty interior), and let $v:\mathscr B\to[0,1]$ be its volume-fraction function from Lemma~\ref{lem:cube-test}. Since every sphere sum of $g$-mass at most $R$ is supported on $\mathcal S$, all of them have support disjoint from $\overline D$.
+\end{setting}
+
+\subsection{Construction of chains}\label{sec:chain-identities}
+
+Recall from Section~\ref{sec:chains-cover} that $C_j(\cdot\,;\F_2)$ consists of finite, unnormalized, ordered singular chains over $\F_2$; on chains in $\mathscr B$ we write $d=1+T$, so that $d^2=0$ and $p_\# d=0$. Fix $n\ge 1$ under Setting~\ref{set:ordered-scales}, suppressed from the notation below.
+
+For ordered singular simplices of dimensions $r_1$ and $r_2$, define their bilinear \emph{ordered product} $\times$ by triangulating $\Delta^{r_1}\times\Delta^{r_2}$ over all lattice paths from $(0,0)$ to $(r_1,r_2)$ with unit positive coordinate steps, ordering vertices along each path. Because maps act after the fixed product triangulation, $\times$ is natural in each factor; deleting a turn vertex pairs with the opposite turn and cancels, deleting an interior vertex between parallel steps deletes one vertex of that factor, and deleting $(0,0)$ or $(r_1,r_2)$ gives the corresponding initial or final face, yielding $\partial(c\times c')=(\partial c)\times c'+c\times(\partial c')$.
+
+Let $\mathcal N:S^2\to S^2$ be the antipodal map $\mathcal N(u)=-u$. In the standard basis $\mathbf e_1,\mathbf e_2,\mathbf e_3$ of $\R^3$, define the \emph{angular chains} $\theta_k\in C_k(S^2;\F_2)$ ($k=0,1,2$, with $\theta_k=0$ for $k<0$) by radially projecting affine simplices to $S^2$:
+\[
+\theta_0=[\mathbf e_1],\qquad \theta_1=\sum_{\varepsilon_1=\pm 1}[\varepsilon_1\mathbf e_1,\mathbf e_2],\qquad \theta_2=\sum_{\varepsilon_1,\varepsilon_2=\pm 1}[\varepsilon_1\mathbf e_1,\varepsilon_2\mathbf e_2,\mathbf e_3].
+\]
+Deleting any signed vertex pairs two identical ordered faces of opposite sign, whereas deleting the last vertex leaves the two opposite hemispheres in degree $k-1$, so
+\begin{equation}\label{eq:angular-boundary}
+\partial\theta_k=(1+\mathcal N)\theta_{k-1}\qquad(k=0,1,2).
+\end{equation}
+
+Let $\mathbf b_0,\dots,\mathbf b_K$ be the standard basis of $\R^{K+1}$. Define the \emph{hemisphere chains} $E_i\in C_i(S^K;\F_2)$ by radially projecting affine simplices,
+\[
+E_i=\sum_{\varepsilon_0,\dots,\varepsilon_{i-1}=\pm 1}\bigl[\varepsilon_0\mathbf b_0,\dots,\varepsilon_{i-1}\mathbf b_{i-1},\mathbf b_i\bigr]\quad(0\le i\le K),\qquad E_i=0\quad(i<0),
+\]
+so that $E_0=[\mathbf b_0]$ and $E_i$ triangulates the hemisphere $\{c\in S^i:c_i\ge 0\}$, with vertices ordered by index. As for the angular chains, deleting a signed vertex pairs two identical faces, while deleting the last vertex leaves both hemispheres of $S^{i-1}$, so
+\begin{equation}\label{eq:hemisphere-boundary}
+\partial E_i=(1+\mathcal R)E_{i-1}\qquad(0\le i\le K).
+\end{equation}
+For $0\le i\le K$ and $s\in[0,1]$ put
+\begin{equation}\label{eq:Gjs-def}
+C_i=E_i\times\theta_0+\mathcal RE_{i-1}\times\theta_1+E_{i-2}\times\theta_2\in C_i(S^K\times S^2;\F_2),\qquad G_{i,s}=(\Phi_{n,s})_\# C_i,\qquad G_i=G_{i,0}.
+\end{equation}
+
+\begin{lemma}\label{lem:G-boundary-heights}
+Under Setting~\ref{set:ordered-scales}, for every $n\ge 1$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item For $1\le i\le K$,
+\begin{equation}\label{eq:G-boundary}
+\partial C_i+(1+\mathcal R\times\mathcal N)C_{i-1}=\mathcal RE_{i-3}\times(1+\mathcal N)\theta_2.
+\end{equation}
+\item For $0\le j<K$, $W_j:=\partial G_{j+1}+dG_j=(\Phi_{n,0})_\#\bigl(\mathcal RE_{j-2}\times(1+\mathcal N)\theta_2\bigr)$. In particular $G_0$ is a single point, $W_0=W_1=0$, and
+\begin{equation}\label{eq:GW-heights}
+h_g(G_j)\le jA+\frac{6}{n}\quad(0\le j\le K),\qquad h_g(W_j)\le(j-2)A+\frac{6}{n}\quad(2\le j<K).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By the Leibniz rule, \eqref{eq:hemisphere-boundary}, \eqref{eq:angular-boundary} and $\mathcal R^2=1$,
+\[
+\partial C_i=(1+\mathcal R)E_{i-1}\times\theta_0+\mathcal RE_{i-1}\times(1+\mathcal N)\theta_0+(1+\mathcal R)E_{i-2}\times\theta_1+E_{i-2}\times(1+\mathcal N)\theta_1+(1+\mathcal R)E_{i-3}\times\theta_2,
+\]
+while $(1+\mathcal R\times\mathcal N)C_{i-1}=(1+\mathcal R\times\mathcal N)\bigl(E_{i-1}\times\theta_0+\mathcal RE_{i-2}\times\theta_1+E_{i-3}\times\theta_2\bigr)$. In the sum the terms containing $E_{i-1}$ and those containing $E_{i-2}$ cancel, and the terms containing $E_{i-3}$ add up to $\mathcal RE_{i-3}\times\theta_2+\mathcal RE_{i-3}\times\mathcal N\theta_2$, proving \eqref{eq:G-boundary}. Since $\Phi_{n,0}\circ(\mathcal R\times\mathcal N)=T\circ\Phi_{n,0}$ by Lemma~\ref{lem:coefficient-family}(1), pushing \eqref{eq:G-boundary} forward with $i=j+1$ gives the formula for $W_j$; $G_0$ is the point $\Phi_{n,0}(\mathbf b_0,\mathbf e_1)$, and $E_{j-2}=0$ for $j\le 1$. Every simplex of $C_j$ lies in $S^j\times S^2$ and every simplex of $\mathcal RE_{j-2}\times(1+\mathcal N)\theta_2$ lies in $S^{j-2}\times S^2$, so Lemma~\ref{lem:coefficient-family}(2) gives \eqref{eq:GW-heights}.
+\end{proof}
+
+\subsection{Prism identity and upper bound in the highest degree}\label{sec:top-prism}
+
+Write $\Phi_n(c,u,s)=\Phi_{n,s}(c,u)$ on $S^K\times S^2\times[0,1]$ and set $\Pi_i=(\Phi_n)_\#(C_i\times[0,1])$ for $0\le i\le K$, using the ordered product with the $1$-simplex $[0,1]$. Projecting the prism identity to $\mathscr X$ annihilates the $d$-paired lateral term and bounds $\mu_g(G_K)$ strictly below $(K-2)A$.
+
+\begin{lemma}\label{lem:top-prism-bound}
+Under Setting~\ref{set:ordered-scales}, set $\varepsilon_0=\frac{1}{2}\min\{K a_0-17A/8,\,7A/8\}>0$. For every $n\ge 1$, one has in $C_K(\mathscr B;\F_2)$ the identity
+\begin{equation}\label{eq:prism-K}
+\partial\Pi_K=G_{K,1}+G_K+d\Pi_{K-1}+(\Phi_n)_\#\bigl((\mathcal RE_{K-3}\times(1+\mathcal N)\theta_2)\times[0,1]\bigr),
+\end{equation}
+and whenever $6/n\le\varepsilon_0$, one has $\mu_g(G_K)\le(K-2)A-\varepsilon_0$.
+\end{lemma}
+
+\begin{proof}
+The Leibniz rule gives $\partial(C_K\times[0,1])=\partial C_K\times[0,1]+C_K\times\{1\}+C_K\times\{0\}$, and \eqref{eq:G-boundary} with Lemma~\ref{lem:coefficient-family}(1) for every $s$ gives \eqref{eq:prism-K}. Projecting under $p_\#$ annihilates $p_\# d\Pi_{K-1}$, leaving
+\[
+p_\# G_K+\partial(p_\#\Pi_K)=p_\# G_{K,1}+p_\#(\Phi_n)_\#\bigl((\mathcal RE_{K-3}\times(1+\mathcal N)\theta_2)\times[0,1]\bigr).
+\]
+By Lemma~\ref{lem:coefficient-family}(3), $h_g(p_\# G_{K,1})\le(K-2)A-(K a_0-17A/8)+6/n$, and by Lemma~\ref{lem:coefficient-family}(2) with $k=K-3$ the last term has height at most $(K-3)A+A/8+6/n=(K-2)A-7A/8+6/n$. For $6/n\le\varepsilon_0$ both bounds are at most $(K-2)A-\varepsilon_0$, so \eqref{eq:mu-proj} gives $\mu_g(G_K)\le(K-2)A-\varepsilon_0$.
+\end{proof}
+
+\subsection{Recursive chain classes, strict increase, and termination}\label{sec:strict-increase}
+
+Under Setting~\ref{set:fixed-list}, define the finite candidate mass set and quarter-spacing
+\begin{equation}\label{eq:Gamma-sigma}
+\Gamma=\{0\}\cup\bigl\{k\,\Area_g(S'):S'\in\mathcal S,\ k\in\Z_{\ge 1},\ k\,\Area_g(S')\le R\bigr\},\qquad \sigma=\frac{1}{4}\min_{\substack{\lambda,\lambda'\in\Gamma\\\lambda\ne\lambda'}}|\lambda-\lambda'|.
+\end{equation}
+Every sphere sum in $\mathcal W_{L',\le 0}(g)$ with $0<L'\le R$ is supported on a single sphere of $\mathcal S$ (by Setting~\ref{set:fixed-list}(5) and pairwise intersection of $\mathcal S$), so its mass belongs to $\Gamma$ even without weight restrictions on unstable spheres. Notice $0,A,\dots,KA\in\Gamma$, so $0<\sigma\le A/4$, and $\lambda'<\lambda$ in $\Gamma$ implies $\lambda'\le\lambda-4\sigma$.
+
+\begin{definition}\label{def:recursive-classes}
+Under Setting~\ref{set:test-cube}, let $\mathcal A_0\subset C_0(\mathscr B;\F_2)$ be the set of $0$-chains of odd augmentation, and let $\mathcal A_1=\{c\in C_1(\mathscr B;\F_2):\partial c=(1+T)c_0\text{ for some }c_0\in\mathcal A_0\}$. For each degree $i\ge 1$ constructed, and any smooth metric $q'$ on $S^3$, set
+\begin{equation}\label{eq:Mi-def}
+\mathbf L_i(q')=\inf_{c\in\mathcal A_i} h_{q'}(p_\# c),\qquad \mathbf L_i=\mathbf L_i(g).
+\end{equation}
+The metric $g$ fixes $\mathcal A_i$ once and for all. Once $\mathbf L_i$ is defined, stop at $i$ if $\mathbf L_i\le(i-2)A$; otherwise, provided $i<K$, define
+\begin{equation}\label{eq:strict-class}
+\beta_i=\mathbf L_i-2\sigma,\qquad \mathcal A_{i+1}=\bigl\{c\in C_{i+1}(\mathscr B;\F_2):\partial c=(1+T)c_i+e,\ c_i\in\mathcal A_i,\ h_g(e)\le\beta_i\bigr\},
+\end{equation}
+where $e\in C_i(\mathscr B;\F_2)$ is subject only to the boundary identity and $h_g(e)\le\beta_i$ (both lifts of a simplex may appear in $e$, and $\partial p_\# c=p_\# e$, $\partial e=(1+T)\partial c_i$; adding a cycle in $\mathscr B$ to $e$ preserves $\partial e=(1+T)\partial c_i$).
+\end{definition}
+
+Note that allowing $h_g(e)\le\beta'$ with $\beta'>\mathbf L_i$ would let one choose $c_i\in\mathcal A_i$ with $h_g(p_\# c_i)<\beta'$ and set $e=(1+T)c_i$, making $0\in\mathcal A_{i+1}$ and collapsing the next width to zero. Each $\mathcal A_i$ is closed under addition of boundaries of $(i+1)$-chains in $\mathscr B$ and under simultaneous barycentric subdivision of all chains in its recursive tower (since subdivision commutes with $1+T$ and $\partial$, preserves augmentation, and never increases height). Whenever $G_i\in\mathcal A_i$ \textup{(}$i\ge 1$\textup{)}, lifting each projected absolute correction simplex by simplex and adding its boundary upstairs stays in $\mathcal A_i$, so taking the infimum, \eqref{eq:mu-proj} and \eqref{eq:transfer-height} give $\mathbf L_i\le\mu_g(G_i)\le h_g(p_\# G_i)\le h_g(G_i)$. Testing projected $1$-chains against the volume fraction $v$ of $D$ identifies the first width $\mathbf L_1$ in \eqref{eq:Mi-def} with $A$.
+
+\begin{lemma}\label{lem:first-width}
+Under Setting~\ref{set:test-cube} and Definition~\ref{def:recursive-classes}, $G_1(n)\in\mathcal A_1$ for every $n\ge 1$, $\mathbf L_1=A$, and $\mathcal W^*_{\mathbf L_1,\le 0}(g)$ is nonempty.
+\end{lemma}
+
+\begin{proof}
+Since $G_0(n)$ is a single point (augmentation $1$) and $W_0=0$, $\partial G_1(n)=(1+T)G_0(n)$ gives $G_1(n)\in\mathcal A_1$, so \eqref{eq:GW-heights} as $n\to\infty$ gives $\mathbf L_1\le A$. Suppose some $c\in\mathcal A_1$ with $\partial c=(1+T)c_0$ ($c_0\in\mathcal A_0$) had $v\ne 1/2$ on every slice of $p_\# c$. Lifting each surviving $1$-simplex of $p_\# c$ by its unique lift with $v>1/2$ produces a $1$-chain $\tilde c$ in $\mathscr B$ with $p_\#\tilde c=p_\# c$ and $\partial\tilde c=0$ (as $\partial p_\# c=0$ and the lifts agree at shared vertices). By Lemma~\ref{lem:transfer}, $\tilde c=c+(1+T)c'$ for some $c'\in C_1(\mathscr B;\F_2)$, so $0=\partial\tilde c=(1+T)(c_0+\partial c')=\operatorname{tr}p_\#(c_0+\partial c')$; injectivity of $\operatorname{tr}$ gives $p_\# c_0=\partial p_\# c'$, contradicting odd augmentation of $c_0$. Hence every $p_\# c$ ($c\in\mathcal A_1$) contains a slice with $v=1/2$, so Lemma~\ref{lem:cube-test} gives $\mathbf L_1\ge(2C_D)^{-1}>0$. Because $\partial p_\# c=0$ for all $c\in\mathcal A_1$, Lemma~\ref{lem:varying-chain}(2) gives $\mathcal W^*_{\mathbf L_1,\le 0}(g)\ne\varnothing$; since $\mathbf L_1\le A<R$, Setting~\ref{set:fixed-list} forces $\mathbf L_1\ge A$, whence $\mathbf L_1=A$.
+\end{proof}
+
+Comparing an arbitrary lift of a localized competitor with a consistent lift on its high simplices forces the widths $\mathbf L_i$ to increase strictly until stopping by degree $K$.
+
+\begin{proposition}\label{prop:strict-increase}
+Under Setting~\ref{set:test-cube} and Definition~\ref{def:recursive-classes}, at every step $1\le i<K$ where $\mathbf L_i>(i-2)A$, one has $G_{i+1}(n)\in\mathcal A_{i+1}$ for all sufficiently large $n$,
+\begin{equation}\label{eq:strict-increase}
+\beta_i<\mathbf L_i<\mathbf L_{i+1}\le(i+1)A,
+\end{equation}
+and $\mathcal W^*_{\mathbf L_{i+1},\le 0}(g)$ is nonempty. Moreover, the recursion stops at a first index $k_*$ satisfying
+\begin{equation}\label{eq:width-stop}
+A=\mathbf L_1<\mathbf L_2<\dots<\mathbf L_{k_*}\le(k_*-2)A,\qquad 4\le k_*\le K.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Assume inductively for some $1\le i<K$ with $\mathbf L_i>(i-2)A$ that $G_i(n)\in\mathcal A_i$ for all large $n$, $A\le \mathbf L_i\le iA$, and $\mathcal W^*_{\mathbf L_i,\le 0}(g)\ne\varnothing$ (Lemma~\ref{lem:first-width} gives $i=1$). Then $\mathbf L_i\in\Gamma$ and $\beta_i=\mathbf L_i-2\sigma\ge A-A/2=A/2>0$. For $i=1$, $W_1=0$; for $i\ge 2$, $(i-2)A\in\Gamma$ and $(i-2)A<\mathbf L_i$ imply $(i-2)A\le \mathbf L_i-4\sigma=\beta_i-2\sigma$, so \eqref{eq:GW-heights} gives $h_g(W_i(n))\le\beta_i$ whenever $6/n\le 2\sigma$. Because $\partial G_{i+1}(n)=(1+T)G_i(n)+W_i(n)$, taking $n$ large makes $G_{i+1}(n)\in\mathcal A_{i+1}$, and \eqref{eq:GW-heights} as $n\to\infty$ gives $\mathbf L_{i+1}\le(i+1)A$.
+
+Next, let $c\in\mathcal A_{i+1}$ with $\partial c=(1+T)c_i+e$ ($c_i\in\mathcal A_i$, $h_g(e)\le\beta_i$). Choosing an arbitrary lift of each surviving simplex of $p_\# c$ defines $\tilde c\in C_{i+1}(\mathscr B;\F_2)$ with $p_\#\tilde c=p_\# c$ and $h_g(\tilde c)=h_g(p_\# c)$. By Lemma~\ref{lem:transfer}, $\tilde c=c+(1+T)c'$ for some $c'\in C_{i+1}(\mathscr B;\F_2)$, so $\partial\tilde c=(1+T)(c_i+\partial c')+e$ with $c_i+\partial c'\in\mathcal A_i$. By \eqref{eq:transfer-height}, every such lift $\tilde c$ satisfies
+\begin{equation}\label{eq:lift-bound}
+\mathbf L_i\le h_g\bigl(p_\#(c_i+\partial c')\bigr)=h_g\bigl((1+T)(c_i+\partial c')\bigr)\le\max\bigl\{h_g(\partial\tilde c),\beta_i\bigr\}.
+\end{equation}
+Since $h_g(\partial\tilde c)\le h_g(\tilde c)=h_g(p_\# c)$ and $\beta_i<\mathbf L_i$, \eqref{eq:lift-bound} implies $h_g(p_\# c)\ge \mathbf L_i$, whence $\mathbf L_{i+1}\ge \mathbf L_i$ and
+\[
+\sup_{c\in\mathcal A_{i+1}} h_g(\partial p_\# c)\le\beta_i<\mathbf L_i\le \mathbf L_{i+1}.
+\]
+Lemma~\ref{lem:varying-chain}(2) now gives $\mathcal W^*_{L,\le 0}(g)\ne\varnothing$ for $L=\mathbf L_{i+1}\le(i+1)A\le KA<R$. Thus $L\in\Gamma$ is isolated in $\Gamma$, and Lemma~\ref{lem:varying-chain}(3) gives a competitor $c^{(0)}\in\mathcal A_{i+1}$ whose cubical realization $(X,Z)$ has fixed-complex width $L_g(p_\# c^{(0)})=L$.
+
+Every sphere sum in $\mathcal W_{L,\le 0}(g)$ is supported on $\mathcal S$, disjoint from $\overline D$. By Lemma~\ref{lem:cube-test} and compactness of $\mathcal W_{L,\le 0}(g)$, testing against a smooth cutoff equal to $1$ on $\overline D$ and supported away from the spheres of $\mathcal S$ gives an open varifold neighborhood $\mathcal U$ of $\mathcal W_{L,\le 0}(g)$ on which every $S\in\mathscr X$ with $|S|_g\in\mathcal U$ has one side with $v>2/3$ and the other with $v<1/3$, and on which choosing the side with $v>2/3$ defines a continuous section of $p:\mathscr B\to\mathscr X$. Apply Proposition~\ref{prop:localization} to $(X,Z)$ and $\mathcal U$ to obtain $\eta\in(0,L-\beta_i)$ and a homotopy $\mathcal H$ relative to $Z$ to a localized map on $X$ satisfying \eqref{eq:localized-band}; lifting $\Pi_{\mathcal H}\chi_X$ simplex by simplex to $\mathscr B$ and adding its boundary to $c^{(0)}$ yields an element of $\mathcal A_{i+1}$ whose reduced projection (after adding the stationary boundary prism of height $\le\beta_i<L-\eta$, see \eqref{eq:prism-LC}) has every slice of area $\ge L-\eta$ inside $\mathcal U$. Subdivide this chain and its recursive boundary tower simultaneously until $g$-area oscillates by less than $\eta/8$ on every simplex, denoting the subdivided chain again by $c\in\mathcal A_{i+1}$. Form a second lift $\tilde c$ of the reduced chain $p_\# c$ by lifting every simplex that reaches area $\ge L-\eta/2$ (whose entire image therefore has area $>L-5\eta/8>L-\eta$ and lies in $\mathcal U$) via the continuous section $v>2/3$, and lifting all remaining simplices arbitrarily. Any ordered $i$-face $\zeta$ reaching area $\ge L-\eta/2$ belongs only to simplices lifted by the section, has coefficient $0$ in $\partial p_\# c$ (since $h_g(\partial p_\# c)\le\beta_i<L-\eta$), and receives the identical lift at every occurrence, so all occurrences of $\zeta$ cancel in $\partial\tilde c$. Thus $h_g(\partial\tilde c)<L-\eta/2$, and \eqref{eq:lift-bound} gives
+\[
+\mathbf L_i\le\max\bigl\{h_g(\partial\tilde c),\beta_i\bigr\}<\max\{L-\eta/2,\beta_i\}=L-\eta/2<L=\mathbf L_{i+1},
+\]
+completing the induction for \eqref{eq:strict-increase}.
+
+Finally, if degree $K$ is reached, choosing $n$ large enough that $G_K(n)\in\mathcal A_K$ and $6/n\le\varepsilon_0$ gives $\mathbf L_K\le\mu_g(G_K(n))\le(K-2)A-\varepsilon_0<(K-2)A$ by Lemma~\ref{lem:top-prism-bound}, so the stopping condition $\mathbf L_i\le(i-2)A$ holds for some first index $k_*\le K$. Because $\mathbf L_1=A>(-1)A$, $\mathbf L_2>A>0$, and $\mathbf L_3>\mathbf L_1=A$, one has $k_*\ge 4$, proving \eqref{eq:width-stop} (note that at $\mathbf L_{k_*}=(k_*-2)A$, \eqref{eq:GW-heights} would only give $h_g(W_{k_*})\le \mathbf L_{k_*}+6/n$, so stopping at $k_*$ retains \eqref{eq:strict-class} at every step taken).
+\end{proof}
+
+
+\subsection{Short steps in the Lusternik--Schnirelmann argument}\label{sec:short-steps}
+
+Three increments smaller than $A$ would require three distinct new area values if each endpoint were realized with multiplicity one. Call a step $i\in\{2,\dots,k_*\}$ \emph{short} if $\mathbf L_i-\mathbf L_{i-1}<A$. Summing the step deficits below $A$ yields at least three short steps, forcing one short-step endpoint to be a higher multiple of a stable sphere in $\mathcal S$.
+
+\begin{lemma}\label{lem:short-step-selection}
+Under Setting~\ref{set:test-cube} and Proposition~\ref{prop:strict-increase}, at least three steps $i\in\{2,\dots,k_*\}$ are short, and there exists a short step $j\in\{2,\dots,k_*\}$ such that $L:=\mathbf L_j$ is distinct from $\Area_g(S')$ for every $S'\in\mathcal S$. For this $j$, every element of $\mathcal W^*_{L,\le 0}(g)$ has the form $m|S|_g$ for a single $g$-stable sphere $S\in\mathcal S$ of area $P=\Area_g(S)$ and an integer $m\ge 2$, and every such representation $L=mP$ satisfies
+\begin{equation}\label{eq:terminal-margin}
+(m-1)P\le \mathbf L_{j-1}-4\sigma=\beta_{j-1}-2\sigma<\beta_{j-1}<\mathbf L_{j-1}<L.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:width-stop}, $\mathbf L_i-\mathbf L_{i-1}>0$ for $2\le i\le k_*$ and
+\begin{equation}\label{eq:short-count}
+\sum_{i=2}^{k_*}\bigl(A-(\mathbf L_i-\mathbf L_{i-1})\bigr)=(k_*-1)A-(\mathbf L_{k_*}-\mathbf L_1)=k_* A-\mathbf L_{k_*}\ge 2A.
+\end{equation}
+Each positive summand on the left of \eqref{eq:short-count} is strictly less than $A$, so at least three indices $2\le i\le k_*$ must satisfy $\mathbf L_i-\mathbf L_{i-1}<A$ (including when $\mathbf L_{k_*}=(k_*-2)A$, as illustrated at $k_*=4$ by $A,5A/4,7A/4,2A$). Their right endpoints $\mathbf L_i$ are pairwise distinct, at least three in number, and strictly greater than $A$. Because $\#\mathcal S\le 3$ and $\Sigma\in\mathcal S$ has $\Area_g(\Sigma)=A$, at most two members of $\mathcal S$ have $g$-area strictly greater than $A$; thus at least one short step $j\in\{2,\dots,k_*\}$ has $L:=\mathbf L_j\notin\{\Area_g(S'):S'\in\mathcal S\}$.
+
+By Proposition~\ref{prop:strict-increase}, $\mathcal W^*_{L,\le 0}(g)$ is nonempty. Since $L\le(k_*-2)A<R$ and distinct spheres in $\mathcal S$ intersect, every sum in $\mathcal W^*_{L,\le 0}(g)$ has a single supporting sphere $S\in\mathcal S$ of area $P=\Area_g(S)\ge A$ with weight $m\ge 1$. Because $L\ne P$, we have $m\ge 2$, and the definition of $\mathcal W^*_{L,\le 0}(g)$ forces $S$ to be $g$-stable. Finally, $\mathbf L_j-\mathbf L_{j-1}<A\le P$ gives $(m-1)P=\mathbf L_j-P<\mathbf L_{j-1}$; since both $(m-1)P$ and $\mathbf L_{j-1}$ belong to $\Gamma$, \eqref{eq:Gamma-sigma} and \eqref{eq:strict-class} yield \eqref{eq:terminal-margin}.
+\end{proof}
+
+\begin{setting}\label{set:selected-step}
+Under Setting~\ref{set:test-cube}, fix an index $j\in\{2,\dots,k_*\}$ and $L=\mathbf L_j$ satisfying Lemma~\ref{lem:short-step-selection}, together with the fixed chain class $\mathcal A_j\subset C_j(\mathscr B;\F_2)$ and the boundary error bound $\beta_{j-1}=\mathbf L_{j-1}-2\sigma$ in $g$.
+\end{setting}
+
+\section{Enlarged metrics with an interval of minimal leaves}\label{sec:slab}
+
+We next analyze a local conformal enlargement of a smooth base metric $\bar g$ near a two-sided $\bar g$-stable minimal 2-sphere $S_0$ with an orthogonal expanding collar: stability forces the horizontal area density to agree with $1$ to fourth order at $t=0$, allowing us to flatten the horizontal density to $1$ on a slab $|t|\le d$ with $C^3$-small metric error as $d\downarrow 0$, while ruling out any nonhorizontal minimal surface of bounded area confined to a fixed thin collar.
+
+\subsection{Fourth-order horizontal density and construction of the minimal-leaf slab}\label{sec:slab-construction}
+
+Stability forces the horizontal density to match $1$ to fourth order at $t=0$, permitting a $C^3$-small conformal flattening to $1$ on a slab $\{|t|\le d\}$.
+
+\begin{lemma}\label{lem:minimal-slab-metrics}
+Let $\bar g$ be a smooth metric on $S^3$, and let $S_0\subset S^3$ be a two-sided $\bar g$-stable smooth embedded minimal 2-sphere of area $\bar P=\Area_{\bar g}(S_0)$ admitting a central orthogonal expanding collar
+\begin{equation}\label{eq:orth-collar-barg}
+\bar g=\ell(x,t)^2\,dt^2+\gamma_t,\qquad S_t=\{t=\mathrm{const}\},\qquad b(x,t)=\frac{dA_{\gamma_t}}{dA_{\gamma_0}}\quad(|t|\le t_0),
+\end{equation}
+with $b(x,0)=1$ and $t\,\partial_t b(x,t)<0$ for $0<|t|\le t_0$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item One has $\partial_t b(x,0)=\partial_{tt}b(x,0)=\partial_{ttt}b(x,0)=0$ for all $x\in S_0$, so $1-b(x,t)=t^4\tilde b(x,t)$ for a smooth function $\tilde b\ge 0$ on $\{|t|\le t_0\}$, and the normal speed $\ell(\cdot,0)$ satisfies $Q_{\bar g}(\ell(\cdot,0))=0$.
+\item Fix $t_1\in(0,t_0)$, extend $\omega_*=-\log b$ from $\{|t|\le t_1\}$ to a smooth nonnegative function on $S^3$ strictly positive on $S^3\setminus S_0$, and set $\bar g_\tau=e^{\tau\omega_*}\bar g$ for $\tau\in[0,1/2)$, so $\bar g_\tau$ has horizontal density $b_\tau=b^{1-\tau}$ on $\{|t|\le t_1\}$. Fix a smooth nondecreasing cutoff $\chi:[0,\infty)\to[0,1]$ equal to $0$ on $[0,1]$, strictly positive on $(1,\infty)$, and equal to $1$ on $[2,\infty)$. For $0<d<t_1/2$, define a smooth metric $q_{\tau,d}$ on $S^3$ by setting $q_{\tau,d}=\bar g_\tau$ outside $\{|t|\le t_1\}$ and
+\begin{equation}\label{eq:q-tau-d}
+b_{\tau,d}(x,t)=1-\chi(|t|/d)\bigl(1-b_\tau(x,t)\bigr),\qquad q_{\tau,d}=\frac{b_{\tau,d}}{b_\tau}\bar g_\tau\quad\text{on }\{|t|\le t_1\}
+\end{equation}
+\textup{(}and $b_{\tau,0}=b_\tau$, $q_{\tau,0}=\bar g_\tau$ for $d=0$; the statements involving $|t|/d$ concern $d>0$\textup{)}. Then $q_{\tau,d}\ge\bar g$ everywhere \textup{(}strictly on $S^3\setminus S_0$ when $\tau>0$\textup{)}; on the \emph{minimal-leaf slab} $\{|t|\le d\}$, $q_{\tau,d}=b^{-1}\bar g$ is independent of $\tau$, has horizontal density $1$, and is foliated by $q_{\tau,d}$-minimal 2-spheres $S_t$ of equal area $\Area_{q_{\tau,d}}(S_t)=\bar P$; for $d<|t|\le t_1$ one has $t\,\partial_t b_{\tau,d}(x,t)<0$; $|\partial_t\log b_{\tau,d}(x,t)|\le C|t|^3$ uniformly for $\tau\in[0,1/4]$ and $0\le d<t_1/2$; and in fixed coordinates $\|q_{\tau,d}-\bar g_\tau\|_{C^m}=O(d^{4-m})$ for $m\in\{0,1,2,3\}$, uniformly for $\tau\in[0,1/4]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For each fixed $x\in S_0$, $t\mapsto b(x,t)$ attains its strict maximum $1$ at $t=0$, giving $\partial_t b(x,0)=0$ and $\partial_{tt}b(x,0)\le 0$. Because the foliation $t\mapsto S_t$ has normal speed $\ell(\cdot,0)$ at $t=0$ and $S_0$ is $\bar g$-minimal and $\bar g$-stable, differentiating $\Area_{\bar g}(S_t)=\int_{S_0}b(x,t)\,dA_{\gamma_0}(x)$ twice at $t=0$ gives $0\le Q_{\bar g}(\ell(\cdot,0))=\int_{S_0}\partial_{tt}b(x,0)\,dA_{\gamma_0}(x)$. Together with $\partial_{tt}b(x,0)\le 0$, this forces $\partial_{tt}b(x,0)=0$ everywhere on $S_0$ and $Q_{\bar g}(\ell(\cdot,0))=0$. Since $b(x,t)\le 1=b(x,0)$, the cubic Taylor term $\partial_{ttt}b(x,0)$ must also vanish everywhere on $S_0$, giving $1-b(x,t)=t^4\tilde b(x,t)$ by Taylor's theorem and proving~(1).
+
+In~(2), for $d=0$ the sign condition and the cubic bound follow from $\log b_\tau=(1-\tau)\log b$ and~(1). For $d>0$, multiplying a metric by a scalar factor multiplies two-dimensional area on every tangent two-plane by the same scalar factor, so $q_{\tau,d}$ in \eqref{eq:q-tau-d} has normalized horizontal density $b_{\tau,d}$ on $\{|t|\le t_1\}$. On $\{|t|\le d\}$, $\chi(|t|/d)=0$ gives $b_{\tau,d}=1$ and $q_{\tau,d}=b_\tau^{-1}e^{\tau(-\log b)}\bar g=b^{-1}\bar g$. On $\{d<|t|\le t_1\}$, $\chi(|t|/d)>0$, $\chi'(|t|/d)\ge 0$, $1-b_\tau>0$, and $t\,\partial_t b_\tau<0$ give $t\,\partial_t b_{\tau,d}<0$. Since $1-b_\tau(x,t)=O(t^4)$ and $\partial_t b_\tau(x,t)=O(|t|^3)$ uniformly for $\tau\in[0,1/4]$, on the transition annulus $d\le|t|\le 2d$ one has $d^{-1}|\chi'(|t|/d)|(1-b_\tau)\le C d^{-1}t^4\le 2C|t|^3$, giving $|\partial_t\log b_{\tau,d}(x,t)|\le C'|t|^3$ everywhere on $\{|t|\le t_1\}$ and $\|q_{\tau,d}-\bar g_\tau\|_{C^m}=O(d^{4-m})$ on $\operatorname{supp}(1-\chi(|t|/d))\subset\{|t|\le 2d\}$ for $0\le m\le 3$ (whereas nonvanishing fourth jets at $t=0$ generally preclude $C^4$ convergence as $d\downarrow 0$, requiring Proposition~\ref{prop:C2-compactness}).
+\end{proof}
+
+\subsection{Uniform exclusion of nonhorizontal minimal surfaces in a thin collar}\label{sec:collar-exclusion}
+
+Combining a vertical first-variation energy bound with a corrected logarithmic potential estimate rules out nonhorizontal minimal surfaces of bounded area in a fixed thin collar.
+
+\begin{proposition}\label{prop:thin-collar-exclusion}
+In the setting of Lemma~\ref{lem:minimal-slab-metrics}, fix $L_0<\infty$. There exist $t_2\in(0,t_1)$ and $\delta_2\in(0,t_2/2)$ such that for all $\tau\in[0,1/4]$ and $0\le d\le\delta_2$, every connected, closed, embedded $q_{\tau,d}$-minimal surface $\Gamma_*\subset\{|t|\le t_2\}$ satisfying $\Area_{q_{\tau,d}}(\Gamma_*)\le L_0$ is a horizontal leaf $S_c$ with $|c|\le d$ \textup{(}so $\Gamma_*=S_0$ when $d=0$\textup{)}. More generally, the same conclusion holds with uniform $t_2$ for $d=0$ over any family of smooth metrics on $\{|t|\le t_1\}$ that are uniformly equivalent to a fixed product metric $dt^2+\gamma_0$ in the same collar coordinates, share uniform $C^1$ bounds, and have orthogonal collars \eqref{eq:orth-collar-barg} with $t\,\partial_t b<0$ for $t\ne 0$ and $|\partial_t\log b(x,t)|\le C_*|t|^3$.
+\end{proposition}
+
+\begin{proof}
+Write $q=q_{\tau,d}=\ell_{\tau,d}^2\,dt^2+\gamma_{\tau,d,t}$, which has uniformly bounded $C^1$ norm and is uniformly equivalent to $\bar g$ for $\tau\in[0,1/4]$ and $0\le d<t_1/2$; let $C_1^{-1}>0$ be a common lower bound for $\ell_{\tau,d}^2$. Suppose $\Gamma_*\subset\{|t|\le t_2\}$ ($0<t_2<t_1$) is a connected, closed, embedded $q$-minimal surface with $\Area_q(\Gamma_*)\le L_0$ that is not a horizontal leaf $S_c$ ($|c|\le d$). Let $c=\min_{\Gamma_*}t$. If $c>d$, the intrinsic Laplacian $\Delta_{\Gamma_*}t$ at the minimum equals the horizontal trace $(\partial_t\log b_{\tau,d})/\ell_{\tau,d}^2<0$, a contradiction; if $-d\le c\le d$, $\Gamma_*$ lies in $\{t\ge c\}$ and touches the smooth $q$-minimal sphere $S_c$, so Lemma~\ref{lem:touching} and connectedness give $\Gamma_*=S_c$, excluded. Hence $c<-d$, and the symmetric argument at the maximum gives $\max_{\Gamma_*}t>d$, so $\min_{\Gamma_*}t<-d\le 0\le d<\max_{\Gamma_*}t$, $\Gamma_*$ crosses $t=0$, and $t_*:=\max_{\Gamma_*}|t|\le\operatorname{osc}_{\Gamma_*}t\le 2t_2$.
+
+In the orthogonal coordinates $(x,t)$, $\partial_t q$ is block-diagonal with uniformly bounded coefficients, so on $T\Gamma_*$ its half-trace differs from its horizontal half-trace $\partial_t\log b_{\tau,d}=O(|t|^3)$ by $O(|\nabla^q_{\Gamma_*}t|_q^2)$. Testing $q$-stationarity of $\Gamma_*$ with $t\partial_t$ (where $\langle\nabla^q_{\Gamma_*}t,\partial_t\rangle_q=\ell_{\tau,d}^2|\nabla^q_{\Gamma_*}t|_q^2$) gives
+\begin{equation}\label{eq:height-energy}
+C_1^{-1}\int_{\Gamma_*}|\nabla^q_{\Gamma_*}t|_q^2\,dA_q\le C L_0 t_*^4+C t_*\int_{\Gamma_*}|\nabla^q_{\Gamma_*}t|_q^2\,dA_q.
+\end{equation}
+
+In centered linear coordinates $q(x_0)$-orthonormal at any $x_0\in\Gamma_*$, taken in charts covering $\{|t|\le t_1/2\}$ with radii keeping the balls inside $\{|t|<t_1\}$ (we take $t_2\le t_1/2$), Lemma~\ref{lem:ball-area-ratios}(1) gives a uniform radius $r_0>0$ and constant $C_0(L_0)$ such that $\Area_q(\Gamma_*\cap B_r(x_0))\le C_0(L_0)r^2$ for $0<r\le r_0$. For Euclidean radius $r$ around $x_0$, the two-plane trace of $(\nabla^q)^2\log r$ is bounded below by $-C/r$ while the two-plane trace of $(\nabla^q)^2 r$ is at least $1/r-O(1)$, so $\log r+C' r$ has two-plane Hessian trace bounded below by $-C''$. Multiplying $\nabla^q(\log r+C' r)$ by a smooth radial cutoff equal to $1$ near $x_0$ and supported in $B_{r_0}(x_0)$ produces a vector field of $q$-norm $O(r^{-1})$ and two-plane divergence bounded below by $-C$. For any nonnegative $\phi\in C^\infty(\Gamma_*)$, testing $q$-stationarity of $\Gamma_*$ against $\phi$ times this field on $\Gamma_*\setminus B_\varepsilon(x_0)$ and letting $\varepsilon\downarrow 0$ (the inner boundary flux tending to $-2\pi\phi(x_0)$ by smooth embeddedness) gives
+\begin{equation}\label{eq:pointwise-log}
+2\pi\phi(x_0)\le C\int_{\Gamma_*}\phi\,dA_q+C\int_{\Gamma_*\cap B_{r_0}(x_0)}\frac{|\nabla^q_{\Gamma_*}\phi|_q}{r}\,dA_q.
+\end{equation}
+
+Fix an integer $m_0\ge 1$ with $C L_0/m_0<\pi$, and partition $(\min_{\Gamma_*}t,\max_{\Gamma_*}t)$ into $m_0$ equal open subintervals. At least one subinterval has preimage on $\Gamma_*$ of $q$-area at most $L_0/m_0$; choose $\phi=\tilde\phi\circ t$ with $\tilde\phi\ge 0$ smoothly supported in that subinterval, $|\tilde\phi'|\le 1$, and $\max\tilde\phi\ge(\operatorname{osc}_{\Gamma_*}t)/(4m_0)\ge t_*/(4m_0)$. Connectedness of $\Gamma_*$ implies that $\phi$ attains this maximum at some $x_0\in\Gamma_*$, where $C\int_{\Gamma_*}\phi\,dA_q\le(C L_0/m_0)\phi(x_0)<\pi\phi(x_0)$ absorbs into the left-hand side of \eqref{eq:pointwise-log}. Require $t_2$ small enough that $t_*^2<r_0$ and $C t_*\le(2C_1)^{-1}$ in \eqref{eq:height-energy}. Using $|\nabla^q_{\Gamma_*}\phi|_q\le|\nabla^q_{\Gamma_*}t|_q\le C$, summing $\Area_q(\Gamma_*\cap B_r(x_0))\le C_0(L_0)r^2$ over dyadic annuli inside $B_{t_*^2}(x_0)$ bounds the integral over $B_{t_*^2}(x_0)$ by $O(t_*^2)$, while applying Cauchy--Schwarz on $B_{r_0}(x_0)\setminus B_{t_*^2}(x_0)$ and $\int r^{-2}\le C$ on each of the $O(\log(1/t_*))$ remaining dyadic annuli yields from \eqref{eq:height-energy} and \eqref{eq:pointwise-log}
+\[
+t_*\le C\left(t_*^2+\sqrt{\log(1/t_*)\int_{\Gamma_*}|\nabla^q_{\Gamma_*}t|_q^2\,dA_q}\right)\le C' t_*^2\bigl(1+\sqrt{\log(1/t_*)}\bigr),
+\]
+which is impossible for $0<t_*\le t_2$ once $t_2$ is chosen sufficiently small.
+\end{proof}
+
+\section{A deformation procedure}\label{sec:deformation}
+
+We now prove the local deformation proposition used in Section~\ref{sec:proof-main} to cap off the boundary of the localized high subchain: any compact family of embedded spheres lying in a suitable $q$-varifold neighborhood of $m$-fold sums of leaves of the minimal-leaf slab and having $q$-area strictly below $m\bar P$ can be deformed by image-dependent smooth ambient diffeomorphisms through spheres of $\bar g$-area strictly below $m\bar P$ to spheres of $\bar g$-area below $(m-1)\bar P+\delta$, without assuming stationarity or graphicality of the input spheres.
+
+\subsection{Statement of the deformation and normalized angular coordinates}\label{sec:deform-statement}
+
+The main result of Section~\ref{sec:deformation} deforms any compact family of spheres $q$-varifold-close to the $m$-leaf slab simplex and of $q$-area strictly below $m\bar P$ into spheres of $\bar g$-area below $(m-1)\bar P+\delta$ while keeping intermediate $\bar g$-areas strictly below $m\bar P$.
+
+\begin{proposition}\label{prop:boundary-deformation}
+Let $\bar g$ be a smooth metric on $S^3$, and let $S_0\subset S^3$ be a smooth embedded 2-sphere of area $\bar P=\Area_{\bar g}(S_0)>0$ that is the central leaf of a smooth open product foliation $\{S_t\}_{t\in(-1,1)}$ satisfying $\Area_{\bar g}(S_t)<\bar P$ for all $t\ne 0$, $\lim_{t\to\pm 1}\Area_{\bar g}(S_t)=0$, and admitting on $\{|t|\le t_0\}$ an orthogonal collar
+\[
+\bar g=\ell(x,t)^2\,dt^2+\gamma_t,\qquad \omega_0=dA_{\gamma_0},\qquad b(x,t)=\frac{dA_{\gamma_t}}{\omega_0}\le 1,
+\]
+with $b(x,t)<1$ for $0<|t|\le t_0$. Let $q\ge\bar g$ be a smooth conformal metric on $S^3$, strictly larger than $\bar g$ on $S^3\setminus S_0$, satisfying $q=b^{-1}\bar g$ on $\{|t|\le d\}$ for some $d\in(0,t_0)$. Fix an integer $m\ge 1$, put $\bar L=m\bar P$, fix $0<\delta<\bar P$, and define
+\begin{equation}\label{eq:Pd-def}
+\mathcal P_d=\left\{\sum_{i=1}^m|S_{t_i}|_q:-d\le t_1\le\dots\le t_m\le d\right\}.
+\end{equation}
+There exists an open $q$-varifold neighborhood $\mathcal U$ of $\mathcal P_d$ \textup{(}independent of any positive lower bound on $\bar L-\Area_q(\cdot)$\textup{)} with the following property: for every compact subset $\mathscr X_0\subset\mathscr X$ such that $|\Sigma'|_q\in\mathcal U$ and $\Area_q(\Sigma')<\bar L$ for all $\Sigma'\in\mathscr X_0$, there exists a continuous map $\varphi:[0,1]\times\mathscr X_0\to\mathrm{Diff}^\infty(S^3)$ with $\varphi(0,\Sigma')=\mathrm{Id}$ such that
+\begin{equation}\label{eq:deform-conclusions}
+\Area_{\bar g}\bigl(\varphi(s,\Sigma')(\Sigma')\bigr)<\bar L\quad(s\in[0,1]),\qquad \Area_{\bar g}\bigl(\varphi(1,\Sigma')(\Sigma')\bigr)<(m-1)\bar P+\delta
+\end{equation}
+for all $\Sigma'\in\mathscr X_0$. Because $\varphi$ depends only on the sphere image $\Sigma'\in\mathscr X_0$, it agrees on identical ordered faces of any parameter complex and transports any choice of complementary region in $\mathscr B$.
+\end{proposition}
+
+Note that in \eqref{eq:Pd-def} two equal entries $t_i=t_{i+1}$ represent weight two on that leaf and cannot be deleted, unlike the parity switches of Section~\ref{sec:ordered-heights}. We begin by extending angular coordinates $x\in S_0$ onto a compact truncation so that the normalized leaf density remains at most $1$ everywhere and is constant on two small-area target leaves.
+
+\begin{lemma}\label{lem:truncation-density-le1}
+Under the hypotheses of Proposition~\ref{prop:boundary-deformation}, fix a compact truncation $[t_*^-,t_*^+]\subset(-1,1)$ containing $\{|t|\le t_0\}$ and two heights $t_-\in(t_*^-,-t_0)$, $t_+\in(t_0,t_*^+)$ satisfying $\Area_{\bar g}(S_{t_\pm})<\delta/8$. One can choose smooth product coordinates $(x,t)\in S_0\times[t_*^-,t_*^+]$ agreeing with the given orthogonal collar coordinates on a smaller central subcollar $\{|t|\le t'_0\}$ \textup{(}$d<t'_0<t_0$\textup{)} such that $b(x,t)=dA_{S_t,\bar g}/\omega_0$ satisfies $b(x,t)\le 1$ on $S_0\times[t_*^-,t_*^+]$, $b(x,t)<1$ for every $t\ne 0$, and $b(x,t_\pm)=\Area_{\bar g}(S_{t_\pm})/\bar P<\delta/(8\bar P)$ is independent of $x$ \textup{(}orthogonality is not required outside $\{|t|\le t'_0\}$\textup{)}.
+\end{lemma}
+
+\begin{proof}
+First extend $x\in S_0$ across $[t_*^-,t_*^+]$ by transverse transport, with initial leaf density $b_0(\cdot,t)$. Choose a smooth cutoff $\chi:[t_*^-,t_*^+]\to[0,1]$ equal to $0$ on $[-t'_0,t'_0]$ and equal to $1$ on $[t_*^-,t_*^+]\setminus(-t_0,t_0)$. On each leaf $S_t$, form the positive two-form $\tilde\omega_t=\bigl((1-\chi(t))b_0(\cdot,t)+\chi(t)\Area_{\bar g}(S_t)/\bar P\bigr)\omega_0$, which has total integral $\Area_{\bar g}(S_t)$ and density strictly below $1$ relative to $\omega_0$ for all $t\ne 0$ (since $b_0<1$ on $0<|t|\le t_0$ and $\Area_{\bar g}(S_t)<\bar P$ everywhere off $0$). Applying the leafwise Moser isotopy of Lemma~\ref{lem:moser-leaves} between the original leaf area form and $\tilde\omega_t$ yields smooth angular coordinates unchanged on $[-t'_0,t'_0]$ with the stated density $b$.
+\end{proof}
+
+\subsection{Compression and outward height maps}\label{sec:two-height-maps}
+
+\begin{setting}\label{set:height-maps}
+Under the hypotheses of Proposition~\ref{prop:boundary-deformation}, fix the truncation $[t_*^-,t_*^+]$, target heights $t_\pm$, subcollar radius $t'_0\in(d,t_0)$, and product coordinates $(x,t)\in S_0\times[t_*^-,t_*^+]$ of Lemma~\ref{lem:truncation-density-le1}; every height map below acts as $(x,t)\mapsto(x,\mathcal V(t))$ and equals the identity near $t_*^\pm$ and outside $[t_*^-,t_*^+]$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Let $c_0\ge 1$ bound $\bigl|\partial_t\log|\xi_1\wedge\partial_t|_{\bar g}\bigr|$ for every fixed nonzero mixed bivector ($\xi_1\in TS_0\setminus\{0\}$) on $\{|t|\le t'_0\}$. Choose $r\in(0,d/10)$ with $4c_0 r e^{c_0 d}\le 1$, fix a smooth cutoff $\chi:[0,\infty)\to[0,1]$ equal to $1$ on $[0,r]$ and $0$ on $[2r,\infty)$, solve $\zeta'_1=\chi+(1-\chi)2c_0\zeta_1$ on $t\ge 0$ with $\zeta_1(0)=0$, cut $\zeta_1$ off smoothly on $(d/2,3d/4)$, and extend $\zeta_1$ oddly to $\R$, so $\operatorname{supp}\zeta_1\subset(-3d/4,3d/4)$ and
+\begin{equation}\label{eq:compression-f}
+\zeta_1(t)=t\quad(|t|\le r),\qquad 2c_0|\zeta_1(t)|\le\zeta'_1(t)\le 1\quad(|t|\le d/2),\qquad \|\zeta_1\|_{C^1([d/2,3d/4])}=O_d(r).
+\end{equation}
+Define the compression map $\tau_0(t)=t-\zeta_1(t)$ (nondecreasing, $\tau'_0=0$ on $|t|\le r$). Because $\bar g<q$ strictly on $\{t_*^-\le t\le t_*^+\}\cap\{|t|\ge d/2\}$ and $\|\tau_0-\mathrm{Id}\|_{C^1(\{|t|\ge d/2\})}=O_d(r)$, fix $r\in(0,d/10)$ small enough that $(x,t)\mapsto(x,(1-s)t+s\tau_0(t))$ ($s\in[0,1]$) sends every $q$-unit tangent bivector on $\{|t|\ge d/2\}$ to one of $\bar g$-norm at most $1-\varepsilon_1$ for a uniform $\varepsilon_1>0$.
+\item Set $r_1=r/100$. Inside each open band $r_1<\pm t<2r_1$, choose $m+1$ pairwise disjoint closed subintervals, a smooth nonnegative bump of integral $1$ supported in the interior of each, and $\varepsilon>0$ so small that their closed $5\varepsilon$-neighborhoods are pairwise disjoint and stay inside their bands. For $\mathbf t=(t_1,\dots,t_m)\in\Delta_m(d):=\{\mathbf t\in\R^m:-d\le t_1\le\dots\le t_m\le d\}$, write $\|\mathbf t\|_\infty=\max_{1\le i\le m}|t_i|$. On each side at least one subinterval lies at distance $>4\varepsilon$ from $\{t_1,\dots,t_m\}$ (including at repeated entries); averaging the bumps with continuous weights normalized from $\max\bigl(0,\min_{1\le i\le m}\operatorname{dist}(t_i,I')-4\varepsilon\bigr)$ defines smooth nonnegative densities $\eta_+(\mathbf t,t)$ on $(r_1,2r_1)$ and $\eta_-(\mathbf t,t)$ on $(-2r_1,-r_1)$ of integral $1$, varying continuously with $\mathbf t$ in every $C^k$ norm and vanishing within distance $4\varepsilon$ of $\{t_1,\dots,t_m\}$. Define the outward height map $\tau_{\mathbf t}$ by $\tau_{\mathbf t}(0)=0$, $\tau'_{\mathbf t}(t)=t_+\eta_+(\mathbf t,t)+(-t_-)\eta_-(\mathbf t,t)$ on $|t|\le d$ (so $\tau_{\mathbf t}(t)=t_\pm$ for $2r_1\le\pm t\le d$), extended smoothly and monotonically on $[d,t_*^+]$ and $[t_*^-,-d]$ to the identity near $t_*^\pm$ independently of $\mathbf t$ (integrating over $[d,t_*^+]$ a nonnegative derivative equal to $0$ near $d$ and to $1$ near $t_*^+$, namely a baseline supported near $t_*^+$ of integral $B_+<t_*^+-t_+$ plus an interior bump of integral $t_*^+-t_+-B_+$, so that the total integral is $t_*^+-t_+$; symmetrically on $[t_*^-,-d]$ in the reflected coordinate), with a uniform finite $C^1$ bound.
+\item Fix continuous functions $\theta_1(\mathbf t),\theta_2(\mathbf t)\in[0,1]$ of $\|\mathbf t\|_\infty$ such that $\theta_1$ increases from $0$ on $[0,3r_1]$ to $1$ on $[4r_1,d]$ and $\theta_2$ decreases from $1$ on $[0,5r_1]$ to $0$ on $[6r_1,d]$, and set
+\begin{equation}\label{eq:Vts-def}
+\mathcal V_{\mathbf t}(t)=\bigl(1-\theta_1(\mathbf t)\bigr)\tau_0(t)+\theta_1(\mathbf t)\tau_{\mathbf t}(t),\qquad \mathcal V_{\mathbf t,s}(t)=(1-s)t+s\mathcal V_{\mathbf t}(t)\quad(s\in[0,1]),
+\end{equation}
+which is a smooth ambient diffeomorphism of $S^3$ for $s\in[0,1)$ (and integrated via its parametrized $\bar g$-area Jacobian with multiplicity at the formal endpoint $s=1$).
+\end{enumerate}
+\end{setting}
+
+The interpolated vertical family $\mathcal V_{\mathbf t,s}$ is area-nonincreasing from $q$ to $\bar g$ for small $\theta_1$ and for $\theta_1\ge\lambda_0$ moves at least one model leaf to a height where its $\bar g$-area is at most $\bar P-\varepsilon_2$.
+
+\begin{lemma}\label{lem:vertical-area}
+Under Setting~\ref{set:height-maps}, there exists $\lambda_0\in(0,1)$ independent of $\mathbf t\in\Delta_m(d)$ such that $\mathcal V_{\mathbf t,s}$ in \eqref{eq:Vts-def} satisfies:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Whenever $0\le\theta_1(\mathbf t)\le\lambda_0$ and $s\in[0,1]$, $\mathrm{d}\mathcal V_{\mathbf t,s}$ sends every $q$-unit tangent bivector on $S^3$ to one of $\bar g$-norm at most $1$.
+\item For $\theta_1(\mathbf t)\ge\lambda_0$ and every $s\in[0,1]$, the model sum $\sum_{i=1}^m|S_{t_i}|$ pushed forward by $\mathcal V_{\mathbf t,s}$ has $\bar g$-area bounded above by $\bar L-\varepsilon_2$ for a uniform constant $\varepsilon_2>0$, and by $(m-1)\bar P+\delta/8$ when $\theta_1(\mathbf t)=1$ and $s=1$. Consequently, for every sphere $\Sigma'\in\mathscr X$ with $\Area_q(\Sigma')<\bar L$ and $|\Sigma'|_q$ sufficiently close to $\sum_{i=1}^m|S_{t_i}|_q$ \textup{(}uniformly over $\mathbf t\in\Delta_m(d)$\textup{)}, one has $\Area_{\bar g}(\mathcal V_{\mathbf t,s}(\Sigma'))<\bar L$ for all $s\in[0,1]$, and $<(m-1)\bar P+\delta/4$ when $\theta_1(\mathbf t)=1$ and $s=1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Outside $[t_*^-,t_*^+]$, $\mathcal V_{\mathbf t,s}=\mathrm{Id}$ and $\bar g\le q$; on $\{t_*^-\le t\le t_*^+\}\cap\{|t|\ge d/2\}$, the uniform margin $\varepsilon_1$ for $\tau_0$ persists in \eqref{eq:Vts-def} for small $\theta_1\le\lambda_0$. On $\{|t|\le d/2\}$, write $\mathcal V_{\mathbf t,s}(t)=t-s\tilde\zeta(t)$ with $\tilde\zeta=(1-\theta_1)\zeta_1+\theta_1(t-\tau_{\mathbf t})$. By \eqref{eq:compression-f}, $\zeta'_1-c_0|\zeta_1|\ge\frac{1}{2}\zeta'_1$, and $\zeta'_1$ has a strictly positive minimum on $[-d/2,d/2]$ (by \eqref{eq:compression-f}, oddness of $\zeta_1$ and $\zeta'_1(0)=1$), so for $\lambda_0$ small we have $c_0|\tilde\zeta|\le\tilde\zeta'\le 1$ on $[-d/2,d/2]$ and $\mathcal V_{\mathbf t,s}([-d/2,d/2])\subset[-t'_0,t'_0]$. On the orthogonal collar, horizontal bivectors have final $\bar g$-norm at most their initial $q$-norm (since $b\le 1$ and horizontal $q$-density is $1$ on $|t|\le d$), mixed bivectors have final $\bar g$-norm at most $(1-s\tilde\zeta')e^{c_0 s|\tilde\zeta|}\le e^{s(c_0|\tilde\zeta|-\tilde\zeta')}\le 1$ times their initial $\bar g$-norm (which is $\le$ their initial $q$-norm), and orthogonality of horizontal and mixed bivectors in both $q$ and $\bar g$ proves~(1).
+
+When $\theta_1(\mathbf t)\ge\lambda_0$, we have $\|\mathbf t\|_\infty\ge 3r_1$, so some entry $t_{i_*}$ satisfies $|t_{i_*}|\ge 3r_1>2r_1$. Because $t\tau_0(t)\ge 0$ and $\tau_{\mathbf t}(t_{i_*})=t_+$ when $t_{i_*}>0$ (or $t_-$ when $t_{i_*}<0$), for every $s\in[0,1]$ the image height $\mathcal V_{\mathbf t,s}(t_{i_*})$ has the same sign as $t_{i_*}$ and absolute value at least $\min(3r_1,\lambda_0|t_-|,\lambda_0 t_+)>0$, while staying in $[t_-,-a]$ or $[a,t_+]$, where $a=\min(3r_1,\lambda_0|t_-|,\lambda_0 t_+)$, and $\varepsilon_2>0$ is the minimum of $\bar P-\Area_{\bar g}(S_t)$ over these two compact intervals; hence $\Area_{\bar g}(S_{\mathcal V_{\mathbf t,s}(t_{i_*})})\le\bar P-\varepsilon_2$ while every other leaf has $\bar g$-area $\le\bar P$. At $\theta_1=1$ and $s=1$, $\mathcal V_{\mathbf t,1}(t_{i_*})\in\{t_-,t_+\}$, giving model area $<(m-1)\bar P+\delta/8$. Continuity of the $\bar g$-area Jacobian integrand on the compact Grassmannian bundle in $(\mathbf t,s)$ transfers the $\theta_1\ge\lambda_0$ bounds to $q$-varifold-close $\Sigma'$, while~(1) and $\Area_q(\Sigma')<\bar L$ give $\Area_{\bar g}(\mathcal V_{\mathbf t,s}(\Sigma'))\le\Area_q(\Sigma')<\bar L$ for $\theta_1\le\lambda_0$.
+\end{proof}
+
+\subsection{Angular redistribution via the inverse flow and the mixed area estimate}\label{sec:angular-redistribution}
+
+Under Setting~\ref{set:height-maps}, to treat $\|\mathbf t\|_\infty\le 6r_1$, fix a base bump to form smooth cutoffs $0\le\chi_{\mathbf t}(t)\le 1$ (via $1$ minus the product of $m$ translated complements) equal to $1$ within distance $\varepsilon$ of $\{t_1,\dots,t_m\}$, vanishing outside distance $2\varepsilon$, varying continuously with $\mathbf t$ in every $C^k$ norm, and satisfying $\operatorname{supp}\chi_{\mathbf t}\subset(-r/2,r/2)$ whenever $\|\mathbf t\|_\infty\le 6r_1$. Because $\tau'_0=0$ on $[-r,r]$ and $\tau'_{\mathbf t}=0$ within distance $4\varepsilon$ of $\{t_1,\dots,t_m\}$,
+\begin{equation}\label{eq:Vt-flat-on-chi}
+\mathcal V'_{\mathbf t}(t)=0\qquad\text{on a neighborhood of }\operatorname{supp}\chi_{\mathbf t}.
+\end{equation}
+For $\Sigma'\in\mathscr X$, write $\eta_{\mathbf t}(\Sigma')$ for the $q$-area of $\Sigma'$ outside $\bigcup_{i=1}^m\{|t-t_i|<\varepsilon\}$ (including the portion outside the product truncation); integrating a continuous cutoff shows that $\eta_{\mathbf t}(\Sigma')$ is uniformly small when $|\Sigma'|_q$ is close to $\sum_{i=1}^m|S_{t_i}|_q$.
+
+Fix a smooth cutoff $0\le\chi_0(t)\le 1$ equal to $1$ on $|t|\le r/2$ and supported in $|t|<r$ (inside $\{|t|\le d\}$). On any $q$-unit simple tangent bivector $\xi$ in $\{|t|<r\}$, let $w_1=|(\pi^*\omega_0)(\xi)|$ ($\pi(x,t)=x$) and $w_2$ be the $q$-norms of the horizontal and mixed components of $\xi$, so $w_1^2+w_2^2=1$ and $w_2^2\le 2(1-w_1)$. Extending cutoff integrands by $0$ outside the product, for any $\Sigma'\in\mathscr X$ with $\Area_q(\Sigma')<\bar L$ define its projected area deficit
+\begin{equation}\label{eq:deficit-tilt}
+w_0=\bar L-\int_{\Sigma'}\chi_0(t)w_1\,dA_q>0,\qquad \int_{\Sigma'\cap\{|t|<r/2\}}w_2^2\,dA_q\le 2w_0.
+\end{equation}
+When $\|\mathbf t\|_\infty\le 6r_1$, the strict $q$-area deficit $w_0>0$ supplies fibers of multiplicity at most $m-1$ onto which a divergence vector field on $S_0$ concentrates area with $L^\infty$ norm $O(w_0^{-1/2})$.
+
+\begin{lemma}\label{lem:density-divergence}
+Under Setting~\ref{set:height-maps}, let $\mathscr X_1\subset\mathscr X$ be a compact family of smooth spheres with $\Area_q(\Sigma')<\bar L$ for all $\Sigma'\in\mathscr X_1$, equipped with a continuous map $\Sigma'\mapsto\mathbf t(\Sigma')\in\Delta_m(d)$ satisfying $\|\mathbf t(\Sigma')\|_\infty\le 6r_1$. There exist a constant $C_*>0$ \textup{(}independent of $\mathscr X_1$ and of $\min_{\mathscr X_1}w_0$\textup{)} and continuous assignments $\Sigma'\mapsto\rho_{\Sigma'}\in C^\infty(S_0,(0,\infty))$ and $\Sigma'\mapsto\mathcal Y_{*,\Sigma'}$ into smooth vector fields on $S_0$ such that for every $\Sigma'\in\mathscr X_1$ with $\mathbf t=\mathbf t(\Sigma')$ and $w_0$ from \eqref{eq:deficit-tilt},
+\begin{equation}\label{eq:rho-Y-props}
+\int_{S_0}\rho_{\Sigma'}\,\omega_0=\bar P,\quad \int_{\Sigma'}\chi_{\mathbf t}(t)w_1\rho_{\Sigma'}(\pi)\,dA_q<(m-1)\bar P+\frac{\delta}{8},\quad \operatorname{div}_{\omega_0}\mathcal Y_{*,\Sigma'}=1-\rho_{\Sigma'},\quad \|\mathcal Y_{*,\Sigma'}\|_\infty\le C_* w_0^{-1/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix one $\Sigma'\in\mathscr X_1$ and let $k_*(x)$ count preimages in $\Sigma'\cap\{|t|<r/2\}$ over regular values $x\in S_0$ of $\pi$. By change of variables on countably many disjoint measurable inverse-chart pieces (critical points contributing zero projected Jacobian), $\int_{S_0}k_*\,\omega_0=\int_{\Sigma'\cap\{|t|<r/2\}}w_1\,dA_q\le\bar L-w_0=m\omega_0(S_0)-w_0$, so $E=\{x\in S_0:k_*(x)\le m-1\}$ satisfies $\omega_0(E)\ge w_0/m$. By inner and outer regularity of $(1+k_*)\omega_0$, approximate $\one_E$ in $L^1((1+k_*)\omega_0)$ by smooth functions in $[0,1]$ of $\omega_0$-integral at least $w_0/(2m)$, add a small positive constant, and normalize to integral $\bar P$. Since $\int_E k_*\,\omega_0\le(m-1)\omega_0(E)$ and $\operatorname{supp}\chi_{\mathbf t}\subset(-r/2,r/2)$, sufficiently close approximations give a smooth $\rho>0$ on $S_0$ with $\int_{S_0}\rho\,\omega_0=\bar P$, $\int_{\Sigma'}\chi_{\mathbf t}w_1\rho(\pi)\,dA_q\le\int_{S_0}k_*\rho\,\omega_0<(m-1)\bar P+\delta/8$, and $\|\rho\|_\infty\le C_1/w_0$ ($C_1$ depending only on $m,\bar P$). Because the strict inequality for the cutoff integral $\int_{\Sigma'}\chi_{\mathbf t}w_1\rho(\pi)\,dA_q$ and $\|\rho\|_\infty<2C_1/w_0$ are open conditions on $\Sigma'\in\mathscr X_1$, combining finitely many such densities via a continuous partition of unity on $\mathscr X_1$ gives $\rho_{\Sigma'}$ satisfying the first two conditions of \eqref{eq:rho-Y-props} and $\|\rho_{\Sigma'}\|_\infty\le 2C_1/w_0$.
+
+Identify $S_0$ with $(S^2,g_\circ)$ ($dA_\circ=4\pi\,\omega_\circ$), write $\omega_0=\gamma_*(x)\,dA_\circ$, put $\phi_*(y)=\gamma_*(y)(1-\rho_{\Sigma'}(y))$ (so $\int_{S^2}\phi_*\,dA_\circ=0$), and define
+\begin{equation}\label{eq:S2-Green}
+\mathcal Y_{*,\Sigma'}(x)=\gamma_*(x)^{-1}\nabla^\circ_x\int_{S^2}\frac{\log(1-x\cdot y)}{4\pi}\,\phi_*(y)\,dA_\circ(y).
+\end{equation}
+In geodesic polar coordinates around $y$ on $(S^2,g_\circ)$, $\log(1-x\cdot y)$ has round Laplacian $-1$ for $x\ne y$ and radial-derivative circle integral tending to $4\pi$ as $x\to y$; hence $\operatorname{div}_{\omega_0}\mathcal Y_{*,\Sigma'}=\gamma_*^{-1}\Delta_\circ(\dots)=\gamma_*^{-1}\phi_*=1-\rho_{\Sigma'}$. Rotating $x$ locally and changing variables in $y$ transfers derivatives onto $\phi_*$, giving $C^\infty$ smoothness in $x$ and continuity in $\Sigma'$, while $L^1$-integrability of the $O(\operatorname{dist}^{-1})$ gradient kernel and integration by parts outside a shrinking circle justify differentiating under the integral in \eqref{eq:S2-Green}. Splitting the gradient integral at geodesic distance $\min(1,\sqrt{w_0})$ from $x$, using $\|\phi_*\|_\infty\le C/w_0$ inside and $\|\phi_*\|_{L^1}\le C$ outside (with $w_0\le\bar L$), yields $\|\mathcal Y_{*,\Sigma'}\|_{g_\circ,\infty}\le C'\sqrt{w_0}/w_0+C''/\sqrt{w_0}\le C_* w_0^{-1/2}$.
+\end{proof}
+
+For $\rho=\rho_{\Sigma'}$ and $\mathcal Y_*=\mathcal Y_{*,\Sigma'}$ from Lemma~\ref{lem:density-divergence}, set $\rho_{s'}=1+s'(\rho-1)$ ($s'\in[0,1]$), let $\tilde\phi_{s'}\in\mathrm{Diff}^\infty(S_0)$ be the forward flow from $\mathrm{Id}$ of $\mathcal Y_*/\rho_{s'}$, and let $\phi_{s'}=\tilde\phi_{s'}^{-1}$ be the inverse flow. Since $d(\iota_{\mathcal Y_*/\rho_{s'}}(\rho_{s'}\omega_0))=d(\iota_{\mathcal Y_*}\omega_0)=(1-\rho)\omega_0=-(\partial_{s'}\rho_{s'})\omega_0$, we have $\frac{d}{ds'}\tilde\phi_{s'}^*(\rho_{s'}\omega_0)=0$, so $\phi_{s'}^*\omega_0=\rho_{s'}\omega_0$ and $\partial_{s'}\phi_{s'}=-\mathrm{d}\phi_{s'}(\mathcal Y_*/\rho_{s'})$. For $l\in[0,1]$, define $\psi_l(x,t)=(\phi_{l\chi_{\mathbf t}(t)}(x),t)$ on the truncation, extended by $\mathrm{Id}$ outside, and let $\mathcal I_l(\Sigma')$ be the formal ($s=1$) $\bar g$-area integral on $\Sigma'$ of $\mathcal V_{\mathbf t}\circ\psi_l$.
+
+Set $b_*(t)=\max_{x\in S_0}b(x,t)\le 1$, let $\mathrm{Jac}_{\mathbf t}$ be the pointwise $\bar g$-area Jacobian of $\mathcal V_{\mathbf t}$ on $q$-unit tangent planes, and set
+\[
+\mathcal I^*_{\mathbf t}(\Sigma')=\int_{\Sigma'}\max\bigl\{\mathrm{Jac}_{\mathbf t},\,\chi_0(t)b_*\bigl(\mathcal V_{\mathbf t}(t)\bigr)w_1\bigr\}\,dA_q.
+\]
+Pulling back $\omega_0$ along the inverse angular flow cancels the density denominator $\rho_{s'}$ in the mixed term and bounds $\mathcal I_l(\Sigma')$ throughout the angular stage.
+
+\begin{lemma}\label{lem:angular-area-bound}
+Under Setting~\ref{set:height-maps} and Lemma~\ref{lem:density-divergence}, there exist constants $C',C''>0$ independent of $\mathscr X_1$ such that for all $\Sigma'\in\mathscr X_1$ and $l\in[0,1]$,
+\begin{equation}\label{eq:angular-area}
+\mathcal I_l(\Sigma')\le(1-l)\mathcal I^*_{\mathbf t}(\Sigma')+l\left[(m-1)\bar P+\frac{\delta}{8}+C''\eta_{\mathbf t}(\Sigma')+C'\sqrt{\eta_{\mathbf t}(\Sigma')}\right].
+\end{equation}
+In particular, whenever $|\Sigma'|_q$ is sufficiently close to $\sum_{i=1}^m|S_{t_i}|_q$ \textup{(}uniformly over $\mathbf t\in\Delta_m(d)$ with $\|\mathbf t\|_\infty\le 6r_1$\textup{)}, one has $\mathcal I_l(\Sigma')<\bar L$ for all $l\in[0,1]$ and $\mathcal I_{\theta_2(\mathbf t)}(\Sigma')<(m-1)\bar P+\delta/2$.
+\end{lemma}
+
+\begin{proof}
+On $\operatorname{supp}\chi_{\mathbf t}\subset\{|t|<r/2\}$, \eqref{eq:Vt-flat-on-chi} gives $\mathcal V'_{\mathbf t}=0$, so $\mathrm{d}(\mathcal V_{\mathbf t}\circ\psi_l)$ maps every tangent plane into $TS_{\mathcal V_{\mathbf t}(t)}$. Pulling back $\omega_0$ by $\pi\circ\psi_l$ and using $\phi_{s'}^*\omega_0=\rho_{s'}\omega_0$ and $\partial_{s'}\phi_{s'}=-\mathrm{d}\phi_{s'}(\mathcal Y_*/\rho_{s'})$ (where the denominator $\rho_{s'}$ cancels against $\phi_{s'}^*\omega_0=\rho_{s'}\omega_0$ in the mixed term) gives
+\[
+(\pi\circ\psi_l)^*\omega_0=\bigl[1+l\chi_{\mathbf t}(t)(\rho-1)\bigr]\pi^*\omega_0-l\chi'_{\mathbf t}(t)\,dt\wedge\pi^*(\iota_{\mathcal Y_*}\omega_0).
+\]
+Multiplying by the output density $b(\phi_{l\chi_{\mathbf t}}(x),\mathcal V_{\mathbf t}(t))\le b_*(\mathcal V_{\mathbf t}(t))\le 1$ (with $\chi_0=1$ on $\operatorname{supp}\chi_{\mathbf t}$), writing $1+l\chi_{\mathbf t}(\rho-1)=(1-l)+l[(1-\chi_{\mathbf t})+\chi_{\mathbf t}\rho]$, noting that $1-\chi_{\mathbf t}=0$ and $\chi'_{\mathbf t}=0$ within distance $\varepsilon$ of $\{t_1,\dots,t_m\}$ (so $\operatorname{supp}\chi'_{\mathbf t}$ and $\operatorname{supp}\chi_{\mathbf t}\cap\{\chi_{\mathbf t}<1\}$ meet $\Sigma'$ in $q$-area $\le\eta_{\mathbf t}(\Sigma')$), and applying Cauchy--Schwarz with \eqref{eq:deficit-tilt} and \eqref{eq:rho-Y-props} bounds the mixed integral by $C l w_0^{-1/2}\sqrt{2w_0\,\eta_{\mathbf t}(\Sigma')}=C' l\sqrt{\eta_{\mathbf t}(\Sigma')}$. On $\Sigma'\setminus\operatorname{supp}\chi_{\mathbf t}$, a set of $q$-area at most $\eta_{\mathbf t}(\Sigma')$, $\psi_l=\mathrm{Id}$ and $\mathrm{Jac}_{\mathbf t}=(1-l)\mathrm{Jac}_{\mathbf t}+l\,\mathrm{Jac}_{\mathbf t}\le(1-l)\mathrm{Jac}_{\mathbf t}+C l$. Combining both regions with \eqref{eq:rho-Y-props} yields \eqref{eq:angular-area}.
+
+Require $|\Sigma'|_q$ close enough to $\sum_{i=1}^m|S_{t_i}|_q$ that the bracket in \eqref{eq:angular-area} is $<(m-1)\bar P+\delta/2$. When $\theta_1(\mathbf t)\le\lambda_0$, Lemma~\ref{lem:vertical-area}(1) and $b_*\le 1,w_1\le 1$ make the integrand of $\mathcal I^*_{\mathbf t}(\Sigma')$ at most $1$ pointwise, so $\mathcal I^*_{\mathbf t}(\Sigma')\le\Area_q(\Sigma')<\bar L$. When $\theta_1(\mathbf t)\ge\lambda_0$, on the model sum $\sum_{i=1}^m|S_{t_i}|_q$ the continuous integrand of $\mathcal I^*_{\mathbf t}$ integrates to at most $\bar P\sum_{i=1}^m b_*(\mathcal V_{\mathbf t}(t_i))$, which has a uniform deficit below $m\bar P=\bar L$ (since $b_*<1$ off $0$ and $|\mathcal V_{\mathbf t}(t_{i_*})|\ge\min(3r_1,\lambda_0|t_-|,\lambda_0 t_+)$) and is $<(m-1)\bar P+\delta/8$ when $\theta_1(\mathbf t)=1$ (as $b_*(t_\pm)<\delta/(8\bar P)$); thus $\mathcal I^*_{\mathbf t}(\Sigma')<\bar L$ for close $|\Sigma'|_q$, and $\mathcal I^*_{\mathbf t}(\Sigma')<(m-1)\bar P+\delta/4$ when $\theta_1(\mathbf t)=1$. From \eqref{eq:angular-area}, $\mathcal I_l(\Sigma')<\bar L$ for all $l\in[0,1]$, and at $l=\theta_2(\mathbf t)$ either $\theta_2=1$ (leaving only the bracket $<(m-1)\bar P+\delta/2$) or $\theta_2<1$ (forcing $\|\mathbf t\|_\infty>5r_1>4r_1$, so $\theta_1=1$ and $\mathcal I^*_{\mathbf t}<(m-1)\bar P+\delta/4$), giving $\mathcal I_{\theta_2(\mathbf t)}(\Sigma')<(m-1)\bar P+\delta/2$ in all cases.
+\end{proof}
+
+\subsection{Continuous height selection and completion of the deformation}\label{sec:complete-deformation}
+
+\begin{proof}[Proof of Proposition~\ref{prop:boundary-deformation}]
+Work under Setting~\ref{set:height-maps}. The map $\mathbf t\mapsto\sum_{i=1}^m|S_{t_i}|_q$ from the compact convex simplex $\Delta_m(d)$ onto $\mathcal P_d$ is continuous and injective (distinct leaves $S_t$ are disjoint of area $\bar P>0$, determining the multiset of coordinates and hence the sorted tuple $\mathbf t$), so its inverse $\mathcal P_d\to\Delta_m(d)$ is uniformly continuous. Cover $\mathcal P_d$ by finitely many sufficiently small open $\mathbf F$-balls centered at points $\sum_{i=1}^m|S_{t_i^{(k)}}|_q\in\mathcal P_d$, and on their union average the center tuples $\mathbf t^{(k)}$ using continuous weights proportional to the $\mathbf F$-distances to the ball complements. Uniform continuity of the inverse ensures that all active tuples at any varifold are close in $\R^m$, convexity of $\Delta_m(d)$ keeps their convex average $\mathbf t(V)$ inside $\Delta_m(d)$, and uniform continuity of $\mathbf t\mapsto\sum_{i=1}^m|S_{t_i}|_q$ makes $\mathbf F(V,\sum_{i=1}^m|S_{t_i(V)}|_q)$ as small as required on an open $q$-varifold neighborhood $\mathcal U$ of $\mathcal P_d$ satisfying the closeness thresholds of Lemmas~\ref{lem:vertical-area} and~\ref{lem:angular-area-bound}.
+
+Now let $\mathscr X_0\subset\mathscr X$ be compact with $|\Sigma'|_q\in\mathcal U$ and $\Area_q(\Sigma')<\bar L$ for all $\Sigma'\in\mathscr X_0$, and write $\mathbf t(\Sigma')=\mathbf t(|\Sigma'|_q)$. Construct $\rho_{\Sigma'},\mathcal Y_{*,\Sigma'}$ and the flows $\psi_l$ by Lemma~\ref{lem:density-divergence} on the compact subset $\mathscr X_1=\{\Sigma'\in\mathscr X_0:\|\mathbf t(\Sigma')\|_\infty\le 6r_1\}$, and set $\psi_l=\mathrm{Id}$ on $\mathscr X_0\setminus\mathscr X_1$; because $\theta_2(\mathbf t)=0$ whenever $\|\mathbf t\|_\infty\ge 6r_1$, the map $(s',\Sigma')\mapsto\psi_{s'\theta_2(\mathbf t(\Sigma'))}$ ($s'\in[0,1]$) is continuous into $\mathrm{Diff}^\infty(S^3)$ across all of $\mathscr X_0$.
+
+For $s_*\in(0,1)$ close to $1$, concatenate the vertical diffeomorphism stage $s\in[0,s_*]\mapsto\mathcal V_{\mathbf t(\Sigma'),s}$ with the angular diffeomorphism stage $s'\in[0,1]\mapsto\mathcal V_{\mathbf t(\Sigma'),s_*}\circ\psi_{s'\theta_2(\mathbf t(\Sigma'))}$ applied to the original sphere $\Sigma'$ (evaluating $\chi_{\mathbf t}$ in the initial height coordinate $t$). By Lemma~\ref{lem:vertical-area}, the first stage keeps $\bar g$-area strictly below $\bar L$. As $s_*\uparrow 1$, the $\bar g$-area integrals of $(\mathcal V_{\mathbf t(\Sigma'),s_*}\circ\psi_{s'\theta_2(\mathbf t(\Sigma'))})(\Sigma')$ converge uniformly on $[0,1]\times\mathscr X_0$ to the formal integrals $\mathcal I_{s'\theta_2(\mathbf t(\Sigma'))}(\Sigma')$ by compactness and continuity of bivector norms; because $\mathcal I_l(\Sigma')<\bar L$ and $\mathcal I_{\theta_2(\mathbf t(\Sigma'))}(\Sigma')<(m-1)\bar P+\delta/2$ (by Lemma~\ref{lem:angular-area-bound} on $\mathscr X_1$ and Lemma~\ref{lem:vertical-area}(2) where $\theta_2=0\implies\theta_1=1$) hold with uniform positive margins on the compact set $\mathscr X_0$, fixing $s_*<1$ sufficiently close to $1$ ensures \eqref{eq:deform-conclusions}.
+\end{proof}
+
+\begin{remark}\label{rem:deform-features}
+Portions of $\Sigma'$ leaving the product truncation are fixed there, while necks returning through height gaps are controlled by bounded vertical distortion and the tilt cancellation $w_0^{-1/2}\sqrt{2w_0\,\eta_{\mathbf t}}=O(\sqrt{\eta_{\mathbf t}})$. No unsigned projection bound across $|t|=d$, no parity of preimage counts $k_*(x)$, and no sheet ordering of $\Sigma'$ enter the argument: for a stack approaching $|t|=d$ (even with an extra bubble), only the outward vertical motion acts; at repeated heights free subintervals remain on both sides; and when $\mathbf t=(0,\dots,0)$, the strict hypothesis $\Area_q(\Sigma')<\bar L$ forces $w_0>0$.
+\end{remark}
+
+\section{Proof of Theorem A}\label{sec:proof-main}
+
+Return to Settings~\ref{set:fixed-list} and~\ref{set:selected-step}, where $(S^3,g_0)$ is assumed for contradiction to admit at most three distinct smooth embedded minimal 2-sphere images, $g$ is the fixed closed extension metric with pairwise-intersecting minimal-sphere list $\mathcal S$, $j\in\{2,\dots,k_*\}$ is the selected short step with $L=\mathbf L_j=\mathbf L_j(g)$, and $\mathcal A_j\subset C_j(\mathscr B;\F_2)$ is fixed in $g$ with boundary error bound $\beta_{j-1}=\mathbf L_{j-1}-2\sigma$. By Lemma~\ref{lem:short-step-selection}, every representation $m|S|_g\in\mathcal W^*_{L,\le 0}(g)$ satisfies $m\ge 2$ and
+\begin{equation}\label{eq:proof-margin-recall}
+(m-1)P+2\sigma\le\beta_{j-1}=\mathbf L_{j-1}-2\sigma<\mathbf L_{j-1}<L,\qquad P=\Area_g(S).
+\end{equation}
+
+\begin{remark}\label{rem:three-metrics}
+Three smooth metrics on $S^3$ interact in the contradiction below. The metric $g$ fixes the chain classes $\mathcal A_{j-1},\mathcal A_j$ and the height bound $h_g(\cdot)\le\beta_{j-1}$ on lifted boundary errors. A smooth $C^\infty$-small perturbation $\bar g$ of $g$ separates, up to mass $KA+1$, the coincidences between multiples of distinct spheres of $\mathcal S$ that involve at least one stable sphere, singling out one stable multiple $\bar L=\mathbf L_j(\bar g)=m\bar P$. An enlarged conformal metric $q\ge\bar g$ produces a minimal-leaf slab $[-d,d]$ around that stable sphere with $\mathbf L_j(q)=\bar L$ and $\mathcal W_{\bar L,\le 0}(q)=\mathcal P_d$. Applying Proposition~\ref{prop:boundary-deformation} (with base metric $\bar g$) to the boundary of the localized high subchain produces a replacement competitor in $\mathcal A_j$ whose projected $\bar g$-height is strictly less than $\bar L=\mathbf L_j(\bar g)$ while its modified boundary error satisfies the original $g$-height bound $\beta_{j-1}$.
+\end{remark}
+
+\subsection{Separating coincident multiples}\label{sec:separate-multiples}
+
+For any two smooth metrics $q_1,q_2$ on $S^3$, denote by $C(q_1,q_2)$ the maximum of the two-dimensional area ratio $dA_{q_1}/dA_{q_2}$ over all tangent two-planes on $S^3$. Conformal perturbations supported over disjoint patches of the $g$-stable spheres in $\mathcal S$ separate, up to mass $KA+1$, all coincidences between multiples of distinct spheres of $\mathcal S$ that involve at least one stable sphere, while preserving stability, product foliations, and the minimal-sphere list.
+
+\begin{lemma}\label{lem:separate-multiples}
+Under Settings~\ref{set:fixed-list} and~\ref{set:selected-step}, there exists an arbitrarily $C^\infty$-small perturbation $\bar g$ of $g$ on $S^3$ satisfying:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Every sphere $S'\in\mathcal S$ remains a smooth embedded $\bar g$-minimal 2-sphere with the same stability type in $\bar g$ as in $g$; every $\bar g$-stable sphere $S'\in\mathcal S$ retains a smooth open product foliation $\{S'_t\}_{t\in(-1,1)}$ with strict $\bar g$-area maximum at $t=0$, vanishing end areas, and a central orthogonal expanding collar \eqref{eq:orth-collar-barg}; and every smooth embedded $\bar g$-minimal 2-sphere in $S^3$ of $\bar g$-area at most $KA+1$ belongs to $\mathcal S$.
+\item Up to mass $KA+1$, all positive integer multiples of $\bar g$-areas of distinct $\bar g$-stable spheres in $\mathcal S$ are distinct from one another and from every positive integer multiple of the $\bar g$-area of any $\bar g$-unstable sphere in $\mathcal S$.
+\item Setting $\bar L=\mathbf L_j(\bar g)$, one has
+\begin{equation}\label{eq:metric-boundary}
+\sup_{c\in\mathcal A_j} h_{q'}(\partial p_\# c)\le C(q',g)\beta_{j-1}<\mathbf L_j(q')
+\end{equation}
+for $q'=\bar g$ \textup{(}and for all $q'$ sufficiently $C^0$-close to $g$\textup{)}, $\bar L<KA+1$, and there exist a unique $\bar g$-stable sphere $S_0\in\mathcal S$ of area $\bar P=\Area_{\bar g}(S_0)$ and a unique integer $m\ge 2$ such that $\mathcal W_{\bar L,\le 0}(\bar g)=\mathcal W^*_{\bar L,\le 0}(\bar g)=\{m|S_0|_{\bar g}\}$.
+\item Fixing $0<\delta<\min\{\bar P,\sigma/C(g,\bar g)\}$, one has $C(g,\bar g)(m-1)\bar P\le\beta_{j-1}-\sigma$, and therefore every $\Sigma'\in\mathscr X$ satisfies
+\begin{equation}\label{eq:metric-terminal}
+\Area_{\bar g}(\Sigma')<(m-1)\bar P+\delta\quad\Longrightarrow\quad \Area_g(\Sigma')\le C(g,\bar g)\Area_{\bar g}(\Sigma')<\beta_{j-1}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We first verify that on each $g$-stable sphere in $\mathcal S$ there is a nonempty open patch disjoint from all other spheres in $\mathcal S$, with pairwise disjoint closed patch neighborhoods. If two distinct $g$-minimal spheres $S_1,S_2\in\mathcal S$ coincided on a nonempty open subset of $S_1$, then at any accumulation point of that open coincidence set we could write $S_1$ and $S_2$ as smooth $g$-minimal graphs over a common tangent disk; subtracting their minimal graph equations by integrating the linearized operator shows that their difference solves a second-order uniformly elliptic linear equation with smooth coefficients on a smaller disk and vanishes to infinite order at that point. By Aronszajn's unique continuation theorem \cite[Theorem, pp.~235--236]{Aronszajn}, the two graphs coincide near that point, making the interior of $S_1\cap S_2$ open and closed in the connected sphere $S_1$, so $S_1=S_2$, a contradiction. Since $\mathcal S$ is finite, $S'\setminus\bigcup_{S''\in\mathcal S\setminus\{S'\}}S''$ is open and dense in each $S'\in\mathcal S$, giving the disjoint patches.
+
+Over the $i$-th stable patch, in a narrow subcollar of the orthogonal collar $g=\ell_{S'}(x,t)^2\,dt^2+\gamma_{S',t}$ of Lemma~\ref{lem:other-products}, multiply $g$ by $e^{\xi_i\chi_i(x)}$, where $\chi_i\ge 0$ is smooth, nonzero, and compactly supported in the patch, $\xi_i\ge 0$ is small, and the factor is cut off smoothly in $t$ inside a slightly wider orthogonal subcollar contained in the $i$-th disjoint patch neighborhood (hence equal to $1$ on a neighborhood of every other sphere in $\mathcal S$, including every $g$-unstable sphere in $\mathcal S$). In a full sufficiently thin subcollar around each $g$-stable $S'\in\mathcal S$ where its own $t$-cutoff equals $1$ and all other patch neighborhoods are absent, the perturbed metric remains orthogonal and its normalized horizontal density $b_{S'}(x,t)=dA_{\tilde\gamma_{S',t}}/dA_{\tilde\gamma_{S',0}}$ is identically unchanged. In particular, each $g$-stable $S'\in\mathcal S$ stays minimal with the same image, and its area $\Area_{\bar g}(S')$ increases strictly with its own parameter $\xi_i$ alone; adjusting the parameters $\xi_i$ by arbitrarily small positive amounts successively avoids the finitely many area-multiple equalities up to $KA+1$, establishing~(2).
+
+Moreover, in the normal-graph area functional over each $g$-stable $S'\in\mathcal S$ inside the narrower subcollar, $\partial_{tt}b_{S'}(x,0)=0$ everywhere by $g$-stability and Lemma~\ref{lem:minimal-slab-metrics}(1), while orthogonality implies that the first derivative of the area integrand with respect to graph slope at zero slope vanishes for every $t$. Hence the constant-height variation $t=\mathrm{const}$ pairs to zero with every smooth variation under the second variation of area; in normal units this variation is the positive lapse $\tilde\ell_{S'}(\cdot,0)>0$ of the perturbed metric, so $(\Delta+|\mathrm{II}|^2+\Ric(\nu,\nu))\tilde\ell_{S'}(\cdot,0)=0$. Expanding \eqref{eq:second-var} gives $Q_{\bar g}(\tilde\ell_{S'}(\cdot,0)\phi)=\int_{S'}\tilde\ell_{S'}(\cdot,0)^2|\nabla\phi|^2\,dA_{\bar g}\ge 0$ for every $\phi\in C^\infty(S')$, proving $\bar g$-stability of $S'$. Unstable members of $\mathcal S$ have unchanged neighborhoods and remain unstable, while metric comparison outside central subintervals preserves the strict area peak and vanishing end areas of the product foliations for small $\xi_i$.
+
+To exclude new minimal spheres of area $\le KA+1$ for small $\xi_i$, suppose minimal spheres $\tilde S_k\notin\mathcal S$ of area $\le KA+1$ existed for parameters $\xi^{(k)}\to 0$. By Proposition~\ref{prop:Cinf-closure} (or Proposition~\ref{prop:C2-compactness}) and Lemma~\ref{lem:ball-area-ratios}(2), a subsequence has connected Hausdorff limit on $\mathcal S$ (since $KA+1<R$). Near an unstable member of $\mathcal S$ the metric equals $g$, so $\tilde S_k$ would be $g$-minimal of $g$-area $\le KA+1<R$ and already lie in $\mathcal S$; near a stable member of $\mathcal S$, Proposition~\ref{prop:thin-collar-exclusion} with $d=0$ applies uniformly (since $b_{S'}$ is unchanged on the narrower subcollar with $t\,\partial_t b_{S'}<0$ off $0$ and $\partial_t\log b_{S'}=O(|t|^3)$ by Lemma~\ref{lem:minimal-slab-metrics}(1), and the metrics converge smoothly to $g$, hence have uniform $C^1$ bounds and are uniformly equivalent to $g$ on the fixed collars), forcing $\tilde S_k\in\mathcal S$ for large $k$, a contradiction. This proves~(1).
+
+As $q'\to g$ in $C^0$, $C(q',g)\to 1$ and $\mathbf L_j(q')\to L>\beta_{j-1}$ by Lemma~\ref{lem:varying-chain}(1), giving \eqref{eq:metric-boundary} and $\bar L=\mathbf L_j(\bar g)<KA+1$ (since $L\le(k_*-2)A<KA$) for small $\xi_i$. By~(1), every sphere sum of $\bar g$-mass at most $KA+1$ is supported on $\mathcal S$, so all of them have support disjoint from the closure of the cube $D$ of Section~\ref{sec:widths}, and Lemma~\ref{lem:varying-chain}(2) gives $\mathcal W^*_{\bar L,\le 0}(\bar g)\ne\varnothing$. By~(1) and pairwise intersection of $\mathcal S$, any element of $\mathcal W^*_{\bar L,\le 0}(\bar g)$ has the form $m|S_0|_{\bar g}$ for some $S_0\in\mathcal S$ and $m\ge 1$. Because areas of members of $\mathcal S$ are bounded below away from $0$, only finitely many pairs $(S',m')$ satisfy $m'\Area_{\bar g}(S')\le KA+1$; choosing $\bar g$ close enough to $g$ that $m'\Area_g(S')\ne L$ implies $m'\Area_{\bar g}(S')\ne\bar L$ forces $m\Area_g(S_0)=L$, and preservation of stability types implies $m|S_0|_g\in\mathcal W^*_{L,\le 0}(g)$, so Lemma~\ref{lem:short-step-selection} gives $m\ge 2$ and stability of $S_0$. Property~(2) then makes $m|S_0|_{\bar g}$ the unique element even of the unrestricted set $\mathcal W_{\bar L,\le 0}(\bar g)$, proving~(3). Finally, \eqref{eq:proof-margin-recall} holds for each of the finitely many pairs in $\mathcal W^*_{L,\le 0}(g)$, so taking $\bar g$ sufficiently close to $g$ gives $C(g,\bar g)(m-1)\bar P\le\beta_{j-1}-\sigma$, which yields \eqref{eq:metric-terminal} and~(4).
+\end{proof}
+
+\subsection{Width and critical set in the metric with a minimal-leaf slab}\label{sec:slab-width}
+
+Flattening the horizontal density around the unique realizing $\bar g$-stable sphere $S_0$ preserves the width $\bar L$ and identifies the full genus-zero critical set in $q$ with $\mathcal P_d$.
+
+\begin{lemma}\label{lem:q-width-critical}
+Under Settings~\ref{set:fixed-list} and~\ref{set:selected-step}, fix $\bar g$, $(S_0,m)$, $\bar P=\Area_{\bar g}(S_0)$, $\bar L=\mathbf L_j(\bar g)=m\bar P$, $\delta$, and the open product foliation $\{S_t\}_{t\in(-1,1)}$ around $S_0$ in $\bar g$ from Lemma~\ref{lem:separate-multiples}, and apply Lemma~\ref{lem:minimal-slab-metrics}(2) with base metric $\bar g$, central sphere $S_0$, and $\tau=d>0$ in \eqref{eq:q-tau-d}. For all sufficiently small $d>0$, the smooth metric $q=q_{d,d}$ satisfies \eqref{eq:metric-boundary} for $q'=q$, $q\ge\bar g$ \textup{(}strictly on $S^3\setminus S_0$\textup{)}, $q=b^{-1}\bar g$ on $\{|t|\le d\}$,
+\begin{equation}\label{eq:q-width-Pd}
+\mathbf L_j(q)=\bar L,\qquad \mathcal W_{\bar L,\le 0}(q)=\mathcal P_d=\left\{\sum_{i=1}^m|S_{t_i}|_q:-d\le t_1\le\dots\le t_m\le d\right\},
+\end{equation}
+and $\bar L$ is isolated among all masses $L'$ for which $\mathcal W_{L',\le 0}(q)$ is nonempty.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:minimal-slab-metrics}(2), $q_{d,d}\to\bar g$ in $C^2$ as $d\downarrow 0$. We claim that there exist $\varepsilon_3>0$ and $d_*>0$ such that for all $0<d\le d_*$ and every $L'\in[\bar L-\varepsilon_3,\bar L+\varepsilon_3]$, every sphere sum in $\mathcal W_{L',\le 0}(q_{d,d})$ is a sum of $m$ slab leaves from $\{S_t:|t|\le d\}$ (and hence has $L'=m\bar P=\bar L$). Otherwise there exist $d_k\downarrow 0$, $L'_k\to\bar L$, and counterexamples $V_k\in\mathcal W_{L'_k,\le 0}(q_{d_k,d_k})\setminus\mathcal P_{d_k}$. By Proposition~\ref{prop:C2-compactness} and Lemma~\ref{lem:separate-multiples}(3), a subsequence of $V_k$ converges as varifolds and in Hausdorff distance of supports to the unique element $m|S_0|_{\bar g}$ of $\mathcal W_{\bar L,\le 0}(\bar g)$. Thus for large $k$ every component sphere of $V_k$ lies inside the thin collar $\{|t|\le t_2\}$ of Proposition~\ref{prop:thin-collar-exclusion} (with $L_0=\bar L+1$), which forces every component of $V_k$ to be a horizontal slab leaf $S_c$ ($|c|\le d_k$) of $q_{d_k,d_k}$-area $\bar P$; since $L'_k\to m\bar P$, the sum of the integer weights of $V_k$ must equal $m$ for large $k$, placing $V_k\in\mathcal P_{d_k}$, a contradiction.
+
+By continuity of $\mathbf L_j(\cdot)$ (Lemma~\ref{lem:varying-chain}(1)) and the strict inequality \eqref{eq:metric-boundary} at $\bar g$, choose $d\in(0,d_*]$ small enough that $q=q_{d,d}$ satisfies \eqref{eq:metric-boundary} and $|\mathbf L_j(q)-\bar L|<\varepsilon_3/2$, where we first shrink $\varepsilon_3$ below $\bar L$. By the band claim above, for small $d$ every sphere sum in $\mathcal W_{L',\le 0}(q)$ with $|L'-\bar L|\le\varepsilon_3$ is supported in the slab $\{|t|\le d\}$, which is disjoint from the closure of the cube $D$ of Section~\ref{sec:widths}, and Lemma~\ref{lem:varying-chain}(2) gives $\mathcal W^*_{\mathbf L_j(q),\le 0}(q)\ne\varnothing$; by the band claim, every sum in this band has mass $\bar L$ and belongs to $\mathcal P_d$, while conversely every element of $\mathcal P_d$ is a disjoint integer sum of smooth $q$-minimal 2-spheres of total $q$-mass $m\bar P=\bar L$, proving \eqref{eq:q-width-Pd} and isolation of $\bar L$.
+\end{proof}
+
+\subsection{Replacement of the high part and contradiction}\label{sec:replacement-contradiction}
+
+\begin{proof}[Proof of Theorem~A]
+Under Settings~\ref{set:fixed-list} and~\ref{set:selected-step}, fix $\bar g$, $(S_0,m)$, $\bar P$, $\bar L=m\bar P$, and $\delta$ from Lemma~\ref{lem:separate-multiples}, and fix $q=q_{d,d}$ from Lemma~\ref{lem:q-width-critical}. Because $\bar L=\mathbf L_j(q)$ is isolated among masses with $\mathcal W^*_{L',\le 0}(q)\ne\varnothing$ and $\sup_{c\in\mathcal A_j}h_q(\partial p_\# c)\le C(q,g)\beta_{j-1}<\bar L$, Lemma~\ref{lem:varying-chain}(3) supplies a chain $c^{(0)}\in\mathcal A_j$ whose cubical realization $(X,Z)$ has fixed-complex relative width $L_q(p_\# c^{(0)})=\bar L$.
+
+Let $\mathcal U$ be the open $q$-varifold neighborhood of $\mathcal P_d$ provided by Proposition~\ref{prop:boundary-deformation} applied to $\bar g$, $q$, $\{S_t\}$, $\bar P$, $m$, and $\delta$. Choose an auxiliary open coordinate cube $D'\Subset S^3$ whose closure $\overline{D'}$ is disjoint from the closed slab $\bigcup_{|t|\le d}S_t$. Shrinking $\mathcal U$ around the compact set $\mathcal P_d$ if necessary, testing against a smooth cutoff equal to $1$ on $\overline{D'}$ and supported off $\bigcup_{|t|\le d}S_t$ together with Lemma~\ref{lem:cube-test} ensures that every $\Sigma'\in\mathscr X$ with $|\Sigma'|_q\in\mathcal U$ has one side in $\mathscr B$ with $D'$-volume fraction $<1/3$ and the other with $D'$-volume fraction $>2/3$, defining a continuous section of $p:\mathscr B\to\mathscr X$ over $\{\Sigma'\in\mathscr X:|\Sigma'|_q\in\mathcal U\}$.
+
+Apply Proposition~\ref{prop:localization} in metric $q$ to $(X,Z)$ and $\mathcal U$ to obtain $0<\eta<\bar L-C(q,g)\beta_{j-1}$ and a homotopy $\mathcal H$ relative to $Z$ to a localized map whose slices of $q$-area $\ge\bar L-\eta$ lie in $\mathcal U$. Lift $\Pi_{\mathcal H}\chi_X$ simplex by simplex to $\mathscr B$ and add its boundary to $c^{(0)}$; this preserves membership in $\mathcal A_j$, and by \eqref{eq:prism-LC} its reduced projection consists of the localized characteristic chain plus the stationary boundary prism of $q$-height at most $C(q,g)\beta_{j-1}<\bar L-\eta$. Subdivide this chain and its recursive boundary identities simultaneously until $q$-area oscillates by less than $\eta/8$ on every simplex, denoting the resulting chain by $c\in\mathcal A_j$.
+
+Split the reduced chain $p_\# c\in C_j(\mathscr X;\F_2)$ as
+\[
+p_\# c=\bar c^++\bar c^-,
+\]
+where $\bar c^+$ is the sum of the surviving $j$-simplices of $p_\# c$ whose images meet $\{\Area_q\ge\bar L-\eta/2\}$, and $\bar c^-$ is the sum of the remaining surviving $j$-simplices (so $h_q(\bar c^-)<\bar L-\eta/2<\bar L$). On every simplex of $\bar c^+$, every slice has $q$-area strictly greater than $\bar L-5\eta/8>\bar L-\eta$, so its entire image lies in $\mathcal U$. Lift $\bar c^+$ via the continuous section ($D'$-volume fraction $>2/3$) to a chain $c^+\in C_j(\mathscr B;\F_2)$, so $p_\# c^+=\bar c^+$ ($c^+$ need not agree with $c$ on any simplex).
+
+We verify that every surviving $(j-1)$-face of $\partial c^+$ has $q$-height strictly less than $\bar L$. Because $p_\#$ commutes with $\partial$,
+\[
+p_\#\partial c^+=\partial\bar c^+=\partial p_\# c+\partial\bar c^-.
+\]
+Since the continuous section on $\mathcal U$ assigns identical lifts to identical projected faces, no pair of surviving faces in $\partial c^+$ can project to the same ordered map in $\mathscr X$ and cancel under $p_\#$. Thus every surviving face of $\partial c^+$ projects to a surviving face of either $\partial p_\# c$ (which has $q$-height $\le C(q,g)\beta_{j-1}<\bar L-\eta$) or $\partial\bar c^-$ (which has $q$-height $\le h_q(\bar c^-)<\bar L-\eta/2$), and in particular every slice occurring in $\partial c^+$ lies in $\mathcal U$ and has $q$-area strictly less than $\bar L$.
+
+If $\partial c^+=0$, set $\Pi^*=0$ and $c_0^*=0$. Otherwise, let $\mathscr X_0\subset\mathscr X$ be the compact set of all sphere images occurring in the surviving faces of $\partial c^+$, and apply Proposition~\ref{prop:boundary-deformation} to $\mathscr X_0$. Transporting the chosen sides of $\partial c^+$ along $\varphi(s,\Sigma')$ defines a prism chain $\Pi^*\in C_j(\mathscr B;\F_2)$ and its terminal face $c_0^*\in C_{j-1}(\mathscr B;\F_2)$. Because $\varphi$ depends only on the sphere image, homotopies of identical ordered faces agree, and the lateral prism term is the prism of $\partial(\partial c^+)=0$; hence $\partial c_0^*=0$, $\partial\Pi^*=\partial c^++c_0^*$, and \eqref{eq:deform-conclusions} together with \eqref{eq:metric-terminal} yield
+\begin{equation}\label{eq:prism-replacement-bounds}
+\partial\Pi^*=\partial c^++c_0^*,\qquad h_{\bar g}(\Pi^*)<\bar L,\qquad h_{\bar g}(c_0^*)<(m-1)\bar P+\delta,\qquad h_g(c_0^*)<\beta_{j-1}.
+\end{equation}
+
+Write $\partial c=(1+T)c_{j-1}+e$ with $c_{j-1}\in\mathcal A_{j-1}$ and $h_g(e)\le\beta_{j-1}$, and form the replacement chain $c^*=c+c^++\Pi^*\in C_j(\mathscr B;\F_2)$. Over $\F_2$,
+\[
+\partial c^*=(1+T)c_{j-1}+(e+c_0^*),\qquad p_\# c^*=\bar c^-+p_\#\Pi^*.
+\]
+In the cover $\mathscr B$, $c_{j-1}\in\mathcal A_{j-1}$ and $h_g(e+c_0^*)\le\max\{h_g(e),h_g(c_0^*)\}\le\beta_{j-1}$ by \eqref{eq:prism-replacement-bounds}, so $c^*\in\mathcal A_j$ by \eqref{eq:strict-class}. In the image space $\mathscr X$, $q\ge\bar g$ gives $h_{\bar g}(\bar c^-)\le h_q(\bar c^-)<\bar L$, while $h_{\bar g}(p_\#\Pi^*)\le h_{\bar g}(\Pi^*)<\bar L$ by \eqref{eq:prism-replacement-bounds}. Consequently,
+\[
+\mathbf L_j(\bar g)\le h_{\bar g}(p_\# c^*)\le\max\bigl\{h_q(\bar c^-),h_{\bar g}(\Pi^*)\bigr\}<\bar L=\mathbf L_j(\bar g),
+\]
+a contradiction.
+
+This contradicts Setting~\ref{set:fixed-list}. Because the closed extension $g$ and the perturbed metrics $\bar g$ and $q$ were auxiliary constructions built from $g_0$, the initial smooth Riemannian metric $g_0$ on $S^3$ admits at least four distinct smooth embedded minimal 2-spheres, counted by image.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{Aronszajn}
+N.~Aronszajn, \emph{A unique continuation theorem for solutions of elliptic partial differential equations or inequalities of second order}, J.~Math.\ Pures Appl.\ (9) \textbf{36} (1957), 235--249.
+
+\bibitem{Deaibes}
+S.~Deaibes, \emph{Minimal $2$-spheres and optimal foliations in $3$-spheres with arbitrary metric}, arXiv:2001.07695v2, 2021.
+
+\bibitem{GT}
+D.~Gilbarg and N.~S.~Trudinger, \emph{Elliptic partial differential equations of second order}, Classics in Mathematics, Springer-Verlag, Berlin, 2001.
+
+\bibitem{HK}
+R.~Haslhofer and D.~Ketover, \emph{Minimal 2-spheres in three-spheres}, Duke Math.\ J.\ \textbf{168} (2019), no.~10, 1929--1975, arXiv:1708.06567v2.
+
+\bibitem{Hatcher}
+A.~E.~Hatcher, \emph{A proof of the Smale conjecture, $\mathrm{Diff}(S^3)\simeq O(4)$}, Ann.\ of Math.\ (2) \textbf{117} (1983), no.~3, 553--607.
+
+\bibitem{LW}
+J.~Li and J.~A.~Watts, \emph{The orientation-preserving diffeomorphism group of $S^2$ deforms to $SO(3)$ smoothly}, Transform.\ Groups \textbf{16} (2011), no.~2, 537--553, arXiv:0912.2877v2.
+
+\bibitem{MSY}
+W.~H.~Meeks~III, L.~Simon and S.-T.~Yau, \emph{Embedded minimal surfaces, exotic spheres, and manifolds with positive Ricci curvature}, Ann.\ of Math.\ (2) \textbf{116} (1982), no.~3, 621--659.
+
+\bibitem{Song}
+A.~Song, \emph{Existence of infinitely many minimal hypersurfaces in closed manifolds}, Ann.\ of Math.\ (2) \textbf{197} (2023), no.~3, 859--895, arXiv:1806.08816v2.
+
+\bibitem{WZ24}
+Z.~Wang and X.~Zhou, \emph{Existence of four minimal spheres in $S^3$ with a bumpy metric}, arXiv:2305.08755v2, 2024.
+
+\bibitem{WZ26}
+Z.~Wang and X.~Zhou, \emph{Existence of two embedded minimal spheres in $S^3$ with an arbitrary metric}, arXiv:2607.08631v1, 2026.
+
+\bibitem{WhiteMax}
+B.~White, \emph{The maximum principle for minimal varieties of arbitrary codimension}, Comm.\ Anal.\ Geom.\ \textbf{18} (2010), no.~3, 421--432, arXiv:0906.0189v3.
+
+\bibitem{WhiteComp}
+B.~White, \emph{On the compactness theorem for embedded minimal surfaces in $3$-manifolds with locally bounded area and genus}, Comm.\ Anal.\ Geom.\ \textbf{26} (2018), no.~3, 659--678, arXiv:1503.02190v1.
+
+\end{thebibliography}
+
+\end{document}
